@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durante la sessione — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Durante la sessione</h1>
+<p class="lead">Lo schermo remoto si apre in una nuova finestra. Tutti i comandi sono nella barra in alto al centro.</p>
+
+<div class="mock">
+  <div class="win lg">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-UFFICIO</span><span class="tab ghost">+</span><span class="grow"></span><span class="ctl">—</span><span class="ctl">▢</span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:470px">
+      <div class="desk-icons"><span></span><span></span><span></span></div>
+      <div class="taskbar"></div>
+      <div class="toolbar">
+        <span style="width:38px" class="tb rel"><i data-icon="pushpin"></i><span class="pin below">1</span></span>
+        <span style="width:38px" class="tb rel"><i data-icon="monitor"></i><span class="pin below">2</span></span>
+        <span style="width:38px" class="tb on rel"><i data-icon="bolt"></i><span class="pin below">3</span></span>
+        <span style="width:38px" class="tb rel"><i data-icon="sliders"></i><span class="pin below">4</span></span>
+        <span style="width:38px" class="tb rel"><i data-icon="keyboard"></i><span class="pin below">5</span></span>
+        <span style="width:38px" class="tb rel"><i data-icon="chat"></i><span class="pin below">6</span></span>
+        <span style="width:38px" class="tb rel"><i data-icon="record"></i><span class="pin below">7</span></span>
+        <span class="sep"></span>
+        <span style="width:38px" class="tb red rel"><i data-icon="x"></i><span class="pin below">8</span></span>
+      </div>
+      <div class="m-menu" style="top:66px;left:calc(50% - 250px)">
+        <div>Richiedi elevazione dei diritti</div>
+        <div>Password sistema operativo</div>
+        <div>Invia sequenze tasti appunti</div>
+        <div><i data-icon="folder"></i>Trasferisci file</div>
+        <div><i data-icon="terminal"></i>Terminale (beta)</div>
+        <div>Tunnel TCP</div>
+        <div class="on"><i data-icon="network"></i>Forwarding rete</div>
+        <div class="on"><i data-icon="camera"></i>Forwarding webcam</div>
+        <hr>
+        <div>Inserisci Ctrl + Alt + Del</div>
+        <div>Riavvia dispositivo remoto</div>
+        <div>Blocca input utente</div>
+        <div>Cattura schermata</div>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span><span class="ui">Blocca barra strumenti</span>: tiene la barra sempre visibile. Si può trascinare e, se consentito nelle impostazioni, ancorare a qualsiasi bordo.</span></li>
+  <li><b>2</b><span><span class="ui">Seleziona schermo</span>: con più monitor scegli quale vedere, oppure <span class="ui">Tutti gli schermi</span>.</span></li>
+  <li><b>3</b><span><span class="ui">Azioni controllo</span>: il menu aperto nella figura, con le funzioni di {{name}} <span class="ui">Forwarding rete</span> e <span class="ui">Forwarding webcam</span>.</span></li>
+  <li><b>4</b><span><span class="ui">Impostazioni visualizzazione</span>: dimensione, qualità dell'immagine, risoluzione, cursore, audio, appunti e <span class="ui">Modalità privacy</span>.</span></li>
+  <li><b>5</b><span><span class="ui">Impostazioni tastiera</span>: modalità della tastiera, mouse e tasti speciali.</span></li>
+  <li><b>6</b><span><span class="ui">Chat</span>: <span class="ui">Chat testuale</span> e <span class="ui">Chiamata vocale</span>.</span></li>
+  <li><b>7</b><span><span class="ui">Inizia registrazione sessione</span>: registra un video della sessione sul tuo computer.</span></li>
+  <li><b>8</b><span><span class="ui">Chiudi</span>: termina la sessione.</span></li>
+</ol>
+
+<h2 id="azioni">Azioni controllo</h2>
+<table>
+  <tr><th>Voce</th><th>A cosa serve</th></tr>
+  <tr><td><span class="ui">Richiedi elevazione dei diritti</span></td><td>Su Windows, chiede di poter controllare anche le finestre di amministrazione (Controllo account utente). Serve se {{name}} non è installato sul PC remoto.</td></tr>
+  <tr><td><span class="ui">Password sistema operativo</span></td><td>Salva la password di accesso al PC remoto per sbloccarlo con un clic.</td></tr>
+  <tr><td><span class="ui">Invia sequenze tasti appunti</span></td><td>Digita sul PC remoto il testo dei tuoi appunti, tasto per tasto: utile nelle schermate dove incollare non funziona (per esempio il login).</td></tr>
+  <tr><td><span class="ui">Trasferisci file</span>, <span class="ui">Terminale (beta)</span>, <span class="ui">Tunnel TCP</span></td><td>Aprono una finestra dedicata. Vedi <a href="trasferimento-file.html">Trasferimento file</a>.</td></tr>
+  <tr><td><span class="ui">Forwarding rete</span></td><td>Inoltra porte di rete nei due sensi. Compare solo se attivato nelle impostazioni. Vedi <a href="forwarding-rete.html">Forwarding rete</a>.</td></tr>
+  <tr><td><span class="ui">Forwarding webcam</span></td><td>Condivide la webcam nei due sensi. Vedi <a href="forwarding-webcam.html">Forwarding webcam</a>.</td></tr>
+  <tr><td><span class="ui">Inserisci Ctrl + Alt + Del</span></td><td>Invia la combinazione al PC remoto (per esempio per la schermata di accesso).</td></tr>
+  <tr><td><span class="ui">Riavvia dispositivo remoto</span></td><td>Riavvia il PC remoto; la sessione riprende da sola al riavvio. Disponibile solo se il dispositivo lo consente.</td></tr>
+  <tr><td><span class="ui">Blocca input utente</span></td><td>Impedisce a chi è davanti al PC remoto di usare mouse e tastiera mentre lavori (Windows).</td></tr>
+  <tr><td><span class="ui">Cambia lato</span></td><td>Inverte i ruoli: l'altra persona controlla il tuo computer.</td></tr>
+  <tr><td><span class="ui">Cattura schermata</span></td><td>Salva un'immagine dello schermo remoto.</td></tr>
+</table>
+<p>Le voci compaiono solo se il dispositivo remoto concede il relativo permesso.</p>
+
+<h2 id="visualizzazione">Visualizzazione e qualità</h2>
+<ul>
+  <li><span class="ui">Scala originale</span>, <span class="ui">Scala adattiva</span> o <span class="ui">Scala personalizzata</span>: come adattare lo schermo remoto alla finestra.</li>
+  <li><span class="ui">Qualità immagine</span>: <span class="ui">Qualità immagine buona</span>, <span class="ui">Bilanciata qualità/velocità</span> o <span class="ui">Ottimizza tempo reazione</span>. Con una connessione lenta scegli l'ultima.</li>
+  <li><span class="ui">Risoluzione</span>: cambia la risoluzione del monitor remoto, per esempio per adattarla al tuo schermo.</li>
+  <li><span class="ui">Visualizza cursore remoto</span>, <span class="ui">Audio disabilitato</span>, <span class="ui">Disabilita appunti</span>, <span class="ui">Consenti copia e incolla di file</span>, <span class="ui">Blocca al termine della sessione</span>.</li>
+  <li><span class="ui">Modalità privacy</span>: oscura lo schermo del PC remoto per chi è davanti a lui.</li>
+</ul>
+<div class="note">
+  <p>Per i dispositivi a cui ti colleghi per la prima volta {{name}} parte con impostazioni prudenti: scala adattiva, <strong>appunti e audio disattivati</strong>, copia e incolla di file non consentito, cursore remoto visibile. Puoi attivarli dal menu durante la sessione; le tue scelte vengono ricordate per quel dispositivo.</p>
+</div>
+
+<h2 id="tastiera">Tastiera e mouse</h2>
+<p>In <span class="ui">Impostazioni tastiera</span> scegli tra <span class="ui">Modalità legacy</span>, <span class="ui">Modalità mappa</span> (consigliata se il PC remoto ha una tastiera di lingua diversa) e <span class="ui">Modalità traduzione beta</span>. Trovi anche <span class="ui">Scambia tasto controllo-comando</span> tra Mac e Windows, <span class="ui">Modalità relativa mouse</span> per i giochi e i programmi di grafica, e i tasti <span class="ui">Indietro</span>, <span class="ui">Home</span> e <span class="ui">App</span> per i dispositivi Android.</p>
+
+<h2 id="chat">Chat e chiamata vocale</h2>
+<p>Da <i data-icon="chat"></i> <span class="ui">Chat</span> apri la <span class="ui">Chat testuale</span>, per scrivere all'utente senza disturbare il suo lavoro, o avvii una <span class="ui">Chiamata vocale</span>. L'utente vede la richiesta nella sua finestra di gestione e può accettarla o rifiutarla.</p>
+
+<h2 id="registrazione">Registrazione della sessione</h2>
+<p><span class="ui">Inizia registrazione sessione</span> salva un video sul tuo computer, nella cartella indicata in <span class="ui">Impostazioni → Generale → Registrazione</span>. Il comando non compare se:</p>
+<ul>
+  <li>il dispositivo remoto non concede il permesso di registrazione;</li>
+  <li>il dispositivo remoto richiede la <a href="sicurezza-ingresso.html#filigrane">filigrana del controller</a>, che disattiva sempre la registrazione;</li>
+  <li>l'amministratore del tuo PC l'ha vietata in <a href="sicurezza-uscita.html">Sicurezza in uscita</a>.</li>
+</ul>
+
+<h2 id="filigrana">La filigrana sullo schermo</h2>
+<p>Alcuni dispositivi richiedono che il tuo schermo mostri una <strong>filigrana</strong> diagonale con il tuo nome, il tuo ID, il codice della sessione, il nome del PC remoto e l'ora. Serve a rendere riconoscibile chi stava guardando, se qualcuno fotografa o cattura lo schermo. Non blocca mouse e tastiera e non si può togliere. Vedi <a href="sicurezza-ingresso.html#filigrane">Filigrane</a>.</p>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-UFFICIO</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:220px">
+      <div class="wm"><span>mario.rossi · ID 123456789 · S-7Q2K-91XD<br>→ PC-UFFICIO · 28/10/2026 09:15<br>mario.rossi · ID 123456789 · S-7Q2K-91XD</span></div>
+      <div class="taskbar"></div>
+    </div>
+  </div>
+</div>
+<p class="mock-caption">La filigrana del controller (ricostruzione: nell'app è più tenue).</p>
+
+<h2 id="chiudere">Chiudere la sessione</h2>
+<p>Fai clic sul pulsante rosso <span class="ui">Chiudi</span> o chiudi la scheda. Se l'opzione <span class="ui">Blocca al termine della sessione</span> è attiva, il PC remoto viene bloccato. Anche l'utente assistito può chiudere la sessione in qualsiasi momento.</p>
+</article>
+</body>
+</html>

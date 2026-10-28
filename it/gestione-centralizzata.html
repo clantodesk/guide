@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestione centralizzata — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Gestione e manutenzione</p>
+<h1>Gestione centralizzata</h1>
+<p class="lead">Per gli amministratori IT: imporre le impostazioni a tutti i dispositivi con criteri di gruppo, profili MDM o un file di policy.</p>
+
+<p>Le impostazioni imposte da un amministratore compaiono <strong>bloccate</strong> nell'app, con un lucchetto, e l'utente non può cambiarle. Le stesse chiavi valgono su tutte le piattaforme; cambia solo lo strumento con cui si distribuiscono.</p>
+
+<table>
+  <tr><th>Piattaforma</th><th>Strumento</th><th>Quando si applica</th></tr>
+  <tr><td>Windows</td><td>Criteri di gruppo (GPO) o Intune con i modelli ADMX</td><td>All'avvio del servizio: dopo <code>gpupdate</code> riavviare il servizio</td></tr>
+  <tr><td>macOS</td><td>Profilo di configurazione MDM per il dominio <code>it.clanto.clantodesk</code></td><td>All'avvio dell'app e del servizio</td></tr>
+  <tr><td>Linux</td><td>File <code>/etc/clantodesk/policy.json</code></td><td>All'avvio dell'app e del servizio</td></tr>
+  <tr><td>Android e iOS</td><td>Configurazione gestita dell'MDM (Intune, Workspace ONE, Jamf, Android Enterprise)</td><td>Subito</td></tr>
+</table>
+
+<div class="note">
+  <p>Nomi come <code>ClantoDesk</code>, <code>it.clanto.clantodesk</code> e <code>clantodesk.exe</code> sono nomi tecnici del software: restano uguali in tutte le versioni, anche quelle personalizzate con un altro nome.</p>
+</div>
+
+<h2 id="windows-gpo">Windows: criteri di gruppo</h2>
+<ol class="steps">
+  <li>Richiedi a {{companyShort}} i modelli <code>clantodesk.admx</code> con le lingue <code>it-IT</code> ed <code>en-US</code>.</li>
+  <li>Copiali in <code>C:\Windows\PolicyDefinitions</code> (o nel Central Store del dominio, <code>\\dominio\SYSVOL\dominio\Policies\PolicyDefinitions</code>). In Intune si importa lo stesso file ADMX.</li>
+  <li>Nell'Editor Gestione criteri di gruppo apri <strong>Configurazione computer → Modelli amministrativi → ClantoDesk</strong> e imposta i criteri.</li>
+  <li>Sui PC, dopo <code>gpupdate /force</code>, riavvia il servizio <code>ClantoDesk</code> (o il PC).</li>
+</ol>
+<p>I valori finiscono nel registro in <code>HKLM\Software\Policies\Clanto\ClantoDesk</code>.</p>
+
+<h3 id="blocco">Bloccare tutte le impostazioni</h3>
+<p>Il criterio <code>LockSettings</code> rende <strong>tutte</strong> le impostazioni di sola lettura, anche per gli amministratori locali, lasciando modificabili solo tema e lingua. Si può attivare solo da criterio di gruppo: l'app e la riga di comando non possono impostarlo né toglierlo. I tentativi di modifica rispondono <code>Settings are managed by policy</code>.</p>
+
+<h2 id="macos-linux">macOS e Linux</h2>
+<p>Si usano le stesse chiavi dei criteri, con il nome dell'opzione (la colonna «Chiave» nella tabella più sotto).</p>
+<p><strong>macOS:</strong> crea un profilo di configurazione con un payload di preferenze personalizzate per il dominio <code>it.clanto.clantodesk</code> e distribuiscilo con l'MDM. Esempio di valori:</p>
+<pre><code>&lt;key&gt;allow-auto-update&lt;/key&gt;      &lt;string&gt;Y&lt;/string&gt;
+&lt;key&gt;clanto-access-hours&lt;/key&gt;    &lt;string&gt;lun-ven 08:00-18:00&lt;/string&gt;</code></pre>
+<p><strong>Linux:</strong> crea <code>/etc/clantodesk/policy.json</code>, di proprietà di root e non scrivibile da altri utenti:</p>
+<pre><code>{
+  "allow-auto-update": "Y",
+  "clanto-file-scan": "block",
+  "clanto-file-blocked-ext": "exe,bat,cmd,ps1,vbs,js"
+}</code></pre>
+
+<h2 id="mdm">Telefoni e tablet (MDM)</h2>
+<ul>
+  <li><strong>Android:</strong> nella console MDM l'app espone le sue «managed configurations» con le stesse chiavi; i valori sì/no sono interruttori.</li>
+  <li><strong>iOS:</strong> «managed app configuration» per l'app distribuita tramite MDM.</li>
+</ul>
+<p>I valori si applicano subito e compaiono bloccati. Una chiave tolta dall'MDM torna modificabile dall'utente.</p>
+
+<h2 id="chiavi">Chiavi principali</h2>
+<p>L'elenco completo, con tutti i valori ammessi, è in <a href="riga-di-comando.html#opzioni">Riga di comando e opzioni</a>.</p>
+<table>
+  <tr><th>Criterio (GPO)</th><th>Chiave</th><th>Effetto</th></tr>
+  <tr><td><code>LockSettings</code></td><td><code>clanto-lock-settings</code></td><td>Impostazioni in sola lettura (solo GPO)</td></tr>
+  <tr><td><code>AutoUpdate</code></td><td><code>allow-auto-update</code></td><td><a href="aggiornamenti.html#automatico">Aggiornamento automatico</a></td></tr>
+  <tr><td><code>RequireProtectedDevice</code></td><td><code>clanto-require-protected-device</code></td><td>Accesso solo da <a href="sicurezza-ingresso.html#dispositivi-protetti">dispositivi protetti</a></td></tr>
+  <tr><td><code>AccessHours</code></td><td><code>clanto-access-hours</code></td><td><a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a></td></tr>
+  <tr><td><code>RequireTwoFactor</code></td><td><code>clanto-require-2fa</code></td><td>Rifiuta gli accessi finché il <a href="autenticazione-2fa.html">2FA</a> non è configurato</td></tr>
+  <tr><td><code>TrustedControllers</code></td><td><code>clanto-trusted-controllers</code></td><td><a href="autenticazione-2fa.html#controller-fidati">Controller fidati</a></td></tr>
+  <tr><td><code>IdWhitelist</code>, <code>IdPermissions</code></td><td><code>id-whitelist</code>, <code>clanto-id-permissions</code></td><td><a href="permessi-id.html">ID autorizzati e permessi</a></td></tr>
+  <tr><td><code>RequireControllerWatermark</code>, <code>HostWatermark</code></td><td><code>clanto-require-controller-watermark</code>, <code>clanto-host-watermark</code></td><td><a href="sicurezza-ingresso.html#filigrane">Filigrane</a></td></tr>
+  <tr><td><code>FileScan</code> e collegati</td><td><code>clanto-file-*</code></td><td><a href="controllo-file.html">Controllo dei file ricevuti</a></td></tr>
+  <tr><td><code>Outgoing…</code></td><td><code>clanto-outgoing-*</code></td><td><a href="sicurezza-uscita.html">Sicurezza in uscita</a></td></tr>
+  <tr><td><code>Forward…</code></td><td><code>clanto-forward-*</code></td><td><a href="forwarding-rete.html">Forwarding rete</a> e <a href="forwarding-webcam.html">webcam</a></td></tr>
+  <tr><td><code>SessionLogDays</code></td><td><code>clanto-session-log-days</code></td><td>Conservazione dei <a href="report-sessioni.html">report</a></td></tr>
+  <tr><td><code>Syslog…</code>, <code>EventLogEnabled</code></td><td><code>clanto-syslog-*</code>, <code>clanto-eventlog-enabled</code></td><td><a href="audit-siem.html">Audit e SIEM</a></td></tr>
+  <tr><td><code>PrivacyPrompt</code></td><td><code>clanto-privacy-prompt</code></td><td>Proposta della modalità privacy a inizio sessione</td></tr>
+  <tr><td><code>TemporaryPasswordRotation</code></td><td><code>clanto-temp-password-rotate-minutes</code></td><td>Rotazione della <a href="password-accesso.html#rotazione">password monouso</a></td></tr>
+</table>
+
+<div class="warn">
+  <p>Gli indirizzi dei server e la chiave pubblica sono fissati nel software e non si possono cambiare con i criteri: è una scelta di sicurezza, per evitare che i dispositivi vengano dirottati su un server diverso.</p>
+</div>
+</article>
+</body>
+</html>

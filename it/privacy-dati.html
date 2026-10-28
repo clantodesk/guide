@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy e dati — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Aiuto</p>
+<h1>Privacy e dati</h1>
+<p class="lead">Quali dati usa {{name}}, dove li conserva e come li protegge.</p>
+<p data-if="privacyUrl">Il documento di riferimento è l'<a href="{{privacyUrl}}">informativa privacy</a>. Questa pagina riassume gli aspetti tecnici.</p>
+
+<h2 id="sessioni">Le sessioni</h2>
+<ul>
+  <li>Le sessioni sono <strong>cifrate end-to-end</strong> tra i due dispositivi; i server di {{companyShort}} mettono in contatto i dispositivi e, quando serve, inoltrano il traffico cifrato senza poterlo leggere.</li>
+  <li>Le sessioni non vengono registrate, a meno che il tecnico non avvii la registrazione (salvata sul suo computer) e il dispositivo assistito lo consenta.</li>
+  <li>Webcam e microfono si aprono solo con un comando esplicito; la webcam del PC assistito richiede ogni volta il consenso di chi è davanti al PC.</li>
+</ul>
+
+<h2 id="registri">Report sessioni e audit</h2>
+<p>Ogni PC assistito conserva il <a href="report-sessioni.html">report sessioni</a>: orari, ID e nome di chi si collega, indirizzo IP, metodo di accesso, esito delle verifiche, permessi usati e nome, dimensione e impronta dei file. Non contiene mai il contenuto degli appunti, i tasti premuti o il contenuto dei file.</p>
+<ul>
+  <li>Conservazione predefinita: <strong>180 giorni</strong>, modificabile da 0 (nessun registro) a 3650.</li>
+  <li>I record sono cifrati sul disco e protetti contro le modifiche.</li>
+  <li>L'invio a sistemi esterni (<a href="audit-siem.html">SIEM</a>) è spento di default e lo attiva l'amministratore.</li>
+</ul>
+
+<h2 id="verifica-dispositivo">Verifica dei dispositivi</h2>
+<p>Quando un PC richiede <a href="sicurezza-ingresso.html#dispositivi-protetti">dispositivi protetti</a>, il computer del tecnico invia lo stato di sicurezza (versione del sistema, aggiornamenti, antivirus, firewall…). Non invia mai nome della rete Wi-Fi, nome del computer, nomi utente, indirizzi IP o MAC.</p>
+<p>Le filigrane mostrano solo il minimo per riconoscere la sessione: nome utente, ID, codice sessione, nome del PC e ora. L'indirizzo IP non compare.</p>
+
+<h2 id="credenziali">Password e credenziali</h2>
+<ul>
+  <li>Password salvate, rubrica e credenziali sono cifrate con una chiave dell'<strong>utente</strong>, custodita dal sistema operativo (Windows DPAPI, Portachiavi di macOS e iOS, Secret Service su Linux, Android Keystore).</li>
+  <li>ID, password permanente, chiave privata e segreto 2FA sono cifrati con una chiave della <strong>macchina</strong>.</li>
+  <li>Copiare i file di configurazione su un altro PC li rende illeggibili: è voluto.</li>
+  <li>Sui telefoni l'accesso alle impostazioni usa lo sblocco del dispositivo; {{name}} non riceve mai i dati biometrici.</li>
+</ul>
+<div class="note"><p>La cifratura della macchina non protegge da chi ha già privilegi di amministratore sul PC.</p></div>
+
+<h2 id="server-gestione">Dati inviati al server di gestione</h2>
+<p>Per impostazione predefinita {{name}} non invia al server di gestione il nome del computer e il nome dell'utente di sistema. L'amministratore può attivarlo con l'opzione <code>clanto-share-device-identity</code>.</p>
+
+<h2 id="aggiornamenti">Aggiornamenti</h2>
+<p>Il controllo degli aggiornamenti non invia identificativi stabili dell'hardware del dispositivo.</p>
+
+<h2 id="contatti">Contatti</h2>
+<p>Per domande sul trattamento dei dati rivolgiti a {{company}}<span data-if="email"> (<a href="{{emailUrl}}">{{email}}</a>)</span><span data-if="supportUrl"> o tramite <a href="{{supportUrl}}">l'assistenza</a></span>.</p>
+</article>
+</body>
+</html>

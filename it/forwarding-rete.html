@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forwarding rete — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Forwarding rete</h1>
+<p class="lead">Raggiungi dal tuo computer un servizio della rete del PC assistito (un NAS, una stampante, il pannello di un firewall), oppure il contrario, senza VPN.</p>
+<div class="platforms"><span class="tag new">Funzione {{name}}</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Linux</span><span class="tag">Android</span><span class="tag">iOS (solo controller)</span></div>
+
+<h2 id="come-funziona">Come funziona</h2>
+<p>Durante una sessione di controllo remoto, {{name}} apre una porta sul tuo computer, raggiungibile solo da te (<code>127.0.0.1</code>), e porta il traffico fino al PC assistito, che lo consegna alla destinazione nella sua rete. Il PC assistito fa da ponte.</p>
+<div class="mock">
+  <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px">
+    <div class="connect-card" style="text-align:center"><i data-icon="monitor"></i><br><b>Il tuo PC</b><br><code>127.0.0.1:8443</code></div>
+    <span style="color:var(--m-soft)">⟶ sessione cifrata ⟶</span>
+    <div class="connect-card" style="text-align:center"><i data-icon="monitor"></i><br><b>PC assistito</b><br>fa da ponte</div>
+    <span style="color:var(--m-soft)">⟶ rete locale ⟶</span>
+    <div class="connect-card" style="text-align:center"><i data-icon="network"></i><br><b>NAS</b><br><code>192.168.1.20:443</code></div>
+  </div>
+</div>
+<p class="mock-caption">Aprendo <code>https://127.0.0.1:8443</code> nel tuo browser raggiungi il pannello del NAS nell'ufficio del cliente.</p>
+
+<p>Funziona nei due sensi:</p>
+<ul>
+  <li><strong>Da questo PC alla rete del PC remoto</strong>: il caso più comune, come nella figura.</li>
+  <li><strong>Dal PC remoto alla rete di questo PC</strong>: il PC assistito raggiunge un servizio dalla tua parte, per esempio un server di licenze.</li>
+</ul>
+
+<div class="note">
+  <p><strong>Ogni lato decide su ciò che espone.</strong> Il PC assistito sceglie quali destinazioni della sua rete si possono raggiungere; il tuo PC sceglie cosa della tua rete può raggiungere lui. Nessuna porta viene aperta verso Internet o verso la rete locale: solo sul PC stesso.</p>
+</div>
+
+<h2 id="attivare">Attivarlo nelle impostazioni</h2>
+<p>Il forwarding è spento per impostazione predefinita e va attivato <strong>su entrambi i PC</strong>, in <span class="ui">Impostazioni → Sicurezza → Forwarding</span> (sbloccando prima le impostazioni di sicurezza). Gli amministratori possono configurarlo anche con i <a href="gestione-centralizzata.html">criteri di gruppo</a>.</p>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Impostazioni</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:0">
+      <div class="set-body">
+        <div class="set-card">
+          <h5>Forwarding</h5>
+          <div class="opt rel" style="display:inline-flex;padding-right:14px"><span class="cb on"></span><b>Abilita il forwarding rete</b><span class="pin mid">1</span></div>
+          <div class="opt sub rel" style="flex-direction:column;gap:2px">
+            <span style="font-weight:600">Servizi {{companyShort}} raggiungibili su questo PC</span>
+            <span class="opt"><span class="cb on"></span>Desktop remoto Windows (localhost:3389)</span>
+            <span class="opt"><span class="cb"></span>Pannello web stampante (192.168.1.50:443)</span>
+            <span class="pin" style="top:0">2</span>
+          </div>
+          <div class="opt sub rel" style="display:flex;padding-right:14px"><span class="cb on"></span>Consenti forward personalizzati verso la rete di questo PC<span class="pin mid">3</span></div>
+          <div class="opt sub" style="margin-left:48px;flex-direction:column;gap:6px">
+            <span style="font-weight:600">Destinazioni ammesse dalla parte di questo PC</span>
+            <span>Un altro dispositivo · 192.168.1.20 · porta 443 <i data-icon="trash"></i></span>
+            <span style="display:flex;gap:6px;align-items:center"><span class="m-select" style="min-width:120px">Un altro dispositivo nella rete di questo PC</span><span class="m-field" style="flex:none;width:110px;height:28px">Indirizzo IP</span><span class="m-field" style="flex:none;width:70px;height:28px">Porta</span><span class="m-btn small">Aggiungi</span></span>
+          </div>
+          <div class="opt sub"><span class="cb"></span>Consenti forward verso il controller</div>
+          <div class="opt sub"><span class="cb"></span>Consenti forward personalizzati dalla rete di questo PC come controller</div>
+          <div class="opt" style="margin-top:6px"><span class="cb"></span><b>Abilita il forwarding webcam</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span>L'interruttore generale. Senza, il menu <span class="ui">Forwarding rete</span> non compare nella sessione.</span></li>
+  <li><b>2</b><span>I servizi pronti dell'elenco di {{companyShort}}: spunta solo quelli che vuoi rendere raggiungibili da chi ti assiste.</span></li>
+  <li><b>3</b><span>Destinazioni libere: il PC stesso o un altro dispositivo della sua rete, con la porta del servizio.</span></li>
+</ol>
+
+<table>
+  <tr><th>Opzione</th><th>Si attiva su</th><th>Effetto</th></tr>
+  <tr><td><span class="ui">Abilita il forwarding rete</span></td><td>entrambi</td><td>Interruttore generale.</td></tr>
+  <tr><td><span class="ui">Servizi {{companyShort}} raggiungibili su questo PC</span></td><td>PC assistito</td><td>Servizi dell'elenco che il tecnico può raggiungere dalla parte di questo PC.</td></tr>
+  <tr><td><span class="ui">Consenti forward personalizzati verso la rete di questo PC</span></td><td>PC assistito</td><td>Destinazioni libere, elencate in <span class="ui">Destinazioni ammesse dalla parte di questo PC</span>.</td></tr>
+  <tr><td><span class="ui">Consenti forward verso il controller</span></td><td>PC assistito</td><td>Permette al tecnico di aprire una porta su questo PC verso la propria rete.</td></tr>
+  <tr><td><span class="ui">Servizi {{companyShort}} di questo PC per il PC controllato</span></td><td>PC del tecnico</td><td>Servizi della propria rete che il PC assistito può raggiungere.</td></tr>
+  <tr><td><span class="ui">Consenti forward personalizzati dalla rete di questo PC come controller</span></td><td>PC del tecnico</td><td>Destinazioni libere, in <span class="ui">Destinazioni ammesse dalla parte del controller</span>.</td></tr>
+</table>
+<div class="warn">
+  <p>Aggiungi solo le destinazioni che servono, con la loro porta. Un indirizzo «qualsiasi dispositivo, qualsiasi porta» equivale a dare al tecnico accesso a tutta la rete.</p>
+</div>
+
+<h2 id="usare">Usarlo durante la sessione</h2>
+<ol class="steps">
+  <li>In una sessione di controllo remoto apri <i data-icon="bolt"></i> <span class="ui">Azioni controllo</span> → <span class="ui">Forwarding rete</span>.</li>
+  <li>Scegli la direzione: <span class="ui">Da questo PC alla rete del PC remoto</span> o <span class="ui">Dal PC remoto alla rete di questo PC</span>.</li>
+  <li>Scegli un servizio dell'elenco oppure <span class="ui">Destinazione personalizzata</span>: <span class="ui">Il PC remoto stesso</span> o <span class="ui">Un altro dispositivo nella rete del PC remoto</span>, con indirizzo e porta del servizio.</li>
+  <li>Indica la porta da aprire sul tuo PC (<code>0</code> = scelta automatica) e fai clic su <span class="ui">Aggiungi</span>.</li>
+  <li>Nell'elenco in alto compare la riga attiva, per esempio <code>localhost:8443 → 192.168.1.20:443</code>: usa quell'indirizzo nel browser o nel programma.</li>
+</ol>
+
+<div class="mock">
+  <div class="dialog wide" style="margin:0 auto">
+    <h5><i data-icon="network"></i> Forwarding rete</h5>
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--m-border)"><span class="dot"></span><code style="font-size:12px">localhost:8443 → 192.168.1.20:443</code><span style="flex:1"></span><i data-icon="trash"></i></div>
+    <div style="display:grid;gap:8px;margin-top:10px">
+      <span class="m-select">Da questo PC alla rete del PC remoto</span>
+      <span class="m-select">Destinazione personalizzata</span>
+      <span class="m-select">Un altro dispositivo nella rete del PC remoto</span>
+      <div class="m-field filled" style="margin:0">192.168.1.20</div>
+      <div style="display:flex;gap:8px"><div class="m-field filled" style="margin:0">443</div><div class="m-field filled" style="margin:0">8443</div></div>
+      <div style="font-size:11.5px;color:var(--m-soft)">Porta del servizio su quel dispositivo · Porta da aprire su questo PC (0 = automatica)</div>
+    </div>
+    <div class="actions"><span class="m-btn">Chiudi</span><span class="m-btn primary">Aggiungi</span></div>
+  </div>
+</div>
+<p class="mock-caption">Il dialogo <span class="ui">Forwarding rete</span> durante la sessione (ricostruzione).</p>
+
+<p>Per chiudere un forward fai clic sul cestino: si chiudono anche le connessioni già aperte. Alla fine della sessione tutti i forward si chiudono da soli.</p>
+
+<h2 id="esempi">Esempi</h2>
+<table>
+  <tr><th>Esigenza</th><th>Destinazione</th></tr>
+  <tr><td>Desktop remoto Windows sul PC assistito</td><td>Il PC remoto stesso, porta 3389, poi apri <code>mstsc /v:localhost:&lt;porta&gt;</code></td></tr>
+  <tr><td>Pannello web di un NAS o firewall</td><td>Un altro dispositivo, per esempio 192.168.1.1, porta 443</td></tr>
+  <tr><td>Server SSH in ufficio</td><td>Un altro dispositivo, porta 22</td></tr>
+  <tr><td>Database sul PC assistito</td><td>Il PC remoto stesso, porta del database (per esempio 5432)</td></tr>
+</table>
+
+<h2 id="sicurezza">Sicurezza</h2>
+<ul>
+  <li>Se all'ID del tecnico è assegnato un <a href="permessi-id.html">profilo di permessi</a>, serve il permesso «Tunnel»: con <span class="ui">Sola visualizzazione</span> il forwarding non si apre.</li>
+  <li>Ogni canale aperto o negato viene registrato nell'<a href="audit-siem.html">audit</a> del PC assistito.</li>
+  <li>Spuntare un servizio salva anche la sua destinazione: se l'elenco di {{companyShort}} cambia, ciò che hai già attivato resta com'è.</li>
+  <li>Su iPhone e iPad un forward resta attivo solo con l'app in primo piano.</li>
+</ul>
+</article>
+</body>
+</html>

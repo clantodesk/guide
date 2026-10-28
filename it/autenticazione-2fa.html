@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifica in due passaggi (2FA) — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Verifica in due passaggi (2FA)</h1>
+<p class="lead">Oltre alla password, chi si collega deve inserire un codice a 6 cifre generato da un'app sul telefono. Una password rubata, da sola, non basta più.</p>
+
+<h2 id="attivare">Attivare la 2FA</h2>
+<ol class="steps">
+  <li>Sul PC da proteggere apri <span class="ui">Impostazioni → Sicurezza</span> e sblocca le impostazioni.</li>
+  <li>Nella sezione <span class="ui">2FA</span> spunta <span class="ui">Abilita autenticazione a due fattori</span>.</li>
+  <li>Inquadra il codice QR con un'app di autenticazione (Microsoft Authenticator, Google Authenticator, Authy…) e inserisci il codice a 6 cifre che mostra l'app.</li>
+</ol>
+<p>Da quel momento, a ogni connessione, dopo la password viene chiesto il <span class="ui">Codice di verifica</span>. In alternativa all'app, con <span class="ui">Bot Telegram</span> il codice arriva su Telegram.</p>
+
+<div class="mock">
+  <div class="dialog" style="margin:0 auto">
+    <h5><i data-icon="key"></i> Autenticazione a due fattori</h5>
+    <div class="m-field filled">482 913</div>
+    <div class="actions"><span class="m-btn">Annulla</span><span class="m-btn primary">OK</span></div>
+  </div>
+</div>
+<p class="mock-caption">Quello che vede il tecnico dopo la password.</p>
+
+<div class="note">
+  <p><strong>Diverso da RustDesk:</strong> chi si collega non può spuntare «ricorda questo dispositivo» per saltare il codice le volte successive. In RustDesk bastava copiare i dati dichiarati da un controller per eludere la 2FA; in {{name}} decide solo l'amministratore del PC protetto, con i controller fidati.</p>
+</div>
+
+<h2 id="controller-fidati">Controller fidati</h2>
+<p>Per i tecnici che si collegano spesso, l'amministratore del PC può esentarli dal codice. La password resta sempre obbligatoria.</p>
+<p>Ogni utente di ogni computer ha una <strong>chiave del dispositivo</strong>, unica e non copiabile da un altro PC. Il PC protetto salta la 2FA solo se il tecnico dimostra di possedere la chiave registrata per il suo ID: l'ID da solo non basta.</p>
+
+<h3>1. Il tecnico legge la propria chiave</h3>
+<p>Sul computer del tecnico: <span class="ui">Impostazioni → Sicurezza → Sicurezza in uscita → Chiave del dispositivo</span>, poi <span class="ui">Copia</span>. In alternativa da riga di comando: <code>clantodesk --device-key</code>. La chiave non è un segreto: si può inviare via email.</p>
+
+<h3>2. L'amministratore la aggiunge sul PC protetto</h3>
+<p>Nella sezione <span class="ui">2FA</span> fai clic su <span class="ui">Controller fidati</span>:</p>
+<div class="mock">
+  <div class="dialog wide" style="margin:0 auto">
+    <h5><i data-icon="shield-check"></i> Controller fidati</h5>
+    <p style="color:var(--m-soft);font-size:12px">Questi controller non devono inserire il codice di autenticazione a due fattori su questo PC. La password resta obbligatoria. Un controller è riconosciuto solo se dimostra di possedere la chiave registrata per il suo ID: l'ID da solo non basta.</p>
+    <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--m-border)"><b>123 456 789</b><code style="font-size:11px;flex:1">uX3k…Q9aT</code><i data-icon="trash"></i></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><div class="m-field" style="margin:0;flex:0 0 140px">ID del controller</div><div class="m-field" style="margin:0">Chiave del dispositivo</div><span class="m-btn primary">Aggiungi</span></div>
+    <div class="actions"><span class="m-btn">Chiudi</span></div>
+  </div>
+</div>
+<p>Si può fare anche da riga di comando, con privilegi di amministratore:</p>
+<pre><code>clantodesk --trust-controller 123456789 &lt;CHIAVE&gt;
+clantodesk --untrust-controller 123456789</code></pre>
+<p>Oppure per tutti i PC con il criterio <code>TrustedControllers</code> (<a href="gestione-centralizzata.html">Gestione centralizzata</a>).</p>
+<div class="note"><p>Con l'accesso diretto via IP l'esenzione non vale mai: serve sempre il codice.</p></div>
+
+<h2 id="obbligatoria">2FA obbligatoria</h2>
+<p>L'amministratore può imporre la 2FA con il criterio <code>RequireTwoFactor</code>. Il codice va comunque configurato sul PC (il segreto è diverso per ogni PC): finché non lo è, <strong>ogni connessione in entrata viene rifiutata</strong> e la sezione 2FA mostra in rosso: <span class="ui">La policy richiede l'autenticazione a due fattori: finché non la attivi, ogni connessione in entrata viene rifiutata.</span></p>
+
+<h2 id="sicurezza">Come viene protetto il codice</h2>
+<p>Il segreto della 2FA è cifrato dal servizio di {{name}} sul PC. Se fosse presente ma non leggibile (per esempio dopo aver copiato la configurazione su un altro PC), il PC rifiuta ogni accesso invece di accettare la sola password. In quel caso disattiva e riattiva la 2FA.</p>
+</article>
+</body>
+</html>

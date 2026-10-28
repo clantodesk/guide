@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risoluzione dei problemi — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Aiuto</p>
+<h1>Risoluzione dei problemi</h1>
+<p class="lead">I problemi più comuni e come risolverli. Se non trovi la soluzione, <a href="{{supportUrl}}">contatta l'assistenza di {{companyShort}}</a>.</p>
+
+<h2 id="server">La barra di stato non è verde</h2>
+<ul>
+  <li><span class="ui">Server {{companyShort}} non raggiungibile</span>: controlla la connessione a Internet. In una rete aziendale, verifica con l'IT che il firewall o il proxy non blocchino {{name}}; il proxy si imposta in <span class="ui">Impostazioni → Rete</span>.</li>
+  <li><span class="ui">Il servizio non è in esecuzione</span>: fai clic su <span class="ui">Avvia servizio</span>, oppure <span class="ui">Impostazioni → Generale → Servizio → Avvia</span>.</li>
+  <li><span class="ui">Pronto, server non gestito da {{companyShort}}</span>: il PC usa un server diverso da quello previsto. Reinstalla {{name}} dai <a href="installazione.html">download ufficiali</a>.</li>
+</ul>
+
+<h2 id="crittografia">«Impossibile verificare la crittografia end-to-end»</h2>
+<p>{{name}} non è riuscito a verificare l'identità del dispositivo remoto.</p>
+<ul>
+  <li>Con un dispositivo appena installato o riavviato, attendi qualche minuto: deve prima registrarsi sul server.</li>
+  <li>Se il dispositivo remoto è stato riportato a una versione precedente di {{name}}, la sua configurazione va ricreata (vedi <a href="disinstallazione.html#versioni-precedenti">Tornare a una versione precedente</a>).</li>
+  <li>Se l'avviso si ripete senza motivo, scegli <span class="ui">Disconnetti</span> e avvisa l'assistenza: potrebbe esserci un problema sulla rete.</li>
+</ul>
+
+<h2 id="rifiutato">La connessione viene rifiutata</h2>
+<table>
+  <tr><th>Messaggio o situazione</th><th>Causa e soluzione</th></tr>
+  <tr><td><span class="ui">Password errata</span></td><td>Controlla la password; se ruota, chiedi quella aggiornata.</td></tr>
+  <tr><td>La versione di {{name}} non è aggiornata</td><td>Il dispositivo remoto accetta solo client aggiornati: fai clic su <span class="ui">Aggiorna</span>.</td></tr>
+  <tr><td>Client non ufficiale</td><td>Reinstalla {{name}} dai download ufficiali.</td></tr>
+  <tr><td>Dispositivo non protetto</td><td>Il tuo computer non rispetta una regola: aggiorna il sistema, verifica antivirus e firewall. Vedi <a href="sicurezza-ingresso.html#dispositivi-protetti">Dispositivi protetti</a>.</td></tr>
+  <tr><td>Il dispositivo remoto non riesce a raggiungere clanto.it</td><td>Il PC assistito non può fare la verifica di sicurezza: deve poter raggiungere Internet.</td></tr>
+  <tr><td>Fuori dalle fasce orarie</td><td>Il PC accetta connessioni solo in certi orari: vedi <a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a>.</td></tr>
+  <tr><td>La policy richiede l'autenticazione a due fattori</td><td>Sul PC assistito la 2FA è obbligatoria ma non configurata: va attivata lì.</td></tr>
+  <tr><td>Nessuna risposta dopo la password</td><td>Il PC usa l'approvazione manuale: qualcuno deve fare clic su <span class="ui">Accetta</span>.</td></tr>
+</table>
+
+<h2 id="schermo-nero">Schermo nero o immagine ferma</h2>
+<ul>
+  <li><strong>macOS assistito</strong>: manca il permesso <strong>Registrazione schermo</strong> (vedi <a href="installazione.html#macos">Installazione su macOS</a>).</li>
+  <li><strong>Linux con Wayland</strong>: l'utente deve confermare la condivisione dello schermo; senza nessuno davanti al PC usa una sessione X11.</li>
+  <li>È attiva la <strong>modalità privacy</strong>: lo schermo è nero per chi è davanti al PC, non per te.</li>
+  <li>Connessione lenta: in <span class="ui">Impostazioni visualizzazione</span> scegli <span class="ui">Ottimizza tempo reazione</span>.</li>
+</ul>
+
+<h2 id="mouse">Mouse e tastiera non funzionano</h2>
+<ul>
+  <li>Chi ti assiste vede ma non controlla: nella finestra di gestione è spento il permesso tastiera/mouse, oppure il profilo del tuo ID è <span class="ui">Sola visualizzazione</span>.</li>
+  <li><strong>macOS assistito</strong>: manca il permesso <strong>Accessibilità</strong>.</li>
+  <li><strong>Windows</strong>: le finestre di amministrazione (Controllo account utente) non rispondono se {{name}} non è installato; usa <span class="ui">Richiedi elevazione dei diritti</span> o installalo.</li>
+  <li><strong>Tasti sbagliati</strong>: in <span class="ui">Impostazioni tastiera</span> prova <span class="ui">Modalità mappa</span>.</li>
+</ul>
+
+<h2 id="appunti-file">Copia e incolla o file non funzionano</h2>
+<p>Per i dispositivi nuovi appunti e copia di file sono spenti: attivali dal menu <span class="ui">Impostazioni visualizzazione</span>. Possono essere vietati anche dal PC assistito (<a href="controllo-file.html">Controllo dei file</a>) o dal tuo amministratore (<a href="sicurezza-uscita.html">Sicurezza in uscita</a>).</p>
+
+<h2 id="manomesso">«Eseguibile manomesso»</h2>
+<p>All'avvio {{name}} verifica che i propri file siano firmati. Se un file è stato modificato o sostituito (anche da un antivirus o da un'installazione interrotta), mostra «Eseguibile manomesso», indica il file e non parte. Reinstalla {{name}} scaricandolo dai <a href="installazione.html">download ufficiali</a>. L'evento viene registrato nell'audit (61180).</p>
+
+<h2 id="aggiornamento">L'aggiornamento non parte</h2>
+<ul>
+  <li>Con l'aggiornamento automatico, l'installazione aspetta che non ci siano sessioni attive.</li>
+  <li>Su macOS l'app deve essere nella cartella Applicazioni.</li>
+  <li>Su Linux funziona solo per le installazioni da <code>.deb</code> o <code>.rpm</code>.</li>
+</ul>
+
+<h2 id="webcam">La webcam non compare</h2>
+<ul>
+  <li>Il forwarding webcam va attivato <strong>su entrambi i PC</strong>.</li>
+  <li>Windows: serve Windows 11 con {{name}} installato.</li>
+  <li>macOS: serve macOS 13+, app in Applicazioni e camera virtuale attivata e approvata.</li>
+  <li>Linux: serve il modulo <code>v4l2loopback</code>.</li>
+</ul>
+</article>
+</body>
+</html>

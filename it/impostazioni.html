@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le impostazioni — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Le impostazioni</h1>
+<p class="lead">Si aprono dall'icona <i data-icon="menu"></i> in alto a destra nella finestra principale, in una nuova scheda.</p>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title"><span class="tab ghost"><img data-src="{{logo}}" alt="">Home</span><span class="tab">Impostazioni</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:360px">
+      <div class="set-nav rel">
+        <div style="font-weight:700;font-size:15px;padding-bottom:10px">Impostazioni</div>
+        <div><i data-icon="settings"></i>Generale</div>
+        <div class="on"><i data-icon="shield"></i>Sicurezza</div>
+        <div><i data-icon="report"></i>Report sessioni</div>
+        <div><i data-icon="globe"></i>Rete</div>
+        <div><i data-icon="monitor"></i>Visualizzazione</div>
+        <div><i data-icon="users"></i>Account</div>
+        <div><i data-icon="printer"></i>Stampante</div>
+        <div><i data-icon="info"></i>Info programma</div>
+        <span class="pin" style="top:40px">1</span>
+      </div>
+      <div class="set-body">
+        <span class="m-btn primary rel" style="height:38px"><i data-icon="shield"></i>Sblocca impostazioni sicurezza<span class="pin">2</span></span>
+        <div class="set-card locked">
+          <h5>Permessi</h5>
+          <span class="m-select">Profilo personalizzato</span>
+          <div class="opt"><span class="cb on"></span>Abilita tastiera/mouse</div>
+          <div class="opt"><span class="cb on"></span>Abilita appunti</div>
+          <div class="opt"><span class="cb on"></span>Abilita trasferimento file</div>
+        </div>
+        <div class="set-card locked"><h5>Password</h5><span class="m-select">Accetta sessioni con entrambe le password</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span>Le schede delle impostazioni. <span class="ui">Stampante</span> c'è solo su Windows.</span></li>
+  <li><b>2</b><span>Con {{name}} installato, le schede <span class="ui">Sicurezza</span>, <span class="ui">Report sessioni</span> e <span class="ui">Rete</span> sono bloccate: per modificarle fai clic su <span class="ui">Sblocca impostazioni sicurezza</span> e conferma con la password di amministratore (o il PIN di sblocco, se impostato).</span></li>
+</ol>
+
+<h2 id="schede">Le schede</h2>
+<table>
+  <tr><th>Scheda</th><th>Contenuto</th></tr>
+  <tr><td><span class="ui">Generale</span></td><td>Avvio e arresto del servizio, tema (<span class="ui">Chiaro</span>, <span class="ui">Scuro</span>, <span class="ui">Sistema</span>), lingua, codec hardware, microfono, <strong>registrazione</strong> automatica delle sessioni e cartella dei video, e la sezione <span class="ui">Altro</span> con <span class="ui">Aggiornamento automatico</span>, rendering e opzioni di connessione.</td></tr>
+  <tr><td><span class="ui">Sicurezza</span></td><td>Tutto ciò che riguarda chi può collegarsi a questo PC e cosa può fare: <a href="password-accesso.html">permessi e password</a>, <a href="autenticazione-2fa.html">2FA</a>, <a href="audit-siem.html">Audit</a>, <a href="permessi-id.html">ID autorizzati</a>, <a href="sicurezza-ingresso.html">Sicurezza in ingresso</a>, <a href="sicurezza-uscita.html">Sicurezza in uscita</a>, <a href="forwarding-rete.html">Forwarding</a>.</td></tr>
+  <tr><td><span class="ui">Report sessioni</span></td><td>Lo <a href="report-sessioni.html">storico delle connessioni</a> ricevute.</td></tr>
+  <tr><td><span class="ui">Rete</span></td><td>Proxy e opzioni di connessione. I server di {{companyShort}} sono fissati e non modificabili.</td></tr>
+  <tr><td><span class="ui">Visualizzazione</span></td><td>Le impostazioni predefinite delle sessioni che apri: scala, qualità, codec e <span class="ui">Altre opzioni predefinite</span>, compresa la proposta della modalità privacy a inizio sessione.</td></tr>
+  <tr><td><span class="ui">Account</span></td><td>Accesso all'account, quando disponibile.</td></tr>
+  <tr><td><span class="ui">Stampante</span></td><td>Installazione della stampante virtuale e gestione delle stampe ricevute da remoto (solo Windows).</td></tr>
+  <tr><td><span class="ui">Info programma</span></td><td>Versione, data di build, <strong>Impronta di sicurezza</strong> e ID di questo dispositivo, link all'informativa privacy, al sito e all'assistenza.</td></tr>
+</table>
+
+<h2 id="sicurezza">La scheda Sicurezza, sezione per sezione</h2>
+<table>
+  <tr><th>Sezione</th><th>Pagina della guida</th></tr>
+  <tr><td><span class="ui">Permessi</span>, <span class="ui">Password</span></td><td><a href="password-accesso.html">Password e modalità di accesso</a></td></tr>
+  <tr><td><span class="ui">2FA</span></td><td><a href="autenticazione-2fa.html">Verifica in due passaggi</a></td></tr>
+  <tr><td><span class="ui">Audit</span></td><td><a href="audit-siem.html">Audit e SIEM</a></td></tr>
+  <tr><td><span class="ui">ID</span></td><td>Pulsante <span class="ui">Cambia ID</span>, se consentito.</td></tr>
+  <tr><td><span class="ui">Sicurezza</span></td><td>Rilevamento LAN, accesso diretto via IP, elenchi IP e <a href="permessi-id.html">ID autorizzati</a>, chiusura automatica per inattività, sblocco con PIN.</td></tr>
+  <tr><td><span class="ui">Sicurezza in ingresso</span></td><td><a href="sicurezza-ingresso.html">Dispositivi protetti e filigrane</a>, <a href="controllo-file.html">controllo dei file ricevuti</a></td></tr>
+  <tr><td><span class="ui">Sicurezza in uscita</span></td><td><a href="sicurezza-uscita.html">Sicurezza in uscita</a>, <span class="ui">Chiave del dispositivo</span></td></tr>
+  <tr><td><span class="ui">Forwarding</span></td><td><a href="forwarding-rete.html">Forwarding rete</a> e <a href="forwarding-webcam.html">webcam</a></td></tr>
+</table>
+
+<h2 id="predefiniti">Impostazioni predefinite più sicure</h2>
+<p>Rispetto a RustDesk, {{name}} parte con impostazioni più prudenti. Puoi sempre cambiarle; un valore che scegli tu prevale sul predefinito.</p>
+<ul>
+  <li><strong>Su questo PC, quando ti assistono:</strong> chiusura delle sessioni inattive dopo 10 minuti; rilevamento nella rete locale, tunnel TCP, riavvio remoto e terminale disattivati.</li>
+  <li><strong>Sui dispositivi a cui ti colleghi per la prima volta:</strong> scala adattiva, appunti e audio disattivati, copia e incolla di file non consentito, cursore remoto visibile.</li>
+</ul>
+
+<h2 id="gestite">Impostazioni gestite dall'organizzazione</h2>
+<p>Se un'opzione è impostata dall'amministratore (criteri di gruppo, MDM o file di policy), compare bloccata e non si può modificare. Se l'amministratore ha bloccato tutto, in alto compare <span class="ui">Impostazioni gestite dall'organizzazione</span> e si possono cambiare solo tema e lingua. Vedi <a href="gestione-centralizzata.html">Gestione centralizzata</a>.</p>
+
+<h2 id="quando">Quando valgono le modifiche</h2>
+<ul>
+  <li>Quasi tutte le impostazioni di sicurezza valgono <strong>dalla connessione successiva</strong>; le sessioni già aperte mantengono le regole con cui sono entrate.</li>
+  <li>Le impostazioni imposte dall'amministratore valgono dopo il riavvio del servizio o del PC.</li>
+</ul>
+</article>
+</body>
+</html>

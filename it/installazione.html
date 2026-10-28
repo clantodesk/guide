@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download e installazione — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Per iniziare</p>
+<h1>Download e installazione</h1>
+<p class="lead">Scarica {{name}} per il tuo sistema e installalo in pochi passaggi.</p>
+
+<h2 id="download">Download</h2>
+<div data-downloads class="downloads"></div>
+<p>I file sono pubblicati su <a href="{{releasesUrl}}">{{releasesUrl}}</a>. Scarica {{name}} solo da qui o dai link forniti da {{companyShort}}: le versioni ufficiali sono firmate digitalmente e si rifiutano di partire se un file è stato modificato.</p>
+
+<h2 id="windows">Windows</h2>
+<div class="platforms"><span class="tag">Windows 10</span><span class="tag">Windows 11</span><span class="tag">64 bit</span></div>
+<ol class="steps">
+  <li>Scarica il file <code>{{filePrefix}}-<em>versione</em>-x86_64.exe</code> e aprilo con un doppio clic. Il programma parte subito, anche senza installarlo: per una singola assistenza puoi già comunicare ID e password.</li>
+  <li>Per installarlo in modo permanente, fai clic su <span class="ui">Installa</span> nel pannello sinistro.</li>
+  <li>Nella finestra <span class="ui">Installazione</span> scegli le opzioni e conferma con <span class="ui">Accetta e installa</span>. Windows chiede il permesso di amministratore.</li>
+</ol>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Installazione</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div style="padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:12px;color:var(--m-soft)">Percorso installazione</div>
+      <div style="display:flex;gap:8px"><div class="m-field filled">C:\Program Files\ClantoDesk</div><span class="m-btn">Modifica percorso</span></div>
+      <div class="opt rel" style="display:inline-flex"><span class="cb on"></span>Crea i collegamenti nel menu Start</div>
+      <div class="opt"><span class="cb on"></span>Crea un'icona sul desktop</div>
+      <div class="opt rel" style="align-self:flex-start;padding-right:14px"><span class="cb on"></span>Installa la stampante {{name}}<span class="pin mid">1</span></div>
+      <div style="font-size:12px;color:var(--m-soft)">Avviando l'installazione, accetti i termini del contratto di licenza. <span style="color:var(--m-accent)">Contratto di licenza utente finale</span></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+        <span class="m-btn">Esegui senza installare</span><span class="m-btn">Annulla</span><span class="m-btn primary">Accetta e installa</span>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend"><li><b>1</b><span>La stampante virtuale permette a chi ti assiste di stampare sulle tue stampanti. Puoi installarla anche dopo, da <span class="ui">Impostazioni → Stampante</span>.</span></li></ol>
+
+<div class="tip">
+  <p><strong>Perché installarlo?</strong> Installato, {{name}} funziona come servizio: resta raggiungibile anche prima dell'accesso a Windows, può controllare le richieste di Controllo account utente, si aggiorna da solo e offre la camera virtuale del <a href="forwarding-webcam.html">forwarding webcam</a>.</p>
+</div>
+
+<h3 id="msi">Distribuzione su molti PC (MSI)</h3>
+<p>Per installare {{name}} con Intune, SCCM, criteri di gruppo o altri strumenti usa il pacchetto <code>.msi</code>:</p>
+<pre><code>msiexec /i "{{filePrefix}}-<em>versione</em>-x86_64.msi" /qn</code></pre>
+<p>Il pacchetto installa e avvia il servizio. Le impostazioni si distribuiscono separatamente con i <a href="gestione-centralizzata.html">criteri di gruppo</a>. Per rimuoverlo vedi <a href="disinstallazione.html">Disinstallazione</a>.</p>
+
+<h2 id="macos">macOS</h2>
+<div class="platforms"><span class="tag">Apple Silicon</span><span class="tag">Intel</span></div>
+<ol class="steps">
+  <li>Scarica il file <code>.dmg</code> adatto al tuo Mac (Apple Silicon per M1 e successivi), aprilo e trascina l'icona dell'app nella cartella <strong>Applicazioni</strong>.</li>
+  <li>Apri l'app dalla cartella Applicazioni. Gli aggiornamenti automatici e la camera virtuale funzionano solo da lì.</li>
+  <li>Concedi i permessi richiesti da macOS. Nel pannello sinistro compaiono i riquadri con il pulsante <span class="ui">Configura</span>, che apre il punto giusto di <strong>Impostazioni di Sistema → Privacy e sicurezza</strong>.</li>
+</ol>
+<table>
+  <tr><th>Permesso di macOS</th><th>A cosa serve</th></tr>
+  <tr><td><strong>Registrazione schermo</strong></td><td>Indispensabile per farti vedere lo schermo da chi ti assiste.</td></tr>
+  <tr><td><strong>Accessibilità</strong></td><td>Permette a chi ti assiste di usare mouse e tastiera.</td></tr>
+  <tr><td><strong>Monitoraggio input</strong></td><td>Serve sul Mac del tecnico per inviare correttamente i tasti al dispositivo remoto.</td></tr>
+</table>
+<div class="note">
+  <p>Dopo aver concesso un permesso, macOS può chiedere di riaprire l'app. Se lo schermo resta nero per chi ti assiste, controlla che {{name}} sia attivo in <strong>Registrazione schermo</strong>.</p>
+</div>
+
+<h2 id="linux">Linux</h2>
+<p>Installa il pacchetto adatto alla tua distribuzione:</p>
+<pre><code># Debian, Ubuntu e derivate
+sudo apt install ./{{filePrefix}}-<em>versione</em>-x86_64.deb
+
+# Fedora, RHEL e derivate
+sudo dnf install ./{{filePrefix}}-<em>versione</em>-x86_64.rpm</code></pre>
+<p>Il pacchetto installa il servizio di sistema. Con le sessioni grafiche <strong>Wayland</strong>, la condivisione dello schermo richiede una conferma a ogni sessione; per l'accesso non presidiato (senza nessuno davanti al PC) usa una sessione X11. Le guide dettagliate sono su <a href="{{supportUrl}}">{{supportUrl}}</a>.</p>
+
+<h2 id="mobile">Android e iOS</h2>
+<p>Su telefoni e tablet {{name}} si usa soprattutto per collegarsi ai computer; su Android il telefono può anche essere assistito. Installazione e permessi sono spiegati in <a href="dispositivi-mobili.html">Telefoni e tablet</a>. Per sapere da dove scaricare l'app per il tuo dispositivo, segui le indicazioni di {{companyShort}}.</p>
+
+<h2 id="requisiti">Requisiti di rete</h2>
+<p>{{name}} si collega ai server di {{companyShort}} tramite Internet. Nelle reti aziendali con firewall restrittivi può servire consentire le connessioni in uscita verso i server indicati da {{companyShort}}. Se la barra di stato non diventa verde, vedi <a href="risoluzione-problemi.html#server">Risoluzione dei problemi</a>.</p>
+</article>
+</body>
+</html>

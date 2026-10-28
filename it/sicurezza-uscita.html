@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicurezza in uscita — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Sicurezza in uscita</h1>
+<p class="lead">Limita cosa può fare <strong>questo PC</strong> quando si collega ad altri dispositivi: utile per postazioni di assistenza con regole aziendali.</p>
+<p>Le opzioni sono in <span class="ui">Impostazioni → Sicurezza → Sicurezza in uscita</span>. Sono tutte attive di default; togli la spunta per vietare.</p>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Impostazioni</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:0">
+      <div class="set-body">
+        <div class="set-card">
+          <h5>Sicurezza in uscita</h5>
+          <div class="opt"><span class="cb"></span>Consenti trasferimento file e copia e incolla di file</div>
+          <div class="opt"><span class="cb on"></span>Consenti condivisione appunti</div>
+          <div class="opt"><span class="cb on"></span>Consenti port forwarding e RDP</div>
+          <div class="opt"><span class="cb"></span>Consenti terminale</div>
+          <div class="opt"><span class="cb on"></span>Consenti stampante remota</div>
+          <div class="opt"><span class="cb"></span>Consenti registrazione sessione</div>
+          <p style="margin:8px 0 0"><span class="m-btn small"><i data-icon="key"></i>Chiave del dispositivo</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<table>
+  <tr><th>Opzione</th><th>Se tolta, questo PC non può…</th></tr>
+  <tr><td><span class="ui">Consenti trasferimento file e copia e incolla di file</span></td><td>aprire il trasferimento file né copiare file da o verso il PC remoto.</td></tr>
+  <tr><td><span class="ui">Consenti condivisione appunti</span></td><td>copiare e incollare testo e immagini con il PC remoto.</td></tr>
+  <tr><td><span class="ui">Consenti port forwarding e RDP</span></td><td>aprire tunnel TCP, forwarding o sessioni RDP.</td></tr>
+  <tr><td><span class="ui">Consenti terminale</span></td><td>aprire il terminale remoto.</td></tr>
+  <tr><td><span class="ui">Consenti stampante remota</span></td><td>stampare sulle stampanti del PC remoto.</td></tr>
+  <tr><td><span class="ui">Consenti registrazione sessione</span></td><td>registrare video delle sessioni.</td></tr>
+</table>
+
+<div class="note">
+  <p>Le regole valgono solo per {{name}} su questo PC: non impediscono di usare un altro programma per fare la stessa cosa. Per renderle obbligatorie su tutti i PC usa i criteri <code>Outgoing…</code> (<a href="gestione-centralizzata.html">Gestione centralizzata</a>).</p>
+</div>
+
+<h2 id="chiave">Chiave del dispositivo</h2>
+<p>Il pulsante <span class="ui">Chiave del dispositivo</span> mostra la chiave che identifica il tuo utente su questo PC. Comunicala all'amministratore di un PC remoto per essere aggiunto ai suoi <a href="autenticazione-2fa.html#controller-fidati">controller fidati</a>. Non è un segreto.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La finestra principale — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Per iniziare</p>
+<h1>La finestra principale</h1>
+<p class="lead">Tutto quello che serve per farti assistere o per collegarti a un altro dispositivo è in questa finestra.</p>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title">
+      <span class="tab"><img data-src="{{logo}}" alt="">Home</span>
+      <span class="grow"></span>
+      <span class="ctl rel"><i data-icon="menu"></i><span class="pin">7</span></span>
+      <span class="ctl">—</span><span class="ctl">▢</span><span class="ctl"><i data-icon="x"></i></span>
+    </div>
+    <div class="win-body">
+      <div class="home-left">
+        <img data-src="{{logo}}" alt="" style="width:52px;height:52px;object-fit:contain">
+        <div>
+          <div style="font-weight:700;font-size:15px">{{name}}</div>
+          <div style="color:var(--m-soft);font-size:11.5px">Questa è una versione modificata di Rustdesk per utilizzare i server europei della {{companyShort}} per effettuare l'accesso. Puoi connetterti solo ad altre istanze {{name}}.</div>
+        </div>
+        <div class="rel" style="border-left:3px solid var(--m-accent);padding-left:10px">
+          <div class="home-label">ID <i data-icon="dots"></i></div>
+          <div class="home-id">123 456 789</div>
+          <span class="pin left mid" style="left:-27px">1</span>
+        </div>
+        <div class="rel" style="padding-left:13px">
+          <div class="home-label">Password monouso</div>
+          <div class="home-pass">k7m2xq <span class="m-icons"><i data-icon="refresh"></i><i data-icon="pencil"></i></span></div>
+          <span class="pin left mid" style="left:-14px">2</span>
+        </div>
+      </div>
+      <div class="home-right">
+        <div class="connect-card">
+          <h5>Controlla desktop remoto <span style="color:var(--m-soft);font-weight:400">ⓘ</span></h5>
+          <div class="m-field big rel">Inserisci ID remoto<span class="pin">3</span></div>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:10px">
+            <span class="rel" style="display:inline-flex;gap:6px"><span class="m-btn primary small">Connetti</span><span class="m-btn small"><i data-icon="dots"></i></span><span class="pin">4</span></span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;color:var(--m-soft)">
+          <span class="rel" style="display:inline-flex;gap:14px;padding-right:6px"><span style="color:var(--m-accent)"><i data-icon="clock"></i></span><i data-icon="star"></i><i data-icon="globe"></i><i data-icon="users"></i><span class="pin">5</span></span>
+          <span style="flex:1"></span><i data-icon="search"></i>
+        </div>
+        <div class="peers">
+          <div class="peer"><div class="shot" style="background:#3c74c4"><i data-icon="windows"></i></div><div class="meta"><span class="dot"></span><b>PC-UFFICIO</b><small>987 654 321</small></div></div>
+          <div class="peer"><div class="shot" style="background:#6e6e73"><i data-icon="apple"></i></div><div class="meta"><span class="dot"></span><b>MacBook-Anna</b><small>456 123 789</small></div></div>
+          <div class="peer"><div class="shot" style="background:#e07a1f"><i data-icon="linux"></i></div><div class="meta"><span class="dot gray"></span><b>srv-magazzino</b><small>321 789 654</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="m-status"><span class="rel" style="display:flex;align-items:center;gap:8px;padding-right:18px"><span class="dot"></span>Pronto per la connessione tramite server {{companyShort}}<span class="pin">6</span></span></div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span><strong>ID</strong>: il numero che identifica questo dispositivo. Comunicalo a chi deve assisterti. Doppio clic per copiarlo.</span></li>
+  <li><b>2</b><span><strong>Password monouso</strong>: serve a chi si collega. <i data-icon="refresh"></i> ne genera una nuova, <i data-icon="pencil"></i> apre le impostazioni della password.</span></li>
+  <li><b>3</b><span><strong>Controlla desktop remoto</strong>: qui scrivi l'ID del dispositivo a cui vuoi collegarti.</span></li>
+  <li><b>4</b><span><span class="ui">Connetti</span> apre il controllo remoto; il pulsante <i data-icon="dots"></i> accanto offre <span class="ui">Trasferisci file</span>, <span class="ui">Terminale (beta)</span> e <span class="ui">Tunnel TCP</span>.</span></li>
+  <li><b>5</b><span>Le schede a icone: <span class="ui">Sessioni recenti</span>, <span class="ui">Preferiti</span>, <span class="ui">Rilevate</span> (dispositivi nella stessa rete) e <span class="ui">Rubrica</span>.</span></li>
+  <li><b>6</b><span>La <strong>barra di stato</strong> dice se {{name}} è pronto a ricevere connessioni.</span></li>
+  <li><b>7</b><span>Apre le <a href="impostazioni.html">impostazioni</a>.</span></li>
+</ol>
+
+<h2 id="id-password">ID e password</h2>
+<p>Per farsi assistere bastano due informazioni: l'<strong>ID</strong> e la <strong>password</strong>. L'ID non cambia; la password monouso può cambiare da sola, a ogni sessione o dopo un certo tempo, se l'amministratore ha attivato la rotazione: in quel caso sotto la password compare <span class="ui">Cambia tra 12:34</span>.</p>
+<div class="warn">
+  <p>Comunica ID e password solo a persone di fiducia, per esempio al telefono con l'assistenza di {{companyShort}}. Nessun tecnico serio te li chiederà con un messaggio inatteso.</p>
+</div>
+<p>Se l'amministratore ha impostato una password fissa, in alto compare <span class="ui">È impostata una password permanente (nascosta).</span> Le modalità di accesso sono spiegate in <a href="password-accesso.html">Password e modalità di accesso</a>.</p>
+
+<h2 id="stato">La barra di stato</h2>
+<table>
+  <tr><th>Indicatore</th><th>Significato</th></tr>
+  <tr><td><span class="dot" style="display:inline-block;background:#32bea6"></span> <span class="ui">Pronto per la connessione tramite server {{companyShort}}</span></td><td>Tutto a posto: il dispositivo è raggiungibile tramite i server di {{companyShort}}. Il nome del server compare passando il mouse sulla scritta.</td></tr>
+  <tr><td><span class="dot" style="display:inline-block;background:#e69500"></span> <span class="ui">Connessione al server {{companyShort}}…</span></td><td>Sta contattando il server: di solito dura pochi secondi.</td></tr>
+  <tr><td><span class="dot red" style="display:inline-block"></span> <span class="ui">Server {{companyShort}} non raggiungibile</span></td><td>Manca la connessione a Internet o un firewall blocca il collegamento. Vedi <a href="risoluzione-problemi.html#server">Risoluzione dei problemi</a>.</td></tr>
+  <tr><td><span class="dot" style="display:inline-block;background:#e69500"></span> <span class="ui">Il servizio non è in esecuzione</span></td><td>Il servizio è fermo: fai clic su <span class="ui">Avvia servizio</span> accanto alla scritta.</td></tr>
+  <tr><td><span class="dot" style="display:inline-block;background:#e69500"></span> <span class="ui">Pronto, server non gestito da {{companyShort}}</span></td><td>Il dispositivo usa un server diverso da quelli previsti. Avvisa l'assistenza.</td></tr>
+</table>
+
+<h2 id="installa">Installare {{name}} sul PC</h2>
+<p>Su Windows, se hai avviato {{name}} senza installarlo, il pannello sinistro mostra un avviso con il pulsante <span class="ui">Installa</span>. Installarlo è consigliato: senza installazione alcune finestre di sistema (come le richieste di Controllo account utente) non possono essere controllate da remoto e non sono disponibili aggiornamenti automatici e camera virtuale. Vedi <a href="installazione.html">Download e installazione</a>.</p>
+
+<h2 id="dispositivi">Dispositivi recenti, preferiti e rubrica</h2>
+<ul>
+  <li><strong>Sessioni recenti</strong>: i dispositivi a cui ti sei collegato. Il pallino verde indica che sono online.</li>
+  <li><strong>Preferiti</strong>: aggiungi un dispositivo dal suo menu con <span class="ui">Aggiungi ai preferiti</span>.</li>
+  <li><strong>Rilevate</strong>: i dispositivi con {{name}} nella stessa rete locale, se il rilevamento è attivo.</li>
+  <li><strong>Rubrica</strong>: i dispositivi salvati nel tuo account, se disponibile.</li>
+</ul>
+<p>Con il tasto destro su un dispositivo (o i tre puntini) trovi: <span class="ui">Connetti</span>, <span class="ui">Trasferisci file</span>, <span class="ui">Terminale (beta)</span>, <span class="ui">Tunnel TCP</span>, <span class="ui">Collegati sempre tramite relay</span>, <span class="ui">Crea collegamento sul desktop</span> (Windows), <span class="ui">Rinomina</span>, <span class="ui">Dimentica password</span>, <span class="ui">Aggiungi ai preferiti</span> e <span class="ui">Rimuovi</span>. Con <i data-icon="search"></i> cerchi per ID o nome.</p>
+</article>
+</body>
+</html>

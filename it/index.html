@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida di {{name}}</title>
+<meta name="description" content="Guida completa all'uso di {{name}}: assistenza remota, trasferimento file, forwarding, sicurezza e amministrazione.">
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+
+<div class="hero">
+  <img data-src="{{logo}}" alt="Logo di {{name}}">
+  <div>
+    <h1>Guida di {{name}}</h1>
+    <p class="lead">Assistenza e controllo remoto di computer, telefoni e tablet, con strumenti di sicurezza pensati per le aziende.</p>
+  </div>
+</div>
+
+<p>{{name}} permette di vedere e usare un altro dispositivo come se fossi davanti a lui: per assistere un collega, lavorare sul PC dell'ufficio da casa o far intervenire un tecnico di {{companyShort}}. Questa guida spiega passo per passo tutte le funzioni, con le schermate dell'app.</p>
+
+<div class="note">
+  <p><strong>Usa {{name}} solo sui tuoi dispositivi o con l'autorizzazione del proprietario.</strong> L'accesso a un dispositivo senza permesso è vietato.</p>
+</div>
+
+<h2 id="da-dove-iniziare">Da dove iniziare</h2>
+
+<div class="cards">
+  <a class="card" href="installazione.html"><h3><i data-icon="download"></i> Scarica e installa</h3><p>Windows, macOS, Linux e dispositivi mobili.</p></a>
+  <a class="card" href="primi-passi.html"><h3><i data-icon="home"></i> La finestra principale</h3><p>Il tuo ID, la password e lo stato della connessione.</p></a>
+  <a class="card" href="connettersi.html"><h3><i data-icon="monitor"></i> Assistere un dispositivo</h3><p>Collegarsi a un altro computer e lavorarci sopra.</p></a>
+  <a class="card" href="ricevere-assistenza.html"><h3><i data-icon="users"></i> Ricevere assistenza</h3><p>Cosa vedi quando un tecnico si collega a te.</p></a>
+</div>
+
+<h2 id="in-piu">Cosa c'è in più</h2>
+
+<p>{{name}} nasce dal progetto open source RustDesk e aggiunge molte funzioni per l'uso professionale:</p>
+
+<div class="cards">
+  <a class="card" href="forwarding-rete.html"><h3><i data-icon="network"></i> Forwarding rete</h3><p>Raggiungere NAS, stampanti o firewall nella rete del PC assistito.</p></a>
+  <a class="card" href="forwarding-webcam.html"><h3><i data-icon="camera"></i> Forwarding webcam</h3><p>La webcam del tecnico come camera virtuale per Teams e Zoom.</p></a>
+  <a class="card" href="autenticazione-2fa.html"><h3><i data-icon="key"></i> 2FA e controller fidati</h3><p>Verifica in due passaggi decisa da chi riceve l'accesso.</p></a>
+  <a class="card" href="sicurezza-ingresso.html"><h3><i data-icon="shield-check"></i> Dispositivi protetti</h3><p>Accesso solo da computer aggiornati, in orari stabiliti, con filigrana.</p></a>
+  <a class="card" href="permessi-id.html"><h3><i data-icon="users"></i> Permessi per ID</h3><p>Sola visualizzazione, assistenza o controllo completo per ogni tecnico.</p></a>
+  <a class="card" href="controllo-file.html"><h3><i data-icon="shield"></i> Controllo dei file</h3><p>Scansione antivirus e quarantena dei file ricevuti.</p></a>
+  <a class="card" href="report-sessioni.html"><h3><i data-icon="report"></i> Report sessioni</h3><p>Storico verificabile di accessi, file e permessi, esportabile in CSV.</p></a>
+  <a class="card" href="audit-siem.html"><h3><i data-icon="list"></i> Audit e SIEM</h3><p>Eventi inviati a syslog o al registro eventi di Windows.</p></a>
+  <a class="card" href="sicurezza-uscita.html"><h3><i data-icon="lock"></i> Sicurezza in uscita</h3><p>Limitare cosa può fare questo PC quando assiste altri.</p></a>
+  <a class="card" href="gestione-centralizzata.html"><h3><i data-icon="sliders"></i> Gestione centralizzata</h3><p>Criteri di gruppo su Windows, profili MDM su telefoni e Mac.</p></a>
+  <a class="card" href="aggiornamenti.html"><h3><i data-icon="refresh"></i> Aggiornamenti automatici</h3><p>Nuove versioni installate senza chiedere la password di amministratore.</p></a>
+  <a class="card" href="dispositivi-mobili.html"><h3><i data-icon="mobile"></i> Telefoni e tablet</h3><p>Notifiche della chat, icona flottante e accesso protetto.</p></a>
+</div>
+
+<h2 id="convenzioni">Come leggere la guida</h2>
+
+<ul>
+  <li>Le parole in <span class="ui">grassetto</span> sono i nomi esatti di pulsanti e voci dell'app.</li>
+  <li>Le schermate sono ricostruite e possono differire leggermente dall'app sul tuo dispositivo; i numeri arancioni <span class="pin" style="position:static;display:inline-block">1</span> sono spiegati sotto ogni figura.</li>
+  <li>Chiamiamo <strong>PC controllato</strong> (o host) il dispositivo che riceve l'assistenza e <strong>controller</strong> quello del tecnico che si collega.</li>
+  <li>Le etichette <span class="tag">Windows</span> <span class="tag">macOS</span> indicano le piattaforme su cui una funzione è disponibile.</li>
+</ul>
+
+<p>Serve aiuto? <a href="{{supportUrl}}" data-if="supportUrl">Contatta l'assistenza di {{companyShort}}</a><span data-if="email"> oppure scrivi a <a href="{{emailUrl}}">{{email}}</a></span>.</p>
+
+</article>
+</body>
+</html>

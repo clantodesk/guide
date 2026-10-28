@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID autorizzati e permessi — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>ID autorizzati e permessi</h1>
+<p class="lead">Accetta connessioni solo da certi ID e dai a ciascuno i permessi che gli servono: sola visione a un collega, assistenza completa al tecnico.</p>
+
+<h2 id="attivare">Attivare l'elenco</h2>
+<ol class="steps">
+  <li>Apri <span class="ui">Impostazioni → Sicurezza</span> e sblocca le impostazioni.</li>
+  <li>Nella sezione <span class="ui">Sicurezza</span> spunta <span class="ui">Usa elenco ID autorizzati</span>: si apre la finestra <span class="ui">ID autorizzati</span>.</li>
+  <li>Aggiungi una riga per ogni ID (o gruppo di ID) con <span class="ui">Aggiungi ID</span>, scegli il profilo e conferma con <span class="ui">OK</span>.</li>
+</ol>
+
+<div class="mock">
+  <div class="dialog wide" style="margin:0 auto;width:640px">
+    <h5><i data-icon="users"></i> ID autorizzati</h5>
+    <p style="color:var(--m-soft);font-size:12px">Sono supportati i caratteri jolly: '*' corrisponde a un numero qualsiasi di caratteri, '?' a un solo carattere</p>
+    <table class="m-table">
+      <tr><th>ID o pattern</th><th>Nome</th><th>Profilo</th><th></th></tr>
+      <tr><td>123456789</td><td>Mario (assistenza {{companyShort}})</td><td><span class="m-select" style="min-width:150px">Controllo completo</span></td><td><i data-icon="trash"></i></td></tr>
+      <tr><td>987654321</td><td>Ufficio contabilità</td><td><span class="m-select" style="min-width:150px">Sola visualizzazione</span></td><td><i data-icon="trash"></i></td></tr>
+      <tr><td>55500*</td><td>Tecnici sede</td><td><span class="m-select" style="min-width:150px">Profilo personalizzato</span> <span class="m-btn small">Modifica</span></td><td><i data-icon="trash"></i></td></tr>
+    </table>
+    <p style="margin-top:10px"><span class="m-btn small"><i data-icon="plus"></i>Aggiungi ID</span></p>
+    <div class="actions"><span class="m-btn">Annulla</span><span class="m-btn primary">OK</span></div>
+  </div>
+</div>
+
+<h2 id="profili">I profili</h2>
+<table>
+  <tr><th>Profilo</th><th>Cosa può fare</th></tr>
+  <tr><td><span class="ui">Sola visualizzazione</span></td><td>Solo guardare lo schermo.</td></tr>
+  <tr><td><span class="ui">Assistenza</span></td><td>Tastiera e mouse, appunti, file, audio, riavvio, blocco dell'input, modalità privacy, stampante remota.</td></tr>
+  <tr><td><span class="ui">Controllo completo</span></td><td>Tutti i permessi. È il profilo delle righe senza un profilo scelto.</td></tr>
+  <tr><td><span class="ui">Profilo personalizzato</span></td><td>Solo i permessi spuntati con <span class="ui">Modifica</span>.</td></tr>
+</table>
+<p>Il forwarding richiede il permesso «Tunnel» e la webcam il permesso «Fotocamera» del profilo: con <span class="ui">Sola visualizzazione</span> non si apre nessuno dei due.</p>
+
+<div class="note">
+  <ul style="margin:0">
+    <li>Il profilo non può dare più dei <a href="password-accesso.html#permessi">permessi generali</a> del PC: se un permesso è spento lì, resta spento per tutti.</li>
+    <li>Se un ID corrisponde a più righe vale la più precisa: prima l'ID esatto, poi il pattern più specifico, infine <code>*</code>.</li>
+    <li>Chi è davanti al PC può comunque togliere permessi durante la sessione.</li>
+  </ul>
+</div>
+
+<div class="warn">
+  <p>L'ID è dichiarato da chi si collega: l'elenco riduce chi può provare ad accedere, ma <strong>non sostituisce la password o la 2FA</strong>.</p>
+</div>
+
+<h2 id="report">Nel report</h2>
+<p>Il <a href="report-sessioni.html">report sessioni</a> mostra per ogni connessione il profilo applicato (colonna <span class="ui">Profilo ID</span>). Gli accessi da ID non in elenco sono rifiutati e registrati.</p>
+
+<h2 id="gestione">Per gli amministratori</h2>
+<p>L'elenco e i profili si distribuiscono con i criteri <code>IdWhitelist</code> e <code>IdPermissions</code>. Se la configurazione dei profili non è valida, a tutti gli ID dell'elenco si applica la sola visualizzazione.</p>
+</article>
+</body>
+</html>

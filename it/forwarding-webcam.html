@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forwarding webcam — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Forwarding webcam</h1>
+<p class="lead">Usa la tua webcam, o la fotocamera del telefono, sul PC assistito come se fosse collegata lì. Oppure, con il consenso dell'utente, usa la webcam del PC assistito.</p>
+<div class="platforms"><span class="tag new">Funzione {{name}}</span></div>
+
+<h2 id="modalita">Le due modalità</h2>
+<table>
+  <tr><th>Modalità</th><th>Esempio</th><th>Dove arriva l'immagine</th></tr>
+  <tr><td><span class="ui">Dai la mia webcam al PC remoto</span></td><td>Devi partecipare a una riunione Teams dal PC del cliente, o provare un programma che usa la webcam.</td><td>Sul PC assistito compare una webcam chiamata <strong>ClantoDesk Camera</strong>, utilizzabile da Teams, Zoom e qualsiasi programma.</td></tr>
+  <tr><td><span class="ui">Usa qui la webcam del PC remoto</span></td><td>Vuoi verificare l'inquadratura o il funzionamento della webcam del cliente.</td><td>Sul tuo PC compare <strong>ClantoDesk Camera</strong> con l'immagine della webcam remota. Serve sempre il consenso di chi è davanti al PC.</td></tr>
+</table>
+<p>Come webcam del tecnico puoi usare anche la fotocamera di un <strong>telefono Android</strong> o di un <strong>iPhone</strong> collegato al PC assistito tramite l'app {{name}}.</p>
+
+<h2 id="requisiti">Requisiti</h2>
+<table>
+  <tr><th>Sistema</th><th>Camera virtuale («ClantoDesk Camera»)</th></tr>
+  <tr><td>Windows</td><td>Windows 11 con {{name}} installato (non la versione portatile). Nessun driver da installare.</td></tr>
+  <tr><td>macOS</td><td>macOS 13 o successivo, app nella cartella Applicazioni, estensione attivata con <span class="ui">Attiva la camera virtuale</span> nelle impostazioni Forwarding e approvata in Impostazioni di Sistema.</td></tr>
+  <tr><td>Linux</td><td>Il modulo <code>v4l2loopback</code> già installato; con il Flatpak l'amministratore deve abilitare i dispositivi.</td></tr>
+</table>
+<p>Il nome «ClantoDesk Camera» è un nome tecnico e resta uguale in tutte le versioni.</p>
+
+<h2 id="attivare">Attivarlo</h2>
+<p>Va attivato <strong>su entrambi i PC</strong> in <span class="ui">Impostazioni → Sicurezza → Forwarding</span>:</p>
+<ol class="steps">
+  <li>Spunta <span class="ui">Abilita il forwarding webcam</span>.</li>
+  <li>Sul PC del tecnico scegli cosa consentire: <span class="ui">Webcam di questo PC verso il PC controllato</span> e/o <span class="ui">Webcam del PC controllato verso questo PC</span>.</li>
+  <li>Su macOS fai clic su <span class="ui">Attiva la camera virtuale</span> e approvala in Impostazioni di Sistema. Su Linux, se hai più dispositivi, indica quale usare in <span class="ui">Dispositivo della camera virtuale</span>.</li>
+</ol>
+
+<h2 id="usare">Usarlo durante la sessione</h2>
+<p>In una sessione di controllo remoto apri <i data-icon="bolt"></i> <span class="ui">Azioni controllo</span> → <span class="ui">Forwarding webcam</span>.</p>
+<div class="mock">
+  <div class="dialog wide" style="margin:0 auto">
+    <h5><i data-icon="camera"></i> Forwarding webcam</h5>
+    <div class="opt"><span class="rb on"></span>Dai la mia webcam al PC remoto</div>
+    <div class="opt"><span class="rb"></span>Usa qui la webcam del PC remoto</div>
+    <hr style="border:0;border-top:1px solid var(--m-border)">
+    <p>La tua webcam compare sul PC remoto come «ClantoDesk Camera».</p>
+    <div style="display:flex;gap:8px;align-items:center"><span class="m-select" style="flex:1">Integrated Webcam</span><span class="m-btn primary">Avvia</span></div>
+    <p style="margin-top:10px;color:var(--m-soft)"><span class="dot" style="display:inline-block"></span> Attiva · 1280×720</p>
+    <div class="actions"><span class="m-btn">Chiudi</span></div>
+  </div>
+</div>
+<p class="mock-caption">Dare la propria webcam al PC remoto (ricostruzione).</p>
+
+<h3>Dare la tua webcam</h3>
+<ol class="steps">
+  <li>Scegli <span class="ui">Dai la mia webcam al PC remoto</span>.</li>
+  <li>Scegli la webcam dall'elenco e fai clic su <span class="ui">Avvia</span>.</li>
+  <li>Sul PC remoto, nel programma della videochiamata, seleziona la webcam <strong>ClantoDesk Camera</strong>.</li>
+  <li>Per finire fai clic su <span class="ui">Ferma</span>. La webcam si chiude anche alla fine della sessione.</li>
+</ol>
+
+<h3>Usare la webcam del PC remoto</h3>
+<ol class="steps">
+  <li>Scegli <span class="ui">Usa qui la webcam del PC remoto</span> e fai clic su <span class="ui">Chiedi di usare la webcam remota</span>.</li>
+  <li>Sul PC remoto compare la richiesta <span class="ui">Richiesta webcam</span>: l'utente sceglie <span class="ui">Consenti</span> o <span class="ui">Nega</span>. Senza risposta entro 60 secondi la richiesta è negata.</li>
+  <li>Dopo il consenso, scegli quale webcam ricevere e fai clic su <span class="ui">Avvia</span>. Sul tuo PC l'immagine arriva nella webcam <strong>ClantoDesk Camera</strong>.</li>
+</ol>
+
+<div class="mock">
+  <div class="dialog" style="margin:0 auto">
+    <h5><i data-icon="camera"></i> Richiesta webcam</h5>
+    <p>Il tecnico chiede di usare la webcam di questo PC.</p>
+    <p style="color:var(--m-soft)">123 456 789</p>
+    <div class="actions"><span class="m-btn">Nega</span><span class="m-btn primary">Consenti</span></div>
+  </div>
+</div>
+<p class="mock-caption">La richiesta di consenso sul PC assistito.</p>
+
+<div class="note">
+  <p><strong>Privacy:</strong> la fotocamera si apre solo con un comando esplicito e si chiude a fine flusso o sessione. La webcam del PC assistito arriva al tecnico solo con il consenso di chi è davanti al PC, chiesto ogni volta. Richieste, consensi, rifiuti e chiusure sono registrati nell'audit del PC assistito.</p>
+</div>
+
+<h2 id="limiti">Limiti</h2>
+<ul>
+  <li>La webcam del PC remoto si può ricevere solo su un computer (serve la camera virtuale) e da un PC Windows, macOS o Linux.</li>
+  <li>Se all'ID del tecnico è assegnato un <a href="permessi-id.html">profilo di permessi</a>, serve il permesso «Fotocamera».</li>
+  <li>Su iPhone la fotocamera funziona solo con l'app in primo piano.</li>
+  <li>Se il messaggio dice <span class="ui">Attiva le opzioni webcam in Impostazioni, Forwarding, su questo PC.</span>, manca l'attivazione descritta sopra.</li>
+</ul>
+</article>
+</body>
+</html>

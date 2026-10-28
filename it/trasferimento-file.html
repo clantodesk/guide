@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trasferimento file — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Trasferimento file</h1>
+<p class="lead">Copia file e cartelle tra il tuo computer e quello remoto, nei due sensi.</p>
+
+<h2 id="aprire">Aprire il trasferimento file</h2>
+<ul>
+  <li>Dalla finestra principale: scrivi l'ID, apri il menu <i data-icon="dots"></i> accanto a <span class="ui">Connetti</span> e scegli <span class="ui">Trasferisci file</span>.</li>
+  <li>Durante una sessione: <i data-icon="bolt"></i> <span class="ui">Azioni controllo</span> → <span class="ui">Trasferisci file</span>.</li>
+  <li>Da un dispositivo salvato: tasto destro → <span class="ui">Trasferisci file</span>.</li>
+</ul>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-UFFICIO</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:300px">
+      <div class="fm" style="grid-template-columns:3fr 3fr 2fr">
+        <div class="fm-pane rel">
+          <div class="fm-bar"><i data-icon="monitor"></i><b>Computer locale</b></div>
+          <div class="fm-bar"><span class="m-field filled">C:\Users\mario\Documenti</span></div>
+          <table class="m-table"><tr><th>Nome</th><th>Dimensione</th></tr>
+            <tr><td><i data-icon="folder"></i> Preventivi</td><td></td></tr>
+            <tr style="background:color-mix(in srgb,var(--m-accent) 12%,transparent)"><td>📄 listino.pdf</td><td>1,2 MB</td></tr>
+            <tr><td>📄 note.txt</td><td>4 KB</td></tr></table>
+          <div style="padding:8px;display:flex;justify-content:flex-end"><span class="m-btn primary small rel">Invia →<span class="pin">1</span></span></div>
+        </div>
+        <div class="fm-pane">
+          <div class="fm-bar"><i data-icon="monitor"></i><b>Computer remoto</b></div>
+          <div class="fm-bar"><span class="m-field filled">C:\Users\anna\Desktop</span></div>
+          <table class="m-table"><tr><th>Nome</th><th>Dimensione</th></tr>
+            <tr><td><i data-icon="folder"></i> Fatture</td><td></td></tr>
+            <tr><td>📄 report.xlsx</td><td>88 KB</td></tr></table>
+          <div style="padding:8px;display:flex;justify-content:flex-start"><span class="m-btn small">← Ricevi</span></div>
+        </div>
+        <div class="fm-pane rel">
+          <div class="fm-bar"><b>Trasferimenti</b></div>
+          <div style="padding:8px;font-size:12px">listino.pdf<div style="height:5px;border-radius:3px;background:var(--m-bg2);margin-top:5px"><div style="width:64%;height:100%;border-radius:3px;background:var(--m-accent)"></div></div><span style="color:var(--m-soft)">64%</span></div>
+          <span class="pin">2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span>Seleziona i file a sinistra e fai clic su <span class="ui">Invia</span> per copiarli nella cartella aperta a destra. Dal pannello remoto, <span class="ui">Ricevi</span> fa il contrario. Puoi anche trascinare i file.</span></li>
+  <li><b>2</b><span>L'elenco dei trasferimenti, con avanzamento e i comandi <span class="ui">Riprendi</span> ed <span class="ui">Elimina</span>.</span></li>
+</ol>
+
+<p>Ogni pannello ha i comandi <span class="ui">Indietro</span>, <span class="ui">Cartella principale</span>, <span class="ui">Aggiorna file</span>, <span class="ui">Crea cartella</span>, <span class="ui">Elimina</span> e, nel menu <span class="ui">Altro</span>, <span class="ui">Visualizza file nascosti</span> e <span class="ui">Seleziona tutto</span>. Per rinominare usa il tasto destro.</p>
+
+<h2 id="copia-incolla">Copia e incolla di file</h2>
+<p>Durante il controllo remoto, se è attiva <span class="ui">Consenti copia e incolla di file</span> (menu <span class="ui">Impostazioni visualizzazione</span>), puoi copiare un file sul tuo PC e incollarlo sul PC remoto con <kbd>Ctrl</kbd>+<kbd>C</kbd> e <kbd>Ctrl</kbd>+<kbd>V</kbd>. Per i dispositivi nuovi l'opzione è spenta.</p>
+
+<h2 id="limiti">Quando il trasferimento non è permesso</h2>
+<p>Il dispositivo assistito può limitare i trasferimenti per sicurezza:</p>
+<ul>
+  <li><strong>Direzione</strong>: solo verso di lui, solo da lui, oppure nessun trasferimento.</li>
+  <li><strong>Estensioni bloccate</strong>: per esempio i programmi <code>.exe</code> o gli script vengono rifiutati.</li>
+  <li><strong>Scansione antivirus</strong>: i file ricevuti vengono controllati; un file infetto o non controllabile può essere messo in quarantena e tu ricevi un errore.</li>
+</ul>
+<p>Anche il tuo amministratore può vietare i trasferimenti dal tuo PC (<a href="sicurezza-uscita.html">Sicurezza in uscita</a>). Dettagli in <a href="controllo-file.html">Controllo dei file ricevuti</a>.</p>
+
+<h2 id="mobile">Su telefoni e tablet</h2>
+<ul>
+  <li><strong>Android</strong>: i file da inviare si scelgono con il selettore documenti del sistema (anche da cloud come Google Drive). I file ricevuti vanno nella cartella <strong>Download</strong>.</li>
+  <li><strong>iOS e iPadOS</strong>: i file da inviare si scelgono dall'app File. Per quelli ricevuti si apre l'app File per scegliere dove salvarli («Su iPhone/iPad», iCloud Drive o altri servizi). Se annulli, restano nella cartella Documenti dell'app.</li>
+</ul>
+<p>{{name}} non richiede l'accesso a tutta la memoria del telefono: vede solo i file che scegli tu.</p>
+</article>
+</body>
+</html>

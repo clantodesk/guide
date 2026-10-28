@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit e SIEM — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Audit e SIEM</h1>
+<p class="lead">Invia gli eventi di sicurezza di ogni PC a un collettore syslog o al registro eventi di Windows, per conservarli fuori dal PC e correlarli con il resto dell'infrastruttura.</p>
+<p>Le opzioni sono in <span class="ui">Impostazioni → Sicurezza → Audit</span>. Sono spente di default.</p>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Impostazioni</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:0">
+      <div class="set-body">
+        <div class="set-card">
+          <h5>Audit</h5>
+          <div class="opt"><span class="cb on"></span>Invia gli eventi al SIEM</div>
+          <div class="m-input-row">Host <span class="m-field filled">siem.azienda.local</span></div>
+          <div class="m-input-row">Porta <span class="m-field filled" style="width:80px">6514</span> Protocollo <span class="m-select" style="min-width:70px">TLS</span></div>
+          <div class="m-input-row">Formato <span class="m-select" style="min-width:100px">RFC 5424</span> Facility <span class="m-field filled" style="width:60px">16</span></div>
+          <div class="m-input-row">Percorso del certificato CA <span class="m-field filled">C:\certs\siem-ca.pem</span></div>
+          <div class="opt"><span class="cb on"></span>Scrivi gli eventi di audit nel registro eventi di Windows</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 id="syslog">Invio a syslog</h2>
+<table>
+  <tr><th>Campo</th><th>Valori</th></tr>
+  <tr><td><span class="ui">Host</span></td><td>Nome DNS o indirizzo del collettore. Con TLS è anche il nome verificato nel certificato.</td></tr>
+  <tr><td><span class="ui">Porta</span></td><td>Vuota: 514 per UDP e TCP, 6514 per TLS.</td></tr>
+  <tr><td><span class="ui">Protocollo</span></td><td><span class="ui">TLS</span> (predefinito e consigliato), <span class="ui">TCP</span>, <span class="ui">UDP</span>.</td></tr>
+  <tr><td><span class="ui">Formato</span></td><td><span class="ui">RFC 5424</span> o <span class="ui">CEF</span>.</td></tr>
+  <tr><td><span class="ui">Facility</span></td><td>Da 0 a 23; 16 (<code>local0</code>) di default.</td></tr>
+  <tr><td><span class="ui">Percorso del certificato CA</span></td><td>Solo con TLS: file PEM con la CA del collettore. Viene usata solo questa CA, non quelle di sistema; senza una CA valida l'invio non parte.</td></tr>
+</table>
+<div class="warn"><p>UDP e TCP inviano in chiaro ID, nomi e indirizzi IP. UDP inoltre non ritenta se un messaggio si perde. Usa TLS fuori da reti fidate.</p></div>
+<p>TCP e TLS usano una coda di 1000 eventi e ritentano la connessione; se la coda si riempie, gli eventi più vecchi vengono scartati e il numero di quelli persi è indicato nel primo evento consegnato. Un errore di invio non interrompe mai la sessione remota.</p>
+
+<h2 id="eventlog">Registro eventi di Windows</h2>
+<p>Con <span class="ui">Scrivi gli eventi di audit nel registro eventi di Windows</span> gli eventi compaiono nel registro <strong>Applicazione</strong>, origine <code>ClantoDesk</code>, con gli stessi ID della tabella sotto: utile con Windows Event Forwarding o agenti già installati.</p>
+
+<h2 id="eventi">ID degli eventi</h2>
+<p>Gli ID sono uguali in syslog, CEF e registro eventi e non cambiano tra le versioni.</p>
+<table>
+  <tr><th>ID</th><th>Evento</th></tr>
+  <tr><td>61100–61104</td><td>Connessione aperta, sessione aperta, connessione chiusa, sessione completata, identità del controller ricevuta</td></tr>
+  <tr><td>61110, 61111</td><td>File inviato, file ricevuto</td></tr>
+  <tr><td>61120–61130</td><td>Allarmi: IP o ID non autorizzato, troppi tentativi, password o codice 2FA errati, dispositivo non conforme, violazioni di sessione</td></tr>
+  <tr><td>61140, 61141</td><td>Verifica del dispositivo superata, superata con eccezione</td></tr>
+  <tr><td>61150</td><td>Password monouso ruotata</td></tr>
+  <tr><td>61160–61164</td><td>File: malware rilevato, non controllabile, bloccato per direzione, bloccato per estensione, pulito</td></tr>
+  <tr><td>61170–61176</td><td>Forwarding: canale e porta aperti o negati; webcam aperta, negata, chiusa</td></tr>
+  <tr><td>61180</td><td>Eseguibile manomesso (gravità critica)</td></tr>
+  <tr><td>61999</td><td>Evento sconosciuto</td></tr>
+</table>
+<p>Ogni evento riporta il codice della sessione (<code>S-…</code>) e, se presente, il ticket, per correlarlo con il <a href="report-sessioni.html">report sessioni</a> e con le schermate.</p>
+
+<h2 id="gpo">Configurazione centralizzata</h2>
+<p>Tutti i campi hanno un criterio corrispondente (<code>SyslogEnabled</code>, <code>SyslogHost</code>, <code>SyslogPort</code>, <code>SyslogProtocol</code>, <code>SyslogFacility</code>, <code>SyslogTlsCa</code>, <code>SyslogFormat</code>, <code>EventLogEnabled</code>): vedi <a href="gestione-centralizzata.html">Gestione centralizzata</a>.</p>
+</article>
+</body>
+</html>

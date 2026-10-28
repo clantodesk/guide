@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controllo dei file ricevuti — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Controllo dei file ricevuti</h1>
+<p class="lead">I file che un tecnico invia a questo PC possono essere controllati dall'antivirus, limitati per direzione o bloccati per estensione.</p>
+<p>Le opzioni sono in <span class="ui">Impostazioni → Sicurezza → Sicurezza in ingresso</span>.</p>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Impostazioni</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:0">
+      <div class="set-body">
+        <div class="set-card">
+          <h5>Sicurezza in ingresso</h5>
+          <div class="opt"><span class="cb on"></span>Scansione antivirus dei file ricevuti</div>
+          <div class="m-input-row">Modalità <span class="m-select">Blocca i file non sicuri</span></div>
+          <div class="m-input-row">Dimensione massima file (MB) <span class="m-field filled" style="width:80px">512</span></div>
+          <div class="m-input-row">Direzione trasferimento file <span class="m-select">Solo verso questo dispositivo</span></div>
+          <div class="m-input-row">Estensioni file bloccate <span class="m-field filled">exe, bat, cmd, ps1, vbs, js</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 id="scansione">Scansione antivirus</h2>
+<p>Con <span class="ui">Scansione antivirus dei file ricevuti</span> ogni file in arrivo, anche dentro le cartelle, viene controllato prima di prendere il suo nome definitivo.</p>
+<table>
+  <tr><th><span class="ui">Modalità</span></th><th>File pulito</th><th>Malware o file non controllabile</th></tr>
+  <tr><td><span class="ui">Avvisa e consegna</span></td><td>Consegnato</td><td>Consegnato, con un evento di avviso nell'audit</td></tr>
+  <tr><td><span class="ui">Blocca i file non sicuri</span></td><td>Consegnato</td><td>Messo in <strong>quarantena</strong>; il tecnico riceve un errore</td></tr>
+</table>
+<p>Quale antivirus viene usato:</p>
+<ul>
+  <li><strong>Windows</strong>: l'antivirus installato, tramite l'interfaccia AMSI (Microsoft Defender o qualsiasi prodotto compatibile).</li>
+  <li><strong>macOS e Linux</strong>: ClamAV (<code>clamd</code>), indicato in <span class="ui">Endpoint ClamAV</span> come percorso del socket o <code>host:porta</code>.</li>
+  <li><strong>Android, iOS</strong> o antivirus non disponibile: il file risulta «non controllabile».</li>
+</ul>
+<p>Un file è «non controllabile» anche se supera la <span class="ui">Dimensione massima file (MB)</span> (512 MB di default) o se la scansione non termina in tempo.</p>
+<div class="warn">
+  <p>L'antivirus non vede dentro gli archivi protetti da password e simili. Per non consegnare mai file non verificati, usa <span class="ui">Blocca i file non sicuri</span>.</p>
+</div>
+<p>I file in quarantena sono nella sottocartella <code>quarantine</code> della configurazione di {{name}}, accessibile solo agli amministratori. Log e report registrano solo nome, dimensione, impronta SHA-256 ed esito, mai il contenuto.</p>
+
+<h2 id="direzione">Direzione dei trasferimenti</h2>
+<p><span class="ui">Direzione trasferimento file</span>: <span class="ui">Entrambe le direzioni</span>, <span class="ui">Solo verso questo dispositivo</span>, <span class="ui">Solo da questo dispositivo</span> o <span class="ui">Nessun trasferimento file</span>. Vale anche per il copia e incolla di file.</p>
+
+<h2 id="estensioni">Estensioni bloccate</h2>
+<p>In <span class="ui">Estensioni file bloccate</span> scrivi le estensioni separate da virgole, senza punto (per esempio <code>exe, bat, ps1</code>). I file con quelle estensioni vengono rifiutati prima ancora di essere creati. Il controllo ignora maiuscole e trucchi come <code>fattura.pdf.exe</code> o <code>file.exe.</code>.</p>
+
+<h2 id="report">Nel report e nell'audit</h2>
+<p>Per ogni file ricevuto il <a href="report-sessioni.html">report sessioni</a> mostra l'esito: <span class="ui">Antimalware: pulito</span>, <span class="ui">Antimalware: malware rilevato</span>, <span class="ui">Antimalware: non scansionato</span> o <span class="ui">Bloccato dalla policy</span>. Gli stessi eventi vanno all'<a href="audit-siem.html">audit</a>.</p>
+</article>
+</body>
+</html>

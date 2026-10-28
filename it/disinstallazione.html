@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disinstallazione — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Gestione e manutenzione</p>
+<h1>Disinstallazione</h1>
+<p class="lead">Rimuovere {{name}} mantenendo la configurazione per una futura reinstallazione, oppure cancellando ogni traccia.</p>
+
+<h2 id="windows">Windows</h2>
+<p>Da <strong>Impostazioni → App → App installate</strong> (o Pannello di controllo → Programmi e funzionalità) scegli {{name}} e <strong>Disinstalla</strong>. Prima di procedere {{name}} chiede cosa fare dei dati:</p>
+<table>
+  <tr><th>Scelta</th><th>Cosa succede</th></tr>
+  <tr><td><strong>Sì, mantieni la configurazione</strong></td><td>Rimuove programma, servizio, collegamenti, regole del firewall, stampante e driver. Restano ID, password, rubrica e impostazioni: reinstallando, il PC torna con lo stesso ID.</td></tr>
+  <tr><td><strong>No, cancella tutto</strong></td><td>Rimuove anche la configurazione di tutti gli utenti e del servizio, log, report, quarantena e chiavi di registro. Restano solo i criteri di gruppo, gestiti dall'amministratore.</td></tr>
+  <tr><td><strong>Annulla</strong></td><td>Nessuna modifica.</td></tr>
+</table>
+<p>Se sul PC c'è anche una vecchia versione chiamata «RustDesk» installata da {{companyShort}}, viene rimossa in automatico. Un RustDesk ufficiale installato separatamente viene rimosso solo se lo confermi.</p>
+
+<h3 id="silenziosa">Senza finestre (script e RMM)</h3>
+<pre><code>"C:\Program Files\ClantoDesk\clantodesk.exe" --uninstall --keep-config
+"C:\Program Files\ClantoDesk\clantodesk.exe" --uninstall --purge
+"C:\Program Files\ClantoDesk\clantodesk.exe" --uninstall --purge --remove-rustdesk</code></pre>
+<p><code>--keep-config</code> è il predefinito. Con il pacchetto MSI:</p>
+<pre><code>msiexec /x &lt;codice-prodotto&gt; /qn CLANTO_PURGE=1
+msiexec /x &lt;codice-prodotto&gt; /qn CLANTO_PURGE=1 CLANTO_REMOVE_RUSTDESK=1</code></pre>
+
+<h2 id="macos">macOS</h2>
+<p>Chiudi {{name}} e trascina l'app dalla cartella Applicazioni nel Cestino. Se hai attivato la camera virtuale, macOS rimuove anche l'estensione.</p>
+
+<h2 id="linux">Linux</h2>
+<pre><code>sudo apt remove clantodesk    # Debian, Ubuntu
+sudo dnf remove clantodesk    # Fedora, RHEL</code></pre>
+
+<h2 id="versioni-precedenti">Tornare a una versione precedente</h2>
+<div class="warn">
+  <p>Installare una versione più vecchia sopra una configurazione salvata da una più recente <strong>non è supportato</strong>. Le versioni dalla 1.5.0 cifrano ID, password e chiavi in un formato che le precedenti non leggono: la versione vecchia genera un nuovo ID e le connessioni verso quel PC possono risultare non cifrate end-to-end. Se serve davvero, disinstalla con <strong>cancella tutto</strong> prima di installare la versione precedente, oppure contatta l'assistenza di {{companyShort}}.</p>
+</div>
+</article>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicurezza in ingresso — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Sicurezza in ingresso</h1>
+<p class="lead">Regole che il PC assistito impone a chi si collega: computer aggiornati, orari stabiliti e una filigrana che rende riconoscibile chi guarda.</p>
+<p>Le opzioni sono in <span class="ui">Impostazioni → Sicurezza → Sicurezza in ingresso</span>.</p>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Impostazioni</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:0">
+      <div class="set-body">
+        <div class="set-card">
+          <h5>Sicurezza in ingresso</h5>
+          <div class="opt rel" style="display:flex;align-items:center;padding-right:16px"><span class="cb on"></span><span style="flex:1">Accetta connessioni solo da dispositivi aggiornati e protetti</span><span class="m-btn small">Modifica</span><span class="pin mid">1</span></div>
+          <div class="opt rel" style="display:inline-flex;padding-right:16px"><span class="cb"></span>Forza la filigrana del controller<span class="pin mid">2</span></div>
+          <div class="hint">La filigrana del controller richiede il client {{name}} ufficiale e disabilita la registrazione delle sessioni.</div>
+          <div class="opt rel" style="display:inline-flex;padding-right:16px"><span class="cb on"></span>Mostra la filigrana sull'host<span class="pin mid">3</span></div>
+          <div class="hint">Mostra una barra con tecnico, codice sessione e ora di inizio su questo dispositivo.</div>
+          <div class="opt"><span class="cb"></span>Scansione antivirus dei file ricevuti</div>
+          <div class="m-input-row">Direzione trasferimento file <span class="m-select">Entrambe le direzioni</span></div>
+          <div class="m-input-row">Estensioni file bloccate <span class="m-field filled">exe, bat, ps1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span><a href="#dispositivi-protetti">Dispositivi protetti</a>: <span class="ui">Modifica</span> mostra le regole e permette di ignorarne alcune su questo PC.</span></li>
+  <li><b>2</b><span><a href="#filigrane">Filigrana del controller</a> sullo schermo del tecnico.</span></li>
+  <li><b>3</b><span><a href="#filigrane">Barra sull'host</a>: chi è davanti a questo PC vede chi è collegato.</span></li>
+</ol>
+<p>Le ultime voci riguardano i file ricevuti: vedi <a href="controllo-file.html">Controllo dei file ricevuti</a>.</p>
+
+<h2 id="dispositivi-protetti">Dispositivi protetti</h2>
+<p>Con <span class="ui">Accetta connessioni solo da dispositivi aggiornati e protetti</span> questo PC accetta solo tecnici che usano un computer in regola: {{name}} ufficiale e aggiornato, sistema operativo aggiornato, antivirus e firewall attivi e le altre regole stabilite da {{companyShort}}.</p>
+<ul>
+  <li>A ogni connessione il computer del tecnico invia il proprio stato (firmato), e questo PC lo fa verificare al servizio di {{companyShort}} prima ancora di controllare la password.</li>
+  <li>Le regole sono definite sul server e si aggiornano senza installare nulla. <span class="ui">Modifica</span> apre <span class="ui">Regole di postura del dispositivo</span>, dove alcune regole si possono ignorare su questo PC con <span class="ui">Ignora questa regola su questo PC</span>. Ogni accesso entrato grazie a un'eccezione viene registrato.</li>
+  <li>Su Windows il sistema è considerato aggiornato in base a quanti giorni sono passati dall'ultimo aggiornamento cumulativo installato.</li>
+  <li>Il computer del tecnico non invia mai nome della rete Wi-Fi, nome del PC, utenti, indirizzi IP o MAC per questa verifica.</li>
+</ul>
+<div class="warn">
+  <p><strong>Se la verifica non si può fare, l'accesso è rifiutato</strong> (sicurezza «fail-closed»): questo PC deve poter raggiungere <code>clanto.it</code>. Con l'opzione attiva l'accesso diretto via IP di fatto non funziona.</p>
+</div>
+<p>I messaggi che vede il tecnico rifiutato sono elencati in <a href="connettersi.html#errore-accesso">Collegarsi a un dispositivo</a>.</p>
+
+<h2 id="fasce-orarie">Fasce orarie</h2>
+<p>Limita le connessioni in ingresso a giorni e orari, nell'ora locale di questo PC. Fuori fascia ogni accesso è rifiutato, anche con la conferma manuale; una sessione già aperta non viene chiusa allo scadere della fascia.</p>
+<ul>
+  <li><strong>Su telefoni e tablet</strong> si imposta nelle impostazioni di sicurezza dell'app: <span class="ui">Consenti le connessioni solo in determinate fasce orarie</span>, con una fascia per giorno.</li>
+  <li><strong>Sui computer</strong> si imposta con il criterio <code>AccessHours</code> o da riga di comando (vedi <a href="gestione-centralizzata.html">Gestione centralizzata</a>):</li>
+</ul>
+<pre><code>clantodesk --option clanto-access-hours "lun-ven 08:00-18:00; sab 09:00-12:00"</code></pre>
+<table>
+  <tr><th>Valore</th><th>Significato</th></tr>
+  <tr><td><code>lun-ven 08:00-18:00</code></td><td>Dal lunedì al venerdì, dalle 8 alle 18.</td></tr>
+  <tr><td><code>lun-ven 08:00-13:00,14:00-18:00</code></td><td>Due fasce al giorno, con pausa pranzo.</td></tr>
+  <tr><td><code>sab,dom 22:00-06:00</code></td><td>Fascia a cavallo della mezzanotte.</td></tr>
+  <tr><td><code>none</code></td><td>Mai: nessun accesso.</td></tr>
+  <tr><td>vuoto</td><td>Sempre (nessuna limitazione).</td></tr>
+</table>
+<p>Giorni: <code>lun</code>…<code>dom</code> (oppure <code>mon</code>…<code>sun</code>). Un valore non valido fa rifiutare tutti gli accessi, per sicurezza.</p>
+
+<h2 id="filigrane">Filigrane</h2>
+<h3>Filigrana del controller</h3>
+<p>Con <span class="ui">Forza la filigrana del controller</span> lo schermo del tecnico mostra, sopra l'immagine di questo PC, una filigrana diagonale con il suo nome, il suo ID, il codice della sessione, il nome di questo PC e l'ora (vedi la figura in <a href="sessione.html#filigrana">Durante la sessione</a>). Se qualcuno fotografa o cattura lo schermo, si sa da quale sessione viene.</p>
+<ul>
+  <li>Sono accettati solo client {{name}} ufficiali, verificati online prima della password.</li>
+  <li>La registrazione della sessione viene disattivata e non si può riattivare.</li>
+  <li>Vale per il controllo remoto e la visualizzazione della camera, non per trasferimento file, terminale o tunnel.</li>
+</ul>
+<h3>Filigrana sull'host</h3>
+<p>Con <span class="ui">Mostra la filigrana sull'host</span> chi è davanti a questo PC vede in cima a ogni schermo una barra con il tecnico, il suo ID, il codice della sessione e l'ora di inizio (figura in <a href="ricevere-assistenza.html#barra">Quando qualcuno si collega</a>). La barra non intercetta mouse e tastiera, non si può chiudere e su Windows e macOS non compare nell'immagine inviata al tecnico.</p>
+<div class="note">
+  <p>Le filigrane sono un deterrente: rendono riconoscibile chi osserva, ma non impediscono foto dello schermo o acquisizioni con dispositivi esterni. Su Linux la barra può comparire anche nell'immagine trasmessa e, con Wayland, il sistema può ignorarne la posizione.</p>
+</div>
+<h3>Il codice della sessione</h3>
+<p>Per ogni connessione {{name}} genera un codice del tipo <code>S-7Q2K-91XD</code>. Compare nelle filigrane, nel <a href="report-sessioni.html">report sessioni</a> e nell'<a href="audit-siem.html">audit</a>: da una schermata si risale alla sessione senza esporre indirizzi IP.</p>
+</article>
+</body>
+</html>

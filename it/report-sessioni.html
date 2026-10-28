@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report sessioni — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Report sessioni</h1>
+<p class="lead">Ogni PC conserva lo storico di chi si è collegato, quando, con quali permessi e quali file sono passati. Anche i tentativi rifiutati.</p>
+<p>Si apre da <span class="ui">Impostazioni → Report sessioni</span>. Si può consultare senza sbloccare le impostazioni e si aggiorna da solo mentre è aperto.</p>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Impostazioni</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="set-body" style="border-radius:0 0 10px 10px">
+      <div class="set-card">
+        <h5>Report sessioni</h5>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px">
+          <span class="m-select" style="min-width:120px">Ultimi 7 giorni</span>
+          <span class="m-select" style="min-width:90px">Tutte</span>
+          <span class="m-select" style="min-width:110px">Tutti i tipi</span>
+          <span class="m-field" style="height:28px;font-size:12px;min-width:150px"><i data-icon="search"></i>&nbsp;Cerca per ID, nome, IP…</span>
+          <span class="m-btn small rel"><i data-icon="download"></i>Esporta CSV<span class="pin">2</span></span>
+        </div>
+        <table class="m-table">
+          <tr><th class="rel"><span class="pin" style="top:-4px;right:auto;left:-14px">1</span></th><th>Data e ora</th><th>Esito</th><th>Dispositivo</th><th>Tipo</th><th>Profilo ID</th><th>Accesso</th><th>Durata</th><th>File</th></tr>
+          <tr><td><span class="dot"></span></td><td>28/10 09:15</td><td><span class="m-pill wait">In corso</span></td><td>Mario Rossi<br><small>123456789</small></td><td>Controllo</td><td>Controllo completo</td><td>Password temporanea</td><td>-</td><td>2</td></tr>
+          <tr><td><span class="dot"></span></td><td>27/10 16:02</td><td><span class="m-pill ok">Riuscita</span></td><td>Anna Bianchi<br><small>456123789</small></td><td>File</td><td>Assistenza</td><td>Approvazione</td><td>12m 4s</td><td>5</td></tr>
+          <tr><td><span class="dot"></span></td><td>27/10 02:41</td><td><span class="m-pill ko">Rifiutata</span></td><td>—<br><small>999888777</small></td><td>Controllo</td><td></td><td></td><td>-</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span>Il pallino di <strong>integrità</strong>: verde <span class="ui">Integrità verificata</span>, rosso <span class="ui">Record alterato o record mancanti</span>, grigio per i record delle versioni precedenti.</span></li>
+  <li><b>2</b><span><span class="ui">Esporta CSV</span> salva le righe filtrate, per esempio da allegare a un ticket o a un audit.</span></li>
+</ol>
+
+<h2 id="filtri">Filtri e ricerca</h2>
+<ul>
+  <li><strong>Periodo</strong>: <span class="ui">Oggi</span>, <span class="ui">Ultimi 7 giorni</span>, <span class="ui">Ultimi 30 giorni</span>, <span class="ui">Tutto il periodo</span>.</li>
+  <li><strong>Esito</strong>: <span class="ui">Tutte</span>, <span class="ui">Riuscite</span>, <span class="ui">Rifiutate</span>, <span class="ui">In corso</span>.</li>
+  <li><strong>Tipo</strong> di connessione: controllo, file, terminale, camera…</li>
+  <li><strong>Ricerca</strong> per ID, nome, indirizzo IP, codice sessione o ticket.</li>
+</ul>
+
+<h2 id="dettagli">Dettagli di una sessione</h2>
+<p>Fai clic su una riga per aprire <span class="ui">Dettagli sessione</span>: integrità, inizio e fine, durata, <span class="ui">Codice sessione</span>, ticket, peer e IP, tipo di connessione, profilo, metodo di accesso (con 2FA o controller fidato), esito della verifica del dispositivo e regole ignorate, permessi effettivamente usati, motivo della chiusura e l'elenco dei file ricevuti e inviati con l'esito dell'antivirus.</p>
+
+<h2 id="integrita">Integrità del registro</h2>
+<p>Ogni record è collegato al precedente con un'impronta crittografica (SHA-256). Se qualcuno modifica, toglie o sposta un record, la catena si rompe e da quel punto i pallini diventano rossi.</p>
+<div class="note">
+  <p>Un amministratore del PC potrebbe riscrivere l'intera catena. Per un'evidenza che non dipende dal PC, invia gli eventi anche a un sistema esterno: vedi <a href="audit-siem.html">Audit e SIEM</a>.</p>
+</div>
+
+<h2 id="conservazione">Conservazione</h2>
+<p>In alto nella scheda, <span class="ui">Conserva i report per (giorni)</span> stabilisce per quanto tenere i record: da 0 a 3650 giorni, <strong>180 di default</strong>. Con 0 il registro viene disattivato e i file esistenti cancellati, dopo la conferma <span class="ui">Disabilitare i report delle sessioni?</span>.</p>
+<div class="warn"><p>I record contengono dati personali di chi si collega (nomi, ID, IP). Conservali solo per il tempo necessario e proteggi l'accesso al PC.</p></div>
+<p>Il report non contiene mai appunti, tasti premuti o il contenuto dei file. Le righe sono cifrate sul disco.</p>
+
+<h2 id="ticket">Ticket e software di assistenza</h2>
+<p>Se il tecnico apre la connessione con un riferimento di ticket (vedi <a href="connettersi.html#link">Aprire una connessione da un link</a>), il riferimento compare nei dettagli, nella ricerca e nel CSV. Per i software di ticketing, il report si legge anche in formato JSON:</p>
+<pre><code>clantodesk --clanto-session-report 7</code></pre>
+<p>Il numero indica i giorni (7 se omesso).</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggiornamenti — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Gestione e manutenzione</p>
+<h1>Aggiornamenti</h1>
+<p class="lead">Le nuove versioni si installano con un clic, oppure da sole, senza chiedere la password di amministratore.</p>
+<div class="platforms"><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Linux .deb e .rpm</span></div>
+
+<h2 id="manuale">Aggiornare con un clic</h2>
+<p>Quando esce una nuova versione, il pannello sinistro della finestra principale mostra il riquadro <span class="ui">Stato</span> con il pulsante <span class="ui">Aggiorna</span>.</p>
+
+<div class="mock">
+  <div class="win sm">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Home</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="win-body" style="min-height:0">
+      <div class="home-left rel" style="width:100%">
+        <div class="home-label">ID</div>
+        <div class="home-id">123 456 789</div>
+        <div class="connect-card" style="border-color:var(--m-accent)">
+          <b>Stato</b>
+          <p style="margin:6px 0 10px">È disponibile una nuova versione di {{name}} (1.5.2)</p>
+          <span class="m-btn primary" style="width:100%">Aggiorna</span>
+          <p style="margin:8px 0 0;color:var(--m-accent)">Novità programma</p>
+        </div>
+        <span class="pin" style="right:20px;top:118px">1</span>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend"><li><b>1</b><span>Il riquadro compare solo quando c'è una versione più recente; si chiude con la X. <span class="ui">Novità programma</span> apre l'elenco delle modifiche.</span></li></ol>
+
+<ol class="steps">
+  <li>Fai clic su <span class="ui">Aggiorna</span>.</li>
+  <li>Il servizio di {{name}} scarica la nuova versione, ne controlla la firma e la installa. L'avanzamento compare nella finestra: controllo, download, installazione.</li>
+  <li>Al termine {{name}} si riavvia da solo con la nuova versione.</li>
+</ol>
+
+<div class="tip">
+  <p>Non serve essere amministratori: l'installazione la fa il servizio di sistema, quindi funziona anche per un utente standard e non compaiono richieste di password o finestre di Controllo account utente.</p>
+</div>
+
+<p>Si installano solo versioni <strong>più recenti</strong> di quella in uso, prese dalle release ufficiali di {{name}}. Su Windows e macOS il file deve essere firmato con la stessa identità dell'app installata: un file diverso viene rifiutato.</p>
+
+<h3>Se il servizio non è disponibile</h3>
+<p>Con la versione portatile (non installata) o con il servizio fermo, {{name}} scarica l'aggiornamento dalla finestra e chiede i permessi di amministratore (<span class="ui">Aggiorna come amministratore</span> su Windows, la password su macOS). Su Linux apre la pagina della release.</p>
+
+<h2 id="automatico">Aggiornamento automatico</h2>
+<p>Con <span class="ui">Aggiornamento automatico</span> attivo (<span class="ui">Impostazioni → Generale → Altro</span>, visibile con l'app installata), il servizio controlla le nuove versioni 30 secondi dopo l'avvio e poi una volta al giorno, e le installa da solo.</p>
+<ul>
+  <li>L'installazione parte solo quando <strong>non ci sono sessioni attive</strong>: se qualcuno è collegato, riprova dopo 30 minuti.</li>
+  <li>L'opzione è spenta per impostazione predefinita.</li>
+  <li>Gli amministratori possono attivarla per tutti i PC con il criterio <code>AutoUpdate</code> (vedi <a href="gestione-centralizzata.html">Gestione centralizzata</a>).</li>
+</ul>
+
+<h2 id="piattaforme">Differenze tra piattaforme</h2>
+<table>
+  <tr><th>Piattaforma</th><th>Come si aggiorna</th></tr>
+  <tr><td>Windows</td><td>Installazione con <code>.exe</code> o <code>.msi</code> tramite il servizio. Il file deve avere la firma di {{name}}.</td></tr>
+  <tr><td>macOS</td><td>L'app deve essere nella cartella <strong>Applicazioni</strong>. Il servizio scarica il DMG, verifica la firma e installa senza password.</td></tr>
+  <tr><td>Linux</td><td>Solo per le installazioni da <code>.deb</code> o <code>.rpm</code>: il servizio scarica il pacchetto della stessa famiglia e architettura e lo installa con il gestore di pacchetti del sistema. AppImage e Flatpak si aggiornano con i rispettivi strumenti.</td></tr>
+  <tr><td>Android e iOS</td><td>Dallo store o secondo le indicazioni di {{companyShort}}.</td></tr>
+</table>
+
+<div class="note">
+  <p>Aggiornare i PC assistiti è importante anche per la sicurezza: se l'host richiede <a href="sicurezza-ingresso.html#dispositivi-protetti">dispositivi protetti</a>, le versioni troppo vecchie del controller vengono rifiutate e l'errore propone il pulsante <span class="ui">Aggiorna</span>.</p>
+</div>
+</article>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riga di comando e opzioni — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Gestione e manutenzione</p>
+<h1>Riga di comando e opzioni</h1>
+<p class="lead">Per script di installazione, strumenti RMM e software di ticketing.</p>
+<p>L'eseguibile si chiama <code>clantodesk</code> (<code>clantodesk.exe</code> su Windows, in <code>C:\Program Files\ClantoDesk</code>) in tutte le versioni, anche quelle con un altro nome. I comandi che cambiano impostazioni richiedono {{name}} installato e un prompt da amministratore (o root).</p>
+
+<h2 id="comandi">Comandi</h2>
+<table>
+  <tr><th>Comando</th><th>Effetto</th></tr>
+  <tr><td><code>--get-id</code></td><td>Stampa l'ID del dispositivo.</td></tr>
+  <tr><td><code>--password &lt;password&gt;</code></td><td>Imposta la password permanente.</td></tr>
+  <tr><td><code>--option &lt;chiave&gt; [valore]</code></td><td>Legge o scrive un'opzione (elenco sotto).</td></tr>
+  <tr><td><code>--version</code></td><td>Stampa la versione.</td></tr>
+  <tr><td><code>--silent-install</code></td><td>Installa senza finestre (Windows).</td></tr>
+  <tr><td><code>--uninstall [--purge | --keep-config] [--remove-rustdesk]</code></td><td>Disinstalla: vedi <a href="disinstallazione.html">Disinstallazione</a>.</td></tr>
+  <tr><td><code>--connect &lt;ID&gt; [--ticket &lt;rif&gt;]</code></td><td>Apre una sessione, con riferimento di ticket facoltativo.</td></tr>
+  <tr><td><code>--file-transfer &lt;ID&gt;</code></td><td>Apre il trasferimento file.</td></tr>
+  <tr><td><code>--device-key</code></td><td>Stampa la chiave del dispositivo di questo utente.</td></tr>
+  <tr><td><code>--trust-controller &lt;ID&gt; &lt;CHIAVE&gt;</code></td><td>Aggiunge un <a href="autenticazione-2fa.html#controller-fidati">controller fidato</a>.</td></tr>
+  <tr><td><code>--untrust-controller &lt;ID&gt; [CHIAVE]</code></td><td>Lo toglie.</td></tr>
+  <tr><td><code>--clanto-session-report [giorni]</code></td><td>Stampa il <a href="report-sessioni.html">report sessioni</a> in JSON (7 giorni se omesso).</td></tr>
+</table>
+<p>Su Windows l'eseguibile non scrive nella console: per leggere l'output usa per esempio <code>clantodesk.exe --get-id | more</code>.</p>
+<p>Risposte possibili: <code>Installation and administrative privileges required!</code> (non installato o senza privilegi), <code>Settings are disabled!</code>, <code>Settings are managed by policy</code> (impostazioni bloccate dall'amministratore).</p>
+
+<h2 id="opzioni">Opzioni di {{name}}</h2>
+<p>Le stesse chiavi valgono per <code>--option</code>, per i criteri di gruppo (colonna GPO), per i profili MDM e per <code>/etc/clantodesk/policy.json</code>. Un'opzione impostata da GPO non è sovrascrivibile in altro modo.</p>
+
+<h3>Ingresso</h3>
+<table>
+  <tr><th>Chiave</th><th>Valori (predefinito)</th><th>GPO</th></tr>
+  <tr><td><code>clanto-require-protected-device</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>RequireProtectedDevice</td></tr>
+  <tr><td><code>clanto-posture-bypass</code></td><td>ID di regole separati da virgola</td><td>PostureBypass</td></tr>
+  <tr><td><code>clanto-access-hours</code></td><td><code>lun-ven 08:00-18:00; …</code>, <code>none</code> (vuoto = sempre)</td><td>AccessHours</td></tr>
+  <tr><td><code>clanto-require-2fa</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>RequireTwoFactor</td></tr>
+  <tr><td><code>clanto-trusted-controllers</code></td><td><code>ID=CHIAVE</code> separati da virgole</td><td>TrustedControllers</td></tr>
+  <tr><td><code>id-whitelist</code></td><td>ID o pattern</td><td>IdWhitelist</td></tr>
+  <tr><td><code>clanto-id-permissions</code></td><td>JSON dei profili</td><td>IdPermissions</td></tr>
+  <tr><td><code>clanto-require-controller-watermark</code></td><td><code>Y</code>, <code>N</code></td><td>RequireControllerWatermark</td></tr>
+  <tr><td><code>clanto-host-watermark</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>HostWatermark</td></tr>
+  <tr><td><code>clanto-temp-password-rotate-minutes</code></td><td>1–1440, <code>0</code> = mai</td><td>TemporaryPasswordRotation</td></tr>
+</table>
+
+<h3>File</h3>
+<table>
+  <tr><th>Chiave</th><th>Valori (predefinito)</th><th>GPO</th></tr>
+  <tr><td><code>clanto-file-scan</code></td><td><code>off</code>, <code>warn</code>, <code>block</code> (<code>off</code>)</td><td>FileScan</td></tr>
+  <tr><td><code>clanto-file-scan-clamd</code></td><td>socket Unix o <code>host:porta</code></td><td>FileScanClamd</td></tr>
+  <tr><td><code>clanto-file-scan-max-mb</code></td><td>MB (<code>512</code>)</td><td>FileScanMaxMb</td></tr>
+  <tr><td><code>clanto-file-direction</code></td><td><code>both</code>, <code>to-host</code>, <code>from-host</code>, <code>none</code> (<code>both</code>)</td><td>FileDirection</td></tr>
+  <tr><td><code>clanto-file-blocked-ext</code></td><td>estensioni separate da virgola</td><td>FileBlockedExt</td></tr>
+</table>
+
+<h3>Uscita</h3>
+<p>Valore <code>N</code> per vietare; assente = consentito.</p>
+<table>
+  <tr><th>Chiave</th><th>GPO</th></tr>
+  <tr><td><code>clanto-outgoing-file-transfer</code></td><td>OutgoingFileTransfer</td></tr>
+  <tr><td><code>clanto-outgoing-clipboard</code></td><td>OutgoingClipboard</td></tr>
+  <tr><td><code>clanto-outgoing-tunnel</code></td><td>OutgoingTunnel</td></tr>
+  <tr><td><code>clanto-outgoing-terminal</code></td><td>OutgoingTerminal</td></tr>
+  <tr><td><code>clanto-outgoing-remote-printer</code></td><td>OutgoingRemotePrinter</td></tr>
+  <tr><td><code>clanto-outgoing-record</code></td><td>OutgoingRecord</td></tr>
+</table>
+
+<h3>Forwarding</h3>
+<table>
+  <tr><th>Chiave</th><th>Valori (predefinito)</th><th>GPO</th></tr>
+  <tr><td><code>clanto-forward-enabled</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>ForwardEnabled</td></tr>
+  <tr><td><code>clanto-forward-services-host</code></td><td><code>id=destinazione;…</code></td><td>ForwardServicesHost</td></tr>
+  <tr><td><code>clanto-forward-services-controller</code></td><td><code>id=destinazione;…</code></td><td>ForwardServicesController</td></tr>
+  <tr><td><code>clanto-forward-custom-host</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>ForwardCustomHost</td></tr>
+  <tr><td><code>clanto-forward-custom-host-targets</code></td><td><code>indirizzo:porte</code></td><td>ForwardCustomHostTargets</td></tr>
+  <tr><td><code>clanto-forward-reverse</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>ForwardReverse</td></tr>
+  <tr><td><code>clanto-forward-custom-controller</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>ForwardCustomController</td></tr>
+  <tr><td><code>clanto-forward-custom-controller-targets</code></td><td><code>indirizzo:porte</code></td><td>ForwardCustomControllerTargets</td></tr>
+  <tr><td><code>clanto-forward-webcam</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>ForwardWebcam</td></tr>
+  <tr><td><code>clanto-forward-webcam-send</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>ForwardWebcamSend</td></tr>
+  <tr><td><code>clanto-forward-webcam-receive</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>ForwardWebcamReceive</td></tr>
+  <tr><td><code>clanto-forward-camera-device</code></td><td>es. <code>/dev/video10</code> (Linux)</td><td>ForwardCameraDevice</td></tr>
+</table>
+
+<h3>Report, audit e interfaccia</h3>
+<table>
+  <tr><th>Chiave</th><th>Valori (predefinito)</th><th>GPO</th></tr>
+  <tr><td><code>clanto-session-log-days</code></td><td>0–3650 (<code>180</code>)</td><td>SessionLogDays</td></tr>
+  <tr><td><code>clanto-syslog-enabled</code></td><td><code>Y</code></td><td>SyslogEnabled</td></tr>
+  <tr><td><code>clanto-syslog-host</code>, <code>-port</code>, <code>-protocol</code>, <code>-facility</code>, <code>-tls-ca</code>, <code>-format</code></td><td>vedi <a href="audit-siem.html">Audit e SIEM</a></td><td>Syslog…</td></tr>
+  <tr><td><code>clanto-eventlog-enabled</code></td><td><code>Y</code></td><td>EventLogEnabled</td></tr>
+  <tr><td><code>clanto-privacy-prompt</code></td><td><code>Y</code>, <code>N</code> (attivo)</td><td>PrivacyPrompt</td></tr>
+  <tr><td><code>allow-auto-update</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>AutoUpdate</td></tr>
+  <tr><td><code>clanto-share-device-identity</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>: nome PC e utente non inviati al server di gestione)</td><td>ShareDeviceIdentity</td></tr>
+  <tr><td><code>clanto-lock-settings</code></td><td><code>Y</code> (solo da GPO)</td><td>LockSettings</td></tr>
+</table>
+
+<h3>Predefiniti del PC assistito</h3>
+<table>
+  <tr><th>Chiave</th><th>Predefinito {{name}}</th></tr>
+  <tr><td><code>allow-auto-disconnect</code></td><td><code>Y</code> (chiusura per inattività)</td></tr>
+  <tr><td><code>auto-disconnect-timeout</code></td><td><code>10</code> minuti</td></tr>
+  <tr><td><code>enable-lan-discovery</code></td><td><code>N</code></td></tr>
+  <tr><td><code>enable-tunnel</code></td><td><code>N</code></td></tr>
+  <tr><td><code>enable-remote-restart</code></td><td><code>N</code></td></tr>
+  <tr><td><code>enable-terminal</code></td><td><code>N</code></td></tr>
+</table>
+
+<h2 id="esempi">Esempi</h2>
+<pre><code>:: Windows, prompt da amministratore
+"C:\Program Files\ClantoDesk\clantodesk.exe" --option clanto-file-scan block
+"C:\Program Files\ClantoDesk\clantodesk.exe" --option allow-auto-update Y
+"C:\Program Files\ClantoDesk\clantodesk.exe" --get-id | more</code></pre>
+<pre><code># Linux o macOS
+sudo clantodesk --option clanto-host-watermark Y</code></pre>
+<div class="warn"><p>Non scrivere password in chiaro negli script condivisi o nei log dello strumento RMM: passale come variabili protette.</p></div>
+</article>
+</body>
+</html>

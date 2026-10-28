@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida</title>
+<noscript><meta http-equiv="refresh" content="0; url=it/index.html"></noscript>
+<script src="config.js"></script>
+<script>
+  // Apre la guida nella lingua indicata in config.js (cartella con le pagine).
+  (function () {
+    var lang = (window.GUIDE_CONFIG && window.GUIDE_CONFIG.language) || "it";
+    if (!/^[a-z]{2}(-[a-z]{2})?$/i.test(lang)) lang = "it";
+    location.replace(lang + "/index.html" + location.hash);
+  })();
+</script>
+<style>body{font-family:system-ui,sans-serif;background:#fff;color:#222;padding:24px}</style>
+</head>
+<body>
+<p><a href="it/index.html">Apri la guida</a></p>
+</body>
+</html>

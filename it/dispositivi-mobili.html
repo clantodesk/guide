@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telefoni e tablet — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Ricevere assistenza</p>
+<h1>Telefoni e tablet</h1>
+<p class="lead">Con l'app {{name}} puoi assistere un computer dal telefono e, su Android, farti assistere sul telefono stesso.</p>
+<div class="platforms"><span class="tag">Android</span><span class="tag">iOS e iPadOS</span></div>
+
+<h2 id="controllare">Controllare un computer dal telefono</h2>
+<p>Funziona come sul computer: scrivi l'ID del dispositivo, tocca <span class="ui">Connetti</span> e inserisci la password. Durante la sessione il dito fa da mouse; dal menu della sessione trovi tastiera, chat, trasferimento file e <a href="forwarding-rete.html">forwarding</a>.</p>
+<ul>
+  <li>Su iPhone e iPad la sessione e i forward restano attivi solo con l'app in primo piano (su iPad anche in Split View).</li>
+  <li>Il telefono può fare da <strong>webcam</strong> sul PC assistito: vedi <a href="forwarding-webcam.html">Forwarding webcam</a>.</li>
+</ul>
+
+<h3 id="notifiche-chat">Notifiche della chat</h3>
+<p>Se passi a un'altra app durante una sessione, Android ti avvisa dei nuovi messaggi con la notifica <span class="ui">Hai un nuovo messaggio</span>; toccandola torni alla sessione con la chat aperta. Con il telefono bloccato la notifica non mostra il testo del messaggio.</p>
+
+<h2 id="farsi-assistere">Farsi assistere sul telefono Android</h2>
+<ol class="steps">
+  <li>Apri {{name}} e vai nella scheda di condivisione dello schermo.</li>
+  <li>Avvia il servizio. Android chiede il permesso di registrare lo schermo: conferma.</li>
+  <li>Per permettere al tecnico di toccare lo schermo serve il servizio <strong>Accessibilità</strong>. {{name}} mostra prima un'informativa che spiega a cosa serve e chiede il tuo consenso esplicito; solo dopo apre le impostazioni di Android, dove attivi {{name}}.</li>
+  <li>Comunica ID e password al tecnico e accetta la richiesta di accesso.</li>
+</ol>
+<div class="note">
+  <p>Il servizio Accessibilità viene usato solo per riprodurre tocchi, scorrimenti e tasti durante una sessione autorizzata, mai per automazioni.</p>
+</div>
+
+<div class="mock">
+  <div class="phone">
+    <div class="ph-top">9:41</div>
+    <div class="ph-body" style="min-height:300px">
+      <div class="connect-card" style="text-align:center">
+        <b>Sessione con Mario Rossi</b>
+        <p style="margin:8px 0;color:var(--m-soft);font-size:12px">Disconnetti chiude soltanto questa sessione. Il servizio {{name}} resta attivo…</p>
+        <div style="display:grid;gap:8px">
+          <span class="m-btn">Solo disconnetti</span>
+          <span class="m-btn danger">Disconnetti e arresta</span>
+        </div>
+      </div>
+      <div style="position:relative;align-self:flex-end;margin-top:auto">
+        <img data-src="{{logo}}" alt="" style="width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:var(--m-shadow);object-fit:contain;padding:6px">
+        <span style="position:absolute;top:-4px;right:-6px;background:#e3463d;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 6px">3</span>
+      </div>
+    </div>
+    <div class="ph-nav"><span><i data-icon="monitor"></i>Connetti</span><span class="on"><i data-icon="mobile"></i>Condividi</span><span><i data-icon="chat"></i>Chat</span><span><i data-icon="settings"></i>Impostazioni</span></div>
+  </div>
+</div>
+<p class="mock-caption">Chiusura della sessione e icona flottante con i messaggi non letti (ricostruzione).</p>
+
+<h3 id="icona">L'icona flottante</h3>
+<p>Mentre qualcuno controlla il telefono, resta visibile un'icona con il logo di {{name}}. Il numero rosso indica i messaggi di chat non letti (fino a 99+). Toccandola si apre un menu con <span class="ui">Chat (N)</span>, che porta direttamente alla chat.</p>
+
+<h3 id="disconnettere">Disconnettere o arrestare</h3>
+<table>
+  <tr><th>Scelta</th><th>Effetto</th></tr>
+  <tr><td><span class="ui">Solo disconnetti</span></td><td>Chiude la sessione, ma il servizio resta attivo: un dispositivo autorizzato può ricollegarsi. Un avviso lo conferma e offre <span class="ui">Arresta ora</span>.</td></tr>
+  <tr><td><span class="ui">Disconnetti e arresta</span></td><td>Chiude tutte le sessioni e arresta il servizio: il telefono non è più raggiungibile finché non riavvii il servizio.</td></tr>
+</table>
+<p>L'arresto non revoca il permesso di Accessibilità: per motivi di sicurezza di Android, solo tu (o l'MDM aziendale) puoi toglierlo nelle impostazioni del telefono.</p>
+
+<h2 id="impostazioni-protette">Impostazioni protette</h2>
+<p>Su Android e iOS l'accesso alle impostazioni dell'app chiede lo sblocco del dispositivo: impronta, volto o PIN. {{name}} non riceve né conserva i dati biometrici. La richiesta si ripete ogni volta che l'app torna dal background.</p>
+<p>Per i dispositivi condivisi (per esempio un monitor interattivo in aula, dove il PIN è noto a tutti) puoi impostare una <span class="ui">Password delle impostazioni</span>, che ha la precedenza sullo sblocco del dispositivo:</p>
+<ul>
+  <li><span class="ui">Imposta la password delle impostazioni</span>: almeno 6 caratteri.</li>
+  <li><span class="ui">Proteggi anche la schermata host</span>: nasconde anche ID e password di connessione dietro la stessa password.</li>
+  <li><span class="ui">Rimuovi la password delle impostazioni</span>: richiede di conoscerla.</li>
+</ul>
+<div class="warn"><p>Non c'è modo di recuperare una password delle impostazioni dimenticata: bisogna cancellare i dati dell'app o reinstallarla. Su un dispositivo consegnato a un cliente, annotala nel verbale.</p></div>
+
+<h2 id="fasce-orarie">Fasce orarie</h2>
+<p>Sul telefono o tablet assistito, nelle impostazioni di sicurezza, <span class="ui">Consenti le connessioni solo in determinate fasce orarie</span> limita gli accessi a giorni e orari stabiliti. Vedi <a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a>.</p>
+
+<h2 id="file">File</h2>
+<p>Su telefoni e tablet i file si scelgono con il selettore del sistema e si salvano in Download (Android) o dove scegli nell'app File (iOS). Vedi <a href="trasferimento-file.html#mobile">Trasferimento file</a>.</p>
+
+<h2 id="mdm">Dispositivi aziendali</h2>
+<p>Sui telefoni gestiti, l'amministratore può impostare le opzioni di {{name}} con l'MDM aziendale: le vedrai bloccate nelle impostazioni. Vedi <a href="gestione-centralizzata.html#mdm">Gestione centralizzata</a>.</p>
+</article>
+</body>
+</html>

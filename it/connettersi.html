@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collegarsi a un dispositivo — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Collegarsi a un dispositivo</h1>
+<p class="lead">Per assistere qualcuno ti servono l'ID e la password del suo dispositivo, che trova nella sua finestra principale.</p>
+
+<h2 id="passi">I passaggi</h2>
+<ol class="steps">
+  <li>Nella finestra principale, nel riquadro <span class="ui">Controlla desktop remoto</span>, scrivi l'<strong>ID</strong> del dispositivo da assistere.</li>
+  <li>Fai clic su <span class="ui">Connetti</span>. Per aprire solo i file, il terminale o un tunnel usa il pulsante <i data-icon="dots"></i> accanto: <span class="ui">Trasferisci file</span>, <span class="ui">Terminale (beta)</span>, <span class="ui">Tunnel TCP</span>.</li>
+  <li>Inserisci la <strong>password</strong> che ti ha comunicato l'utente e conferma con <span class="ui">OK</span>. Se il dispositivo usa l'approvazione manuale, è l'utente a dover fare clic su <span class="ui">Accetta</span>.</li>
+  <li>Se richiesto, inserisci il <strong>codice di verifica</strong> della verifica in due passaggi.</li>
+</ol>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">987 654 321</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:300px;background:#2b2f36">
+      <div class="dialog">
+        <h5><i data-icon="lock"></i> Richiesta password</h5>
+        <p>Conferma password {{name}}</p>
+        <div class="m-field filled">••••••••</div>
+        <div class="opt"><span class="cb on"></span>Ricorda password</div>
+        <div class="actions"><span class="m-btn">Annulla</span><span class="m-btn primary">OK</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="mock-caption">La richiesta della password. <span class="ui">Ricorda password</span> la salva, cifrata, per le connessioni successive allo stesso dispositivo.</p>
+
+<h3>Altri modi di indicare il dispositivo</h3>
+<ul>
+  <li><strong>Dai dispositivi salvati</strong>: doppio clic su un dispositivo in <span class="ui">Sessioni recenti</span>, <span class="ui">Preferiti</span> o <span class="ui">Rubrica</span>.</li>
+  <li><strong>Indirizzo IP o nome</strong>: nella stessa rete, se il dispositivo ha attivo l'accesso diretto, puoi scrivere il suo IP o <code>nome:porta</code>.</li>
+  <li><strong>Sempre tramite relay</strong>: aggiungi <code>/r</code> alla fine dell'ID (per esempio <code>987654321/r</code>) per passare dai server di relay; utile con reti che bloccano il collegamento diretto.</li>
+</ul>
+
+<h2 id="2fa">Verifica in due passaggi</h2>
+<p>Se il dispositivo protegge l'accesso con la verifica in due passaggi, dopo la password compare <span class="ui">Autenticazione a due fattori</span>: chiedi all'utente (o all'amministratore) il codice a 6 cifre generato dalla sua app di autenticazione e scrivilo in <span class="ui">Codice di verifica</span>.</p>
+<p>Il controller non può chiedere di essere «ricordato» per saltare il codice: è l'amministratore del dispositivo assistito a decidere quali tecnici ne sono esentati. Vedi <a href="autenticazione-2fa.html#controller-fidati">Controller fidati</a>.</p>
+
+<h2 id="link">Aprire una connessione da un link</h2>
+<p>Un link come questo, in un'email o nel tuo software di ticketing, apre direttamente {{name}} verso il dispositivo indicato:</p>
+<pre><code>{{urlScheme}}://connect/987654321</code></pre>
+<p>Puoi aggiungere un <strong>riferimento di ticket</strong> facoltativo, che il dispositivo assistito registra nel proprio <a href="report-sessioni.html">report sessioni</a> e nell'audit. Così ogni intervento resta collegato alla sua richiesta di assistenza:</p>
+<pre><code>{{urlScheme}}://connect/987654321?ticket=INC-1234</code></pre>
+<p>Lo stesso si ottiene dalla riga di comando:</p>
+<pre><code>clantodesk --connect 987654321 --ticket INC-1234</code></pre>
+<div class="note"><p>Il riferimento è un testo libero di massimo 64 caratteri: non influisce sull'accesso. Nell'app non c'è un campo per scriverlo a mano: arriva solo da link o riga di comando.</p></div>
+
+<h2 id="avvisi">Avvisi che possono comparire</h2>
+
+<h3 id="non-sicura">Connessione non sicura</h3>
+<div class="mock">
+  <div class="dialog" style="margin:0 auto">
+    <h5><i data-icon="shield" class="warn-icon"></i> Connessione non sicura</h5>
+    <p>Impossibile verificare la crittografia end-to-end.<br>Il dispositivo remoto potrebbe essere ancora in configurazione. Riprova più tardi.<br>Se il problema persiste, il server potrebbe non essere attendibile.<br>Vuoi continuare?</p>
+    <div class="actions"><span class="m-btn">Continua</span><span class="m-btn primary">Disconnetti</span></div>
+  </div>
+</div>
+<p>Normalmente ogni sessione è cifrata end-to-end. Questo avviso significa che {{name}} non è riuscito a verificare l'identità del dispositivo remoto. Se compare con un dispositivo appena installato, attendi qualche minuto e riprova. Se si ripete, scegli <span class="ui">Disconnetti</span> e consulta <a href="risoluzione-problemi.html#crittografia">Risoluzione dei problemi</a>.</p>
+
+<h3 id="errore-accesso">Errore accesso: requisiti di sicurezza</h3>
+<p>Alcuni dispositivi accettano connessioni solo da computer aggiornati e protetti (vedi <a href="sicurezza-ingresso.html#dispositivi-protetti">Dispositivi protetti</a>). Se il tuo non li soddisfa, compare <span class="ui">Errore accesso</span> con uno di questi messaggi:</p>
+<table>
+  <tr><th>Messaggio</th><th>Cosa fare</th></tr>
+  <tr><td>La versione di {{name}} di questo dispositivo non è aggiornata…</td><td>Fai clic su <span class="ui">Aggiorna</span> nello stesso avviso.</td></tr>
+  <tr><td>Questo dispositivo non usa un client {{name}} ufficiale…</td><td>Reinstalla {{name}} dai <a href="installazione.html">download ufficiali</a>.</td></tr>
+  <tr><td>Il dispositivo remoto non riesce a raggiungere clanto.it per verificare i requisiti di sicurezza…</td><td>Problema di rete dal lato assistito: riprova più tardi o contatta l'amministratore.</td></tr>
+  <tr><td>Dispositivo non protetto.</td><td>Il tuo computer non rispetta una regola (per esempio aggiornamenti di Windows, antivirus o firewall). Sistemala o chiedi all'amministratore.</td></tr>
+</table>
+
+<h3 id="altri-rifiuti">Altri rifiuti</h3>
+<ul>
+  <li><strong>Fuori dalle fasce orarie</strong>: il dispositivo accetta connessioni solo in certi giorni e orari (<a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a>).</li>
+  <li><strong>2FA richiesta</strong>: l'amministratore impone la verifica in due passaggi, ma sul dispositivo non è ancora configurata.</li>
+  <li><strong>ID non autorizzato</strong>: il dispositivo accetta solo gli ID di un elenco (<a href="permessi-id.html">ID autorizzati</a>).</li>
+</ul>
+
+<h2 id="privacy">La modalità privacy all'inizio della sessione</h2>
+<div class="mock">
+  <div class="dialog" style="margin:0 auto">
+    <h5><i data-icon="eye"></i> Modalità privacy</h5>
+    <p>Vuoi attivare la modalità privacy su questo dispositivo?</p>
+    <div class="opt"><span class="cb"></span>Non chiedere più per questo dispositivo</div>
+    <div class="actions"><span class="m-btn">Non ora</span><span class="m-btn primary">Attiva</span></div>
+  </div>
+</div>
+<p>Appena la sessione si apre, {{name}} propone di attivare la <strong>modalità privacy</strong>: lo schermo del dispositivo remoto diventa nero per chi è davanti a lui, mentre tu continui a vederlo. È utile quando lavori su dati riservati o su un PC in un luogo frequentato.</p>
+<ul>
+  <li><span class="ui">Non chiedere più per questo dispositivo</span> evita la domanda solo per quel dispositivo.</li>
+  <li>Per non riceverla mai: <span class="ui">Impostazioni → Visualizzazione → Altre opzioni predefinite</span>, togli la spunta a <span class="ui">Chiedi di attivare la modalità privacy all'inizio di ogni sessione</span>.</li>
+  <li>Se il dispositivo non la supporta, il messaggio lo dice e offre solo <span class="ui">OK</span>.</li>
+</ul>
+</article>
+</body>
+</html>

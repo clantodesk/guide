@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando qualcuno si collega — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Ricevere assistenza</p>
+<h1>Quando qualcuno si collega</h1>
+<p class="lead">Quando un tecnico si collega al tuo computer, compare una piccola finestra che ti dice chi è, cosa può fare e ti permette di chiudere tutto in qualsiasi momento.</p>
+
+<h2 id="farsi-assistere">Farsi assistere in tre passi</h2>
+<ol class="steps">
+  <li>Apri {{name}}.</li>
+  <li>Comunica al tecnico l'<strong>ID</strong> e la <strong>password monouso</strong> che vedi nel pannello sinistro (vedi <a href="primi-passi.html">La finestra principale</a>).</li>
+  <li>Se compare la richiesta di accesso, controlla nome e ID di chi si collega e fai clic su <span class="ui">Accetta</span>.</li>
+</ol>
+
+<h2 id="finestra">La finestra di gestione della connessione</h2>
+<div class="mock">
+  <div class="win sm">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Mario Rossi</span><span class="grow"></span><span class="ctl">—</span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="cm-head rel">
+      <span class="cm-avatar">M</span>
+      <div><b style="font-size:15px">Mario Rossi</b> <span style="color:var(--m-soft)">(123 456 789)</span><small>Richiedi accesso al dispositivo...</small></div>
+      <span style="flex:1"></span><i data-icon="chat"></i>
+      <span class="pin mid" style="right:60px">1</span>
+    </div>
+    <div style="padding:10px 14px 0;font-weight:600">Permessi</div>
+    <div class="cm-perms rel">
+      <span class="cm-perm" title="Abilita tastiera/mouse"><i data-icon="keyboard"></i></span>
+      <span class="cm-perm" title="Abilita appunti"><i data-icon="copy"></i></span>
+      <span class="cm-perm off" title="Abilita audio"><i data-icon="phone"></i></span>
+      <span class="cm-perm" title="Consenti copia e incolla di file"><i data-icon="folder"></i></span>
+      <span class="cm-perm off" title="Abilita riavvio da remoto"><i data-icon="refresh"></i></span>
+      <span class="cm-perm off" title="Abilita registrazione sessione"><i data-icon="record"></i></span>
+      <span class="cm-perm off" title="Abilita blocco input utente"><i data-icon="lock"></i></span>
+      <span class="cm-perm" title="Abilita modalità privacy"><i data-icon="eye"></i></span>
+      <span class="pin">2</span>
+    </div>
+    <div class="cm-actions rel"><span class="m-btn">Accetta ed eleva</span><span class="m-btn primary">Accetta</span><span class="m-btn">Annulla</span><span class="pin">3</span></div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span>Chi si sta collegando: nome e ID del tecnico. Se non lo conosci, non accettare. <i data-icon="chat"></i> apre la chat.</span></li>
+  <li><b>2</b><span>I <strong>permessi</strong>: tocca un'icona per concedere o togliere tastiera e mouse, appunti, audio, copia di file, riavvio, registrazione, blocco del tuo input e modalità privacy. Puoi cambiarli anche durante la sessione.</span></li>
+  <li><b>3</b><span><span class="ui">Accetta</span> avvia la sessione; <span class="ui">Annulla</span> la rifiuta. <span class="ui">Accetta ed eleva</span> permette al tecnico di gestire anche le finestre di amministrazione di Windows.</span></li>
+</ol>
+
+<p>Durante la sessione la finestra mostra <span class="ui">Connesso</span> con il tempo trascorso e il pulsante <span class="ui">Disconnetti</span>, che chiude subito la connessione. Se il tecnico avvia una chiamata vocale, compaiono <span class="ui">Accetta</span> e <span class="ui">Rifiuta</span>.</p>
+
+<div class="tip">
+  <p>Se più tecnici sono collegati, ognuno ha la sua scheda nella finestra. Il numero sulla scheda indica i messaggi di chat non letti.</p>
+</div>
+
+<h2 id="accesso-non-presidiato">Accesso senza conferma</h2>
+<p>Se il tuo PC è configurato per l'accesso con password (per esempio un server o un PC gestito dall'IT), il tecnico entra senza che tu debba confermare. La finestra di gestione compare comunque: vedi sempre chi è collegato e puoi disconnetterlo. Le modalità sono spiegate in <a href="password-accesso.html">Password e modalità di accesso</a>.</p>
+
+<h2 id="webcam">Richiesta della webcam</h2>
+<p>Se il tecnico chiede di usare la tua webcam, compare la finestra <span class="ui">Richiesta webcam</span> («Il tecnico chiede di usare la webcam di questo PC.»). Scegli <span class="ui">Consenti</span> o <span class="ui">Nega</span>; senza risposta entro un minuto la richiesta è negata. Il consenso vale solo per la sessione in corso. Vedi <a href="forwarding-webcam.html">Forwarding webcam</a>.</p>
+
+<h2 id="barra">La barra «Sessione remota»</h2>
+<p>Se l'amministratore l'ha attivata, durante ogni sessione in cima a ogni schermo compare una barra che ti ricorda chi è collegato, con il codice della sessione e l'ora di inizio:</p>
+<div class="mock">
+  <div class="win md">
+    <div class="remote-screen" style="height:120px;border-radius:10px">
+      <div class="host-bar">● Sessione remota · Mario Rossi (123456789) · S-7Q2K-91XD · dalle 09:15</div>
+      <div class="taskbar"></div>
+    </div>
+  </div>
+</div>
+<p>La barra non si può spostare o chiudere e sparisce alla fine dell'ultima sessione. Il codice <code>S-…</code> è lo stesso che il tecnico vede nella sua filigrana e che compare nel <a href="report-sessioni.html">report sessioni</a>.</p>
+
+<h2 id="dopo">Dopo la sessione</h2>
+<ul>
+  <li>Se l'amministratore ha attivato la rotazione, la password monouso cambia da sola dopo il tempo stabilito: per un nuovo collegamento comunica quella aggiornata.</li>
+  <li>Le sessioni inattive si chiudono da sole dopo 10 minuti (impostazione predefinita).</li>
+  <li>Ogni accesso, anche rifiutato, resta nel <a href="report-sessioni.html">report sessioni</a> del tuo PC.</li>
+</ul>
+</article>
+</body>
+</html>
