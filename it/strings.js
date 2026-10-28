@@ -59,6 +59,14 @@ window.GUIDE_STRINGS = {
       ]
     },
     {
+      title: "App per telefono e tablet",
+      pages: [
+        { file: "controllo-da-telefono.html", title: "Controllare un computer dal telefono", keys: "android iphone ipad sessione gesture tastiera mouse virtuale file webcam" },
+        { file: "assistenza-android.html", title: "Farsi assistere su Android", keys: "condividi schermo accessibilità host permessi icona flottante notifiche disconnetti" },
+        { file: "impostazioni-mobile.html", title: "Impostazioni su telefono e tablet", keys: "face id biometria password impostazioni fasce orarie report sicurezza" }
+      ]
+    },
+    {
       title: "Impostazioni e sicurezza",
       pages: [
         { file: "impostazioni.html", title: "Le impostazioni", keys: "schede generale sicurezza rete schermo password impostazioni blocco" },

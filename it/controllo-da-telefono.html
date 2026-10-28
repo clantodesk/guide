@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controllare un computer dal telefono — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">App per telefono e tablet</p>
+<h1>Controllare un computer dal telefono</h1>
+<p class="lead">Con l'app {{mobileName}} per Android, iPhone e iPad puoi assistere un computer anche quando non sei alla scrivania.</p>
+<div class="platforms"><span class="tag">Android</span><span class="tag">iOS e iPadOS</span></div>
+
+<h2 id="app">L'app</h2>
+<p>All'apertura l'app mostra due schede in basso: <span class="ui">Connessione</span> e <span class="ui">Impostazioni</span>. Sui telefoni Android che possono anche essere assistiti compaiono anche <span class="ui">Chat</span> e <span class="ui">Condividi schermo</span> (vedi <a href="assistenza-android.html">Farsi assistere su Android</a>).</p>
+
+<div class="mock">
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><span class="grow" style="text-align:center">{{mobileName}}</span></div>
+        <div class="ph-body" style="min-height:400px">
+          <div class="ph-card rel" style="display:flex;align-items:center;gap:8px">
+            <div style="flex:1"><div style="font-size:10.5px;color:var(--m-soft)">ID remoto</div><div style="font-size:21px;font-weight:700">987 654 321</div></div>
+            <span class="ph-fab" style="position:static;width:36px;height:36px"><i data-icon="arrow"></i></span>
+            <span class="pin">1</span>
+          </div>
+          <div class="rel" style="display:flex;gap:14px;color:var(--m-soft);padding:2px 4px"><span style="color:var(--m-accent)"><i data-icon="clock"></i></span><i data-icon="star"></i><i data-icon="globe"></i><i data-icon="users"></i><span style="flex:1"></span><i data-icon="search"></i><span class="pin" style="right:auto;left:110px">2</span></div>
+          <div class="ph-card rel" style="display:flex;align-items:center;gap:8px"><i data-icon="windows"></i><div style="flex:1"><b>PC-UFFICIO</b><br><span style="color:var(--m-soft)">987 654 321</span></div><i data-icon="dots"></i><span class="pin">3</span></div>
+          <div class="ph-card" style="display:flex;align-items:center;gap:8px"><i data-icon="apple"></i><div style="flex:1"><b>MacBook-Anna</b><br><span style="color:var(--m-soft)">456 123 789</span></div><i data-icon="dots"></i></div>
+        </div>
+        <div class="ph-nav"><span class="on"><i data-icon="monitor"></i>Connessione</span><span><i data-icon="settings"></i>Impostazioni</span></div>
+      </div>
+      <p class="phone-caption">Android</p>
+    </div>
+    <div>
+      <div class="phone ios">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><span class="grow" style="text-align:center">{{mobileName}}</span></div>
+        <div class="ph-body" style="min-height:400px">
+          <div class="ph-card" style="display:flex;align-items:center;gap:8px">
+            <div style="flex:1"><div style="font-size:10.5px;color:var(--m-soft)">ID remoto</div><div style="font-size:21px;font-weight:700;color:var(--m-soft)">&nbsp;</div></div>
+            <span class="ph-fab" style="position:static;width:36px;height:36px"><i data-icon="arrow"></i></span>
+          </div>
+          <div style="display:flex;gap:14px;color:var(--m-soft);padding:2px 4px"><span style="color:var(--m-accent)"><i data-icon="clock"></i></span><i data-icon="star"></i><i data-icon="globe"></i><span style="flex:1"></span><i data-icon="search"></i></div>
+          <div class="ph-card" style="display:flex;align-items:center;gap:8px"><i data-icon="windows"></i><div style="flex:1"><b>PC-UFFICIO</b><br><span style="color:var(--m-soft)">987 654 321</span></div><i data-icon="dots"></i></div>
+        </div>
+        <div class="ph-nav"><span class="on"><i data-icon="monitor"></i>Connessione</span><span><i data-icon="settings"></i>Impostazioni</span></div>
+      </div>
+      <p class="phone-caption">iPhone</p>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span>Scrivi l'ID del computer in <span class="ui">ID remoto</span> e tocca la freccia (o Invio). La ✕ cancella il campo.</span></li>
+  <li><b>2</b><span>Le schede <span class="ui">Sessioni recenti</span>, <span class="ui">Preferiti</span>, <span class="ui">Rilevate</span> e, se disponibile, <span class="ui">Rubrica</span>. Tieni premuta la riga per scegliere quali mostrare; la lente cerca per ID.</span></li>
+  <li><b>3</b><span>Tocca un dispositivo per collegarti. Il menu ⋮ offre <span class="ui">Connetti</span>, <span class="ui">Trasferisci file</span>, <span class="ui">Terminale (beta)</span>, <span class="ui">Collegati sempre tramite relay</span>, <span class="ui">Rinomina</span>, <span class="ui">Dimentica password</span>, <span class="ui">Aggiungi ai preferiti</span> ed <span class="ui">Elimina</span>. Tenendo premuto selezioni più dispositivi.</span></li>
+</ol>
+<p>Su Android, quando c'è una nuova versione, in cima compare la fascia <span class="ui">Scarica nuova versione</span>. Su telefono non c'è la barra di stato del server: l'ID del telefono è in <span class="ui">Impostazioni → Info programma</span>.</p>
+
+<h2 id="sessione">La sessione</h2>
+<p>Dopo password ed eventuale codice 2FA lo schermo del computer occupa tutto il telefono. I comandi sono nella barra in basso.</p>
+
+<div class="mock">
+  <div class="phones">
+    <div class="phone" style="width:300px">
+      <div class="ph-top"><span>9:41</span></div>
+      <div class="ph-screen" style="min-height:470px">
+        <div class="ph-sheet" style="bottom:0">
+          <div>Richiedi elevazione dei diritti</div>
+          <div><i data-icon="pencil"></i>Password sistema operativo</div>
+          <div>Invia sequenze tasti appunti</div>
+          <div><i data-icon="network"></i>Forwarding rete</div>
+          <div><i data-icon="camera"></i>Forwarding webcam</div>
+          <div>Inserisci Ctrl + Alt + Del</div>
+          <div>Riavvia dispositivo remoto</div>
+          <div>Blocco inserimento</div>
+          <div><i data-icon="record"></i>Inizia registrazione sessione</div>
+          <div>Copia impronta di sicurezza</div>
+        </div>
+      </div>
+      <div class="ph-bar" style="background:var(--m-accent)">
+        <span class="rel" style="color:#fff"><i data-icon="x"></i><span class="pin below">1</span></span>
+        <span class="rel" style="color:#fff"><i data-icon="monitor"></i><span class="pin below">2</span></span>
+        <span class="rel" style="color:#fff"><i data-icon="keyboard"></i><span class="pin below">3</span></span>
+        <span class="rel" style="color:#fff"><i data-icon="mouse"></i><span class="pin below">4</span></span>
+        <span class="rel" style="color:#fff"><i data-icon="chat"></i><span class="pin below">5</span></span>
+        <span class="rel" style="color:#fff"><i data-icon="dots"></i><span class="pin below">6</span></span>
+        <span class="rel" style="color:#fff">⌄<span class="pin below">7</span></span>
+      </div>
+      <div style="height:30px;background:var(--m-bg)"></div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span>Chiude la sessione.</span></li>
+  <li><b>2</b><span><span class="ui">Opzioni di visualizzazione</span>: schermo, scala, qualità, codec e opzioni (sotto).</span></li>
+  <li><b>3</b><span>Apre la tastiera del telefono, con la barra dei tasti speciali.</span></li>
+  <li><b>4</b><span>Pannello di mouse e gesture. Verso un dispositivo Android c'è invece <i data-icon="settings"></i> con i tasti Indietro, Home e Recenti.</span></li>
+  <li><b>5</b><span>Chat. Su Android scegli <span class="ui">Chat testuale</span> o <span class="ui">Chiamata vocale</span>; su iPhone si apre direttamente la chat.</span></li>
+  <li><b>6</b><span>Il menu delle azioni, aperto nella figura.</span></li>
+  <li><b>7</b><span>Nasconde la barra per vedere tutto lo schermo; il pulsante tondo ⌃ la riporta.</span></li>
+</ol>
+
+<h3 id="menu">Il menu delle azioni</h3>
+<p>Le voci sono le stesse del computer (vedi <a href="azioni-controllo.html">Azioni controllo</a>), con alcune differenze:</p>
+<ul>
+  <li>verso un dispositivo Android, in cima ci sono <span class="ui">Indietro</span>, <span class="ui">Home</span>, <span class="ui">App</span>, <span class="ui">Volume +</span>, <span class="ui">Volume -</span>, <span class="ui">Alimentazione</span>;</li>
+  <li><span class="ui">Ripristina tela</span> riporta l'immagine alla posizione e allo zoom iniziali;</li>
+  <li><span class="ui">Copia impronta di sicurezza</span> copia l'impronta del dispositivo remoto, per confrontarla con quella che vede l'utente;</li>
+  <li>trasferimento file, terminale e tunnel non sono nel menu: si aprono dal menu ⋮ del dispositivo nell'elenco.</li>
+</ul>
+
+<h3 id="visualizzazione">Opzioni di visualizzazione</h3>
+<p>Il pulsante <i data-icon="monitor"></i> apre un pannello con, nell'ordine: i numeri dei monitor (se più di uno), <span class="ui">Scala originale</span> / <span class="ui">Scala adattiva</span> / <span class="ui">Scala personalizzata</span>, la <span class="ui">Qualità immagine</span>, il codec, <span class="ui">Risoluzione</span> e <span class="ui">Schermo virtuale</span> quando disponibili, le opzioni del cursore e gli interruttori:</p>
+<p><span class="ui">Blocca tela</span> (solo telefono: blocca zoom e spostamento dell'immagine), <span class="ui">Visualizza qualità video</span>, <span class="ui">Audio disabilitato</span>, <span class="ui">Consenti copia e incolla di file</span>, <span class="ui">Disabilita appunti</span>, <span class="ui">Blocca al termine della sessione</span>, <span class="ui">Colore reale (4:4:4)</span>, <span class="ui">Scambia tasto controllo-comando</span> (verso Mac), <span class="ui">Funzione rotellina mouse inversa</span>, <span class="ui">Scambia pulsante sinistro-destro mouse</span>, <span class="ui">Modalità visualizzazione</span>, <span class="ui">Modalità privacy</span>.</p>
+<p>Le voci sono spiegate in <a href="visualizzazione.html">Visualizzazione e qualità</a>.</p>
+
+<h2 id="gesture">Mouse e gesture</h2>
+<p>Il pulsante <i data-icon="mouse"></i> apre il pannello con due modalità:</p>
+<ul>
+  <li><span class="ui">Modalità tocco</span>: tocchi lo schermo dove vuoi cliccare, come su un tablet.</li>
+  <li><span class="ui">Modalità mouse</span>: il dito muove il puntatore come un trackpad; più preciso per i menu piccoli.</li>
+</ul>
+<table>
+  <tr><th>Gesto</th><th>Effetto</th></tr>
+  <tr><td>Tocca con un dito</td><td>Mouse sinistro</td></tr>
+  <tr><td>Tocco lungo con un dito</td><td>Mouse destro</td></tr>
+  <tr><td>Movimento con un dito (modalità tocco) / Tocca due volte e sposta (modalità mouse)</td><td>Trascina il mouse</td></tr>
+  <tr><td>Tre dita in verticale</td><td>Rotellina del mouse</td></tr>
+  <tr><td>Movimento con due dita</td><td>Sposta tela</td></tr>
+  <tr><td>Pizzica per zoomare</td><td>Zoom tela</td></tr>
+</table>
+<p>Con <span class="ui">Visualizza mouse virtuale</span> compare un mouse sullo schermo, di cui puoi scegliere la dimensione (<span class="ui">Piccola</span> … <span class="ui">Grande</span>). In modalità mouse puoi aggiungere un joystick con <span class="ui">Visualizza joystick virtuale</span> e la <span class="ui">Modalità relativa mouse</span>.</p>
+
+<h2 id="tastiera">Tastiera e tasti speciali</h2>
+<p>Con la tastiera aperta, sopra compare una barra con i tasti che il telefono non ha:</p>
+<div class="mock">
+  <div class="phone" style="width:300px">
+    <div class="ph-keys" style="background:#2a2a2a"><span>Ctrl</span><span>Alt</span><span>Shift</span><span>Win</span><span>Fn</span><span><i data-icon="pushpin"></i></span><span>...</span></div>
+    <div class="ph-keys" style="background:#2a2a2a;flex-wrap:wrap"><span>Esc</span><span>Tab</span><span>Home</span><span>End</span><span>Ins</span><span>Del</span><span>PgUp</span><span>PgDn</span><span>Enter</span><span>←</span><span>↑</span><span>↓</span><span>→</span><span>Ctrl+C</span><span>Ctrl+V</span><span>Ctrl+S</span></div>
+    <div style="height:90px;background:#d1d3d9;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px">tastiera del telefono</div>
+  </div>
+</div>
+<ul>
+  <li><span class="ui">Ctrl</span>, <span class="ui">Alt</span>, <span class="ui">Shift</span> e <span class="ui">Win</span> (<span class="ui">Cmd</span> verso un Mac) si attivano con un tocco per comporre le combinazioni; per <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Canc</kbd> usa la voce del menu.</li>
+  <li><span class="ui">Fn</span> mostra F1–F12; <span class="ui">...</span> mostra la seconda riga; la puntina tiene la barra sempre visibile.</li>
+  <li>Verso Windows e Linux ci sono anche Stamp, Bloc Scorr, Pausa e Menu.</li>
+</ul>
+
+<h2 id="chat">Chat</h2>
+<p>La chat si apre in una finestrella che puoi spostare e ridurre; un'icona tonda la riapre. Su Android, se passi a un'altra app, i nuovi messaggi arrivano come notifica <span class="ui">Hai un nuovo messaggio</span>.</p>
+
+<h2 id="file">Trasferimento file</h2>
+<p>Dal menu ⋮ del dispositivo scegli <span class="ui">Trasferisci file</span>.</p>
+<div class="mock">
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><i data-icon="x"></i><span class="grow" style="display:flex;justify-content:center"><span class="m-btn small primary" style="border-radius:6px 0 0 6px">Locale</span><span class="m-btn small" style="border-radius:0 6px 6px 0">Remoto</span></span><i data-icon="dots"></i></div>
+        <div class="ph-body" style="min-height:260px;gap:6px">
+          <div style="font-size:11px;color:var(--m-soft)"><i data-icon="home"></i> › Download</div>
+          <div class="ph-card" style="display:flex;gap:8px;align-items:center"><span class="cb on"></span><i data-icon="report"></i><div style="flex:1">preventivo.pdf<br><small style="color:var(--m-soft)">28/10 09:10 · 1,2 MB</small></div></div>
+          <div class="ph-card" style="display:flex;gap:8px;align-items:center"><span class="cb"></span><i data-icon="folder"></i><div style="flex:1">Foto</div></div>
+        </div>
+        <div class="ph-bar" style="justify-content:space-between;padding:10px 14px;font-size:12px"><span style="width:auto">✓ 1 Oggetti [Locale]</span><span style="width:auto;gap:12px;display:flex">⇄ <i data-icon="trash"></i> ⊗</span></div>
+      </div>
+      <p class="phone-caption">Selezione di un file da inviare</p>
+    </div>
+  </div>
+</div>
+<ol class="steps">
+  <li>In alto scegli <span class="ui">Locale</span> (il telefono) o <span class="ui">Remoto</span> (il computer).</li>
+  <li>Tieni premuto un file per selezionarlo (o usa <span class="ui">Selezione multipla</span> dal menu ⋮).</li>
+  <li>Tocca ⇄ per passare all'altro lato, apri la cartella di destinazione e conferma <span class="ui">Incollare qui?</span>.</li>
+</ol>
+<table>
+  <tr><th></th><th>Android</th><th>iPhone e iPad</th></tr>
+  <tr><td>Inviare file del telefono</td><td>Menu ⋮ → <span class="ui">Aggiungi</span> o <span class="ui">Importa cartella</span>, dal selettore di Android (anche Google Drive)</td><td>Menu ⋮ → <span class="ui">Send files</span>, dall'app File</td></tr>
+  <tr><td>File ricevuti</td><td>Nella cartella <strong>Download</strong>; con <span class="ui">Salva come</span> o <span class="ui">Esporta</span> scegli dove</td><td>Si apre l'app File per scegliere dove salvarli; se annulli restano nell'app</td></tr>
+</table>
+
+<h2 id="webcam">Il telefono come webcam</h2>
+<p>La fotocamera del telefono può diventare la webcam del PC assistito, per esempio per una videochiamata dal PC del cliente.</p>
+<ol class="steps">
+  <li>Una volta sola: <span class="ui">Impostazioni → Forwarding</span>, attiva <span class="ui">Abilita il forwarding webcam</span> e <span class="ui">Webcam di questo PC verso il PC controllato</span>. Sul PC assistito il forwarding webcam deve essere attivo.</li>
+  <li>In sessione: menu ⋮ → <span class="ui">Forwarding webcam</span>.</li>
+  <li>Scegli <span class="ui">Rear camera</span> (posteriore) o <span class="ui">Front camera</span> (anteriore) e tocca <span class="ui">Avvia</span>. Il telefono chiede il permesso della fotocamera la prima volta.</li>
+  <li>Sul PC assistito la webcam si chiama <strong>ClantoDesk Camera</strong>. <span class="ui">Ferma</span> la spegne.</li>
+</ol>
+<div class="mock">
+  <div class="phone" style="width:290px">
+    <div class="ph-body" style="min-height:0;background:rgba(0,0,0,.35)">
+      <div class="ph-card">
+        <h6>Forwarding webcam</h6>
+        <div class="opt"><span class="rb on"></span>Dai la mia webcam al PC remoto</div>
+        <p style="margin:6px 0;color:var(--m-soft)">La tua webcam compare sul PC remoto come «ClantoDesk Camera».</p>
+        <div style="display:flex;gap:6px"><span class="m-select" style="min-width:0;flex:1">Rear camera</span><span class="m-btn small primary">Avvia</span></div>
+        <p style="margin:8px 0 0;text-align:right;color:var(--m-accent)">Chiudi</p>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Dal telefono puoi solo <em>dare</em> la tua webcam; usare la webcam del PC remoto si può solo da un computer. Su iPhone la fotocamera funziona solo con l'app in primo piano. Vedi <a href="forwarding-webcam.html">Forwarding webcam</a>.</p>
+
+<h2 id="forwarding">Forwarding rete dal telefono</h2>
+<p>Funziona come sul computer (<a href="forwarding-rete.html">Forwarding rete</a>): <span class="ui">Impostazioni → Forwarding</span> per attivarlo, poi menu ⋮ → <span class="ui">Forwarding rete</span> in sessione. I testi parlano di «PC» anche sul telefono. Su iPhone un forward resta attivo solo con l'app in primo piano.</p>
+
+<h2 id="iphone">Differenze su iPhone e iPad</h2>
+<ul>
+  <li>L'app serve solo a controllare: un iPhone non può essere assistito.</li>
+  <li>Non ci sono le schede <span class="ui">Chat</span> e <span class="ui">Condividi schermo</span>, né la fascia <span class="ui">Scarica nuova versione</span>.</li>
+  <li>La chat si apre direttamente dal pulsante, senza la chiamata vocale.</li>
+  <li>Per le impostazioni si usa Face ID, Touch ID o il codice dell'iPhone.</li>
+</ul>
+</article>
+</body>
+</html>

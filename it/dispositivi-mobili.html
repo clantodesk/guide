@@ -15,8 +15,10 @@
 <article>
 <p class="breadcrumb">Ricevere assistenza</p>
 <h1>Telefoni e tablet</h1>
-<p class="lead">Con l'app {{name}} puoi assistere un computer dal telefono e, su Android, farti assistere sul telefono stesso.</p>
+<p class="lead">Con l'app {{mobileName}} puoi assistere un computer dal telefono e, su Android, farti assistere sul telefono stesso.</p>
 <div class="platforms"><span class="tag">Android</span><span class="tag">iOS e iPadOS</span></div>
+
+<div class="tip"><p>Guide dettagliate con le schermate: <a href="controllo-da-telefono.html">Controllare un computer dal telefono</a>, <a href="assistenza-android.html">Farsi assistere su Android</a>, <a href="impostazioni-mobile.html">Impostazioni su telefono e tablet</a>.</p></div>
 
 <h2 id="controllare">Controllare un computer dal telefono</h2>
 <p>Funziona come sul computer: scrivi l'ID del dispositivo, tocca <span class="ui">Connetti</span> e inserisci la password. Durante la sessione il dito fa da mouse; dal menu della sessione trovi tastiera, chat, trasferimento file e <a href="forwarding-rete.html">forwarding</a>.</p>
@@ -30,9 +32,9 @@
 
 <h2 id="farsi-assistere">Farsi assistere sul telefono Android</h2>
 <ol class="steps">
-  <li>Apri {{name}} e vai nella scheda di condivisione dello schermo.</li>
+  <li>Apri {{mobileName}} e vai nella scheda di condivisione dello schermo.</li>
   <li>Avvia il servizio. Android chiede il permesso di registrare lo schermo: conferma.</li>
-  <li>Per permettere al tecnico di toccare lo schermo serve il servizio <strong>Accessibilità</strong>. {{name}} mostra prima un'informativa che spiega a cosa serve e chiede il tuo consenso esplicito; solo dopo apre le impostazioni di Android, dove attivi {{name}}.</li>
+  <li>Per permettere al tecnico di toccare lo schermo serve il servizio <strong>Accessibilità</strong>. {{mobileName}} mostra prima un'informativa che spiega a cosa serve e chiede il tuo consenso esplicito; solo dopo apre le impostazioni di Android, dove attivi {{mobileName}}.</li>
   <li>Comunica ID e password al tecnico e accetta la richiesta di accesso.</li>
 </ol>
 <div class="note">
@@ -45,14 +47,14 @@
     <div class="ph-body" style="min-height:300px">
       <div class="connect-card" style="text-align:center">
         <b>Sessione con Mario Rossi</b>
-        <p style="margin:8px 0;color:var(--m-soft);font-size:12px">Disconnetti chiude soltanto questa sessione. Il servizio {{name}} resta attivo…</p>
+        <p style="margin:8px 0;color:var(--m-soft);font-size:12px">Disconnetti chiude soltanto questa sessione. Il servizio {{mobileName}} resta attivo…</p>
         <div style="display:grid;gap:8px">
           <span class="m-btn">Solo disconnetti</span>
           <span class="m-btn danger">Disconnetti e arresta</span>
         </div>
       </div>
       <div style="position:relative;align-self:flex-end;margin-top:auto">
-        <img data-src="{{logo}}" alt="" style="width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:var(--m-shadow);object-fit:contain;padding:6px">
+        <img data-src="{{mobileLogo}}" alt="" style="width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:var(--m-shadow);object-fit:contain;padding:6px">
         <span style="position:absolute;top:-4px;right:-6px;background:#e3463d;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 6px">3</span>
       </div>
     </div>
@@ -62,7 +64,7 @@
 <p class="mock-caption">Chiusura della sessione e icona flottante con i messaggi non letti (ricostruzione).</p>
 
 <h3 id="icona">L'icona flottante</h3>
-<p>Mentre qualcuno controlla il telefono, resta visibile un'icona con il logo di {{name}}. Il numero rosso indica i messaggi di chat non letti (fino a 99+). Toccandola si apre un menu con <span class="ui">Chat (N)</span>, che porta direttamente alla chat.</p>
+<p>Mentre qualcuno controlla il telefono, resta visibile un'icona con il logo di {{mobileName}}. Il numero rosso indica i messaggi di chat non letti (fino a 99+). Toccandola si apre un menu con <span class="ui">Chat (N)</span>, che porta direttamente alla chat.</p>
 
 <h3 id="disconnettere">Disconnettere o arrestare</h3>
 <table>
@@ -73,7 +75,7 @@
 <p>L'arresto non revoca il permesso di Accessibilità: per motivi di sicurezza di Android, solo tu (o l'MDM aziendale) puoi toglierlo nelle impostazioni del telefono.</p>
 
 <h2 id="impostazioni-protette">Impostazioni protette</h2>
-<p>Su Android e iOS l'accesso alle impostazioni dell'app chiede lo sblocco del dispositivo: impronta, volto o PIN. {{name}} non riceve né conserva i dati biometrici. La richiesta si ripete ogni volta che l'app torna dal background.</p>
+<p>Su Android e iOS l'accesso alle impostazioni dell'app chiede lo sblocco del dispositivo: impronta, volto o PIN. {{mobileName}} non riceve né conserva i dati biometrici. La richiesta si ripete ogni volta che l'app torna dal background.</p>
 <p>Per i dispositivi condivisi (per esempio un monitor interattivo in aula, dove il PIN è noto a tutti) puoi impostare una <span class="ui">Password delle impostazioni</span>, che ha la precedenza sullo sblocco del dispositivo:</p>
 <ul>
   <li><span class="ui">Imposta la password delle impostazioni</span>: almeno 6 caratteri.</li>
@@ -89,7 +91,7 @@
 <p>Su telefoni e tablet i file si scelgono con il selettore del sistema e si salvano in Download (Android) o dove scegli nell'app File (iOS). Vedi <a href="trasferimento-file.html#mobile">Trasferimento file</a>.</p>
 
 <h2 id="mdm">Dispositivi aziendali</h2>
-<p>Sui telefoni gestiti, l'amministratore può impostare le opzioni di {{name}} con l'MDM aziendale: le vedrai bloccate nelle impostazioni. Vedi <a href="gestione-centralizzata.html#mdm">Gestione centralizzata</a>.</p>
+<p>Sui telefoni gestiti, l'amministratore può impostare le opzioni di {{mobileName}} con l'MDM aziendale: le vedrai bloccate nelle impostazioni. Vedi <a href="gestione-centralizzata.html#mdm">Gestione centralizzata</a>.</p>
 </article>
 </body>
 </html>

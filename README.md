@@ -11,6 +11,8 @@ Si modifica **un solo file**: [`config.js`](config.js).
 | Campo | Cosa cambia |
 |---|---|
 | `name` | Nome del software in tutte le pagine e nelle schermate ricostruite |
+| `mobileName` | Nome delle app Android e iOS. Per i partner resta `ClantoDesk`: le build con marchio esistono solo per Windows e macOS |
+| `mobileLogo` | Icona delle app mobili nelle schermate dei telefoni (`assets/img/logo-mobile.png`): per i partner resta quella di ClantoDesk |
 | `company` | Ragione sociale, nel piè di pagina e nei contatti |
 | `companyShort` | Nome breve usato nei testi dell'app (es. «server Clanto»). Per le build dei partner corrisponde al campo `company` di `brand.json` |
 | `logo` | Logo della guida e delle schermate. Sostituire `assets/img/logo.png` (PNG quadrato, almeno 256×256) o indicare un altro percorso o URL `https` |

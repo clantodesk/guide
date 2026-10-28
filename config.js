@@ -9,6 +9,13 @@ window.GUIDE_CONFIG = {
   // Nome del software come appare nell'app (titolo della finestra, barra in alto).
   name: "ClantoDesk",
 
+  // Nome delle app per telefono e tablet (Android e iOS). Le versioni con
+  // marchio dei partner esistono solo per Windows e macOS: sui telefoni si usa
+  // l'app ClantoDesk, quindi per i partner questo valore resta "ClantoDesk".
+  mobileName: "ClantoDesk",
+  // Icona delle app mobili, mostrata nelle schermate dei telefoni.
+  mobileLogo: "assets/img/logo-mobile.png",
+
   // Azienda che distribuisce il software (compare nei testi e nel piè di pagina).
   company: "Clanto Services srls",
 

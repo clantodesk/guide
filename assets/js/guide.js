@@ -33,9 +33,11 @@
   var repo = /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || "") ? cfg.repo : "";
   var values = {
     name: cfg.name || "",
+    mobileName: cfg.mobileName || cfg.name || "",
     company: cfg.company || "",
     companyShort: cfg.companyShort || cfg.company || "",
     logo: fromRoot(cfg.logo || "assets/img/logo.png"),
+    mobileLogo: fromRoot(cfg.mobileLogo || cfg.logo || "assets/img/logo.png"),
     website: safeUrl(cfg.website),
     supportUrl: safeUrl(cfg.supportUrl),
     email: cfg.email || "",
@@ -135,6 +137,8 @@
     watermark: '<path d="M4 20L20 4M4 14l10-10M10 20L20 10"/>',
     display2: '<rect x="2" y="5" width="11" height="8" rx="1.5"/><rect x="11" y="9" width="11" height="8" rx="1.5"/><path d="M6 19h4M16 21h3"/>',
     grid: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    mouse: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>',
     pushpin: '<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',
     ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/>'
   };

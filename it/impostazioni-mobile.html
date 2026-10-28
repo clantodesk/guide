@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impostazioni su telefono e tablet — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">App per telefono e tablet</p>
+<h1>Impostazioni su telefono e tablet</h1>
+<p class="lead">Le impostazioni dell'app sono protette dallo sblocco del dispositivo e contengono le stesse funzioni di sicurezza del computer, adattate allo schermo del telefono.</p>
+<div class="platforms"><span class="tag">Android</span><span class="tag">iOS e iPadOS</span></div>
+
+<h2 id="accesso">Aprire le impostazioni</h2>
+<p>Toccando <span class="ui">Impostazioni</span> l'app chiede di sbloccare: impronta, volto o PIN su Android; Face ID, Touch ID o codice su iPhone e iPad («Autenticati per aprire le impostazioni»). {{mobileName}} non riceve né conserva i dati biometrici. Quando l'app torna dal background la richiesta si ripete.</p>
+<p>Se l'autenticazione non riesce compare «Configura e completa l'autenticazione del dispositivo per aprire le impostazioni.» e l'app torna alla prima scheda.</p>
+
+<div class="mock">
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><span class="grow" style="text-align:center">{{mobileName}}</span></div>
+        <div class="ph-scroll" style="min-height:420px;background:var(--m-bg2)">
+          <div class="ph-section">Sicurezza</div>
+          <div class="ph-tile"><i data-icon="shield-check"></i><div class="grow">Sicurezza in ingresso<small>Accetta connessioni solo da dispositivi aggiornati e protetti</small></div></div>
+          <div class="ph-tile"><i data-icon="refresh"></i><div class="grow">Ruota la password monouso<small>60 minuti</small></div></div>
+          <div class="ph-section">Impostazioni</div>
+          <div class="ph-tile"><i data-icon="key"></i><div class="grow">Password delle impostazioni<small>Usa una password se il dispositivo non ha PIN né biometria.</small></div></div>
+          <div class="ph-tile"><i data-icon="report"></i><div class="grow">Report sessioni</div></div>
+          <div class="ph-tile"><i data-icon="globe"></i><div class="grow">Lingua</div></div>
+          <div class="ph-section">2FA</div>
+          <div class="ph-tile"><div class="grow">Abilita autenticazione a due fattori</div><span class="ph-switch on"></span></div>
+          <div class="ph-tile"><div class="grow">Controller fidati</div>›</div>
+        </div>
+        <div class="ph-nav"><span><i data-icon="chat"></i>Chat</span><span><i data-icon="mobile"></i>Condividi schermo</span><span class="on"><i data-icon="settings"></i>Impostazioni</span></div>
+      </div>
+      <p class="phone-caption">Android, app che riceve assistenza</p>
+    </div>
+    <div>
+      <div class="phone ios">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><span class="grow" style="text-align:center">{{mobileName}}</span></div>
+        <div class="ph-scroll" style="min-height:420px;background:var(--m-bg2)">
+          <div class="ph-section">Sicurezza</div>
+          <div class="ph-tile"><i data-icon="lock"></i><div class="grow">Sicurezza in uscita<small>Scegli cosa può fare questo PC nelle sessioni che apre.</small></div></div>
+          <div class="ph-tile"><i data-icon="network"></i><div class="grow">Forwarding<small>Inoltro di porte e fotocamera di questo telefono nelle sessioni che apri.</small></div></div>
+          <div class="ph-tile"><i data-icon="key"></i><div class="grow">Chiave del dispositivo</div></div>
+          <div class="ph-section">Impostazioni</div>
+          <div class="ph-tile"><i data-icon="globe"></i><div class="grow">Lingua</div></div>
+          <div class="ph-tile"><i data-icon="sun"></i><div class="grow">Tema chiaro</div></div>
+          <div class="ph-tile"><i data-icon="monitor"></i><div class="grow">Impostazioni visualizzazione</div>›</div>
+          <div class="ph-section">Info programma</div>
+          <div class="ph-tile"><div class="grow">ID<small>987 654 321</small></div></div>
+        </div>
+        <div class="ph-nav"><span><i data-icon="monitor"></i>Connessione</span><span class="on"><i data-icon="settings"></i>Impostazioni</span></div>
+      </div>
+      <p class="phone-caption">iPhone, app che controlla</p>
+    </div>
+  </div>
+</div>
+
+<h2 id="sezioni">Le sezioni</h2>
+<table>
+  <tr><th>Sezione</th><th>Contenuto</th><th>Dove</th></tr>
+  <tr><td><span class="ui">Sicurezza</span></td><td><a href="#ingresso">Sicurezza in ingresso</a>, <span class="ui">Ruota la password monouso</span></td><td>Android che riceve assistenza</td></tr>
+  <tr><td></td><td><span class="ui">Sicurezza in uscita</span>, <span class="ui">Forwarding</span>, <span class="ui">Chiave del dispositivo</span></td><td>App che controlla (Android e iOS)</td></tr>
+  <tr><td><span class="ui">Impostazioni</span></td><td><span class="ui">Password delle impostazioni</span> (Android), <span class="ui">Report sessioni</span>, proxy, opzioni di rete, lingua, tema</td><td>Tutte</td></tr>
+  <tr><td><span class="ui">Codec hardware</span>, <span class="ui">Registrazione</span></td><td>Accelerazione video, registrazione automatica e cartella</td><td>Android</td></tr>
+  <tr><td><span class="ui">2FA</span></td><td>Verifica in due passaggi, <span class="ui">Bot Telegram</span>, <span class="ui">Controller fidati</span></td><td>Android che riceve assistenza</td></tr>
+  <tr><td><span class="ui">Condividi schermo</span></td><td>Rilevamento LAN, IP autorizzati, registrazione, accesso IP diretto, chiusura per inattività</td><td>Android che riceve assistenza</td></tr>
+  <tr><td><span class="ui">Impostazioni visualizzazione</span></td><td>Scala, qualità e codec predefiniti, <span class="ui">Altre opzioni predefinite</span> con la proposta della modalità privacy</td><td>App che controlla</td></tr>
+  <tr><td><span class="ui">Miglioramenti</span></td><td>Servizio in background, avvio all'accensione, finestra galleggiante, schermo acceso</td><td>Android che riceve assistenza</td></tr>
+  <tr><td><span class="ui">Info programma</span></td><td>Versione, data di build, <span class="ui">Impronta di sicurezza</span> (Android), ID, informativa privacy</td><td>Tutte</td></tr>
+</table>
+<p>Con le impostazioni gestite dall'azienda (MDM) compare in alto <span class="ui">Impostazioni gestite dall'organizzazione</span> e le voci bloccate non si possono modificare.</p>
+
+<h2 id="password-impostazioni">Password delle impostazioni</h2>
+<div class="platforms"><span class="tag">Android</span></div>
+<p>Su un dispositivo condiviso (un monitor d'aula, un tablet di reparto) il PIN è spesso noto a tutti. La <span class="ui">Password delle impostazioni</span> lo sostituisce: se impostata, viene chiesta al posto di PIN e biometria.</p>
+<ol class="steps">
+  <li>Tocca <span class="ui">Password delle impostazioni</span> e poi <span class="ui">Imposta la password delle impostazioni</span>.</li>
+  <li>Scrivi la password (almeno 6 caratteri) in <span class="ui">Password</span> e <span class="ui">Conferma</span>.</li>
+  <li>Se vuoi nascondere anche ID e password di connessione, attiva <span class="ui">Proteggi anche la schermata host</span>: la scheda <span class="ui">Condividi schermo</span> chiederà la stessa password.</li>
+</ol>
+<p><span class="ui">Rimuovi la password delle impostazioni</span> chiede prima la password attuale.</p>
+<div class="warn"><p>Una password dimenticata non si recupera: bisogna cancellare i dati dell'app o reinstallarla. Su un dispositivo consegnato a un cliente, annotala nel verbale.</p></div>
+
+<h2 id="ingresso">Sicurezza in ingresso (Android)</h2>
+<p>Raccoglie in una finestra le regole su chi può collegarsi al dispositivo:</p>
+<div class="mock">
+  <div class="phone" style="width:300px">
+    <div class="ph-body" style="min-height:0;background:rgba(0,0,0,.35)">
+      <div class="ph-card" style="font-size:11.5px">
+        <h6>Sicurezza in ingresso</h6>
+        <div class="opt"><span class="cb"></span>Usa elenco ID autorizzati</div>
+        <div class="opt"><span class="cb on"></span>Consenti le connessioni solo in determinate fasce orarie</div>
+        <div style="margin-left:22px;display:grid;gap:4px">
+          <div style="display:flex;align-items:center;gap:6px"><span class="cb on"></span><span style="flex:1">Lunedì</span><span class="m-field filled" style="flex:none;width:50px;height:24px;font-size:11px">08:00</span><span class="m-field filled" style="flex:none;width:50px;height:24px;font-size:11px">18:00</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="cb on"></span><span style="flex:1">Martedì</span><span class="m-field filled" style="flex:none;width:50px;height:24px;font-size:11px">08:00</span><span class="m-field filled" style="flex:none;width:50px;height:24px;font-size:11px">18:00</span></div>
+          <div style="color:var(--m-soft);font-size:11px">…</div>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--m-soft)"><span class="cb"></span><span style="flex:1">Domenica</span><span class="m-field" style="flex:none;width:50px;height:24px;font-size:11px">08:00</span><span class="m-field" style="flex:none;width:50px;height:24px;font-size:11px">18:00</span></div>
+        </div>
+        <div class="opt"><span class="cb"></span>Accetta connessioni solo da dispositivi aggiornati e protetti</div>
+        <div class="opt"><span class="cb"></span>Forza la filigrana del controller</div>
+        <div class="opt"><span class="cb on"></span>Mostra la filigrana sull'host</div>
+        <div class="opt"><span class="cb"></span>Scansione antivirus dei file ricevuti</div>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:4px">Direzione trasferimento file <span class="m-select" style="min-width:0;flex:1;font-size:11px">Entrambe le direzioni</span></div>
+        <p style="margin:8px 0 0;text-align:right;color:var(--m-accent)">Chiudi</p>
+      </div>
+    </div>
+  </div>
+</div>
+<ul>
+  <li><span class="ui">Usa elenco ID autorizzati</span>: elenco e profili come sul computer, in formato a schede. Vedi <a href="permessi-id.html">ID autorizzati e permessi</a>.</li>
+  <li><span class="ui">Consenti le connessioni solo in determinate fasce orarie</span>: una riga per giorno, con <span class="ui">Dalle</span> e <span class="ui">Alle</span>. All'attivazione propone lunedì–venerdì 08:00–18:00. Nessun giorno spuntato = nessun accesso. Un valore impostato dall'amministratore che non si rappresenta a giorni compare come testo.</li>
+  <li><span class="ui">Accetta connessioni solo da dispositivi aggiornati e protetti</span>, con <span class="ui">Modifica</span> per le regole: vedi <a href="dispositivi-protetti.html">Limitare le connessioni da PC non sicuri</a>.</li>
+  <li><span class="ui">Forza la filigrana del controller</span> e <span class="ui">Mostra la filigrana sull'host</span> (quest'ultima chiede il permesso di comparire sopra le altre app): vedi <a href="protezione-dati.html#filigrane">Filigrane</a>.</li>
+  <li>Scansione dei file, direzione ed estensioni bloccate: vedi <a href="controllo-file.html">Controllo dei file ricevuti</a>. Su Android non c'è un antivirus integrato: con la scansione attiva i file risultano «non controllabili».</li>
+</ul>
+
+<h2 id="uscita">Sicurezza in uscita, Forwarding e chiave</h2>
+<ul>
+  <li><span class="ui">Sicurezza in uscita</span>: le sei caselle che limitano cosa può fare il telefono quando controlla (file, appunti, port forwarding e RDP, terminale, stampante remota, registrazione). Vedi <a href="sicurezza-uscita.html">Sicurezza in uscita</a>.</li>
+  <li><span class="ui">Forwarding</span>: <span class="ui">Abilita il forwarding rete</span> con i servizi e le destinazioni che il telefono espone, e <span class="ui">Abilita il forwarding webcam</span> con <span class="ui">Webcam di questo PC verso il PC controllato</span> per usare la fotocamera come webcam.</li>
+  <li><span class="ui">Chiave del dispositivo</span>: la chiave da comunicare all'amministratore di un PC per essere aggiunto ai <a href="autenticazione-2fa.html#controller-fidati">controller fidati</a>, con <span class="ui">Copia</span>.</li>
+</ul>
+
+<h2 id="report">Report sessioni</h2>
+<p>Sui dispositivi Android che ricevono assistenza, <span class="ui">Report sessioni</span> apre lo storico delle connessioni come schede: pallino di integrità, tecnico, esito (<span class="ui">Riuscita</span>, <span class="ui">Rifiutata</span>, <span class="ui">In corso</span>), data, tipo e metodo di accesso, profilo, permessi usati, file e durata. Toccando una scheda si aprono i <span class="ui">Dettagli sessione</span>.</p>
+<ul>
+  <li>Filtri per periodo ed esito, ricerca per ID, nome, IP o codice sessione; nessun filtro per tipo.</li>
+  <li><span class="ui">Esporta CSV</span> salva in Download (Android) o con l'app File (iOS).</li>
+  <li><span class="ui">Conserva i report per (giorni)</span>: da 0 a 3650, 180 di default.</li>
+</ul>
+<p>Dettagli in <a href="report-sessioni.html">Report sessioni</a>.</p>
+
+<h2 id="altre">Altre impostazioni</h2>
+<ul>
+  <li><span class="ui">Ruota la password monouso</span>: <span class="ui">Mai</span>, 15, 30, 60, 240, 1440 minuti o un intervallo personalizzato. Vedi <a href="password-accesso.html#rotazione">Rotazione</a>.</li>
+  <li><span class="ui">2FA</span>: attivazione con un'app di autenticazione, <span class="ui">Bot Telegram</span> e <span class="ui">Controller fidati</span>. Se la policy la richiede e non è attiva, compare l'avviso in rosso. Vedi <a href="autenticazione-2fa.html">Verifica in due passaggi</a>.</li>
+  <li><span class="ui">Condividi schermo</span>: <span class="ui">Non effettuare rilevamento LAN</span>, <span class="ui">Usa elenco IP autorizzati</span>, <span class="ui">Bitrate adattivo</span>, <span class="ui">Abilita registrazione sessione</span>, <span class="ui">Accesso IP diretto</span>, <span class="ui">Chiudi automaticamente sessioni in entrata per inattività utente</span>.</li>
+  <li><span class="ui">Impostazioni visualizzazione</span>: i predefiniti delle sessioni che apri dal telefono, compresa <span class="ui">Chiedi di attivare la modalità privacy all'inizio di ogni sessione</span>.</li>
+</ul>
+
+<h2 id="mdm">Dispositivi aziendali</h2>
+<p>Con l'MDM aziendale (Intune, Workspace ONE, Jamf, Android Enterprise) l'amministratore imposta le stesse opzioni dei criteri di gruppo: si applicano subito e compaiono bloccate. Vedi <a href="gestione-centralizzata.html#mdm">Gestione centralizzata</a>.</p>
+</article>
+</body>
+</html>

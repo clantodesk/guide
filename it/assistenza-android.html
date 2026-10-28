@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farsi assistere su Android — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">App per telefono e tablet</p>
+<h1>Farsi assistere su Android</h1>
+<p class="lead">Un telefono o tablet Android, o un monitor interattivo, può essere visto e controllato da un tecnico. iPhone e iPad non possono essere assistiti.</p>
+<div class="platforms"><span class="tag">Android</span></div>
+
+<h2 id="varianti">Quale app</h2>
+<table>
+  <tr><th>App</th><th>A cosa serve</th><th>Schede in basso</th></tr>
+  <tr><td><strong>{{mobileName}}</strong> (Play Store)</td><td>Controllare altri dispositivi dal telefono</td><td><span class="ui">Connessione</span>, <span class="ui">Impostazioni</span></td></tr>
+  <tr><td><strong>{{mobileName}} Host</strong> (installata da {{companyShort}})</td><td>Farsi assistere: monitor interattivi, tablet aziendali</td><td><span class="ui">Chat</span>, <span class="ui">Condividi schermo</span>, <span class="ui">Impostazioni</span></td></tr>
+</table>
+<p>Le due app possono stare sullo stesso dispositivo. Questa pagina descrive la parte che riceve l'assistenza, cioè la scheda <span class="ui">Condividi schermo</span>.</p>
+
+<h2 id="avviare">Avviare la condivisione</h2>
+<div class="mock">
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><span class="grow" style="text-align:center">{{mobileName}}</span><i data-icon="dots"></i></div>
+        <div class="ph-body" style="min-height:360px">
+          <div class="ph-card rel">
+            <h6 style="color:#e3463d">⚠ Il servizio non è in esecuzione</h6>
+            <p style="margin:0 0 10px;color:var(--m-soft)">Per avviare il servizio di condivisione dello schermo seleziona [Avvia servizio] o abilita l'autorizzazione [Cattura schermo].</p>
+            <span class="ph-btn">▶ Avvia servizio</span>
+            <span class="pin">1</span>
+          </div>
+        </div>
+        <div class="ph-nav"><span><i data-icon="chat"></i>Chat</span><span class="on"><i data-icon="mobile"></i>Condividi schermo</span><span><i data-icon="settings"></i>Impostazioni</span></div>
+      </div>
+      <p class="phone-caption">Servizio fermo</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><span class="grow" style="text-align:center">{{mobileName}}</span><i data-icon="dots"></i></div>
+        <div class="ph-body" style="min-height:360px;gap:8px">
+          <div class="ph-card rel">
+            <div style="font-size:11px;color:var(--m-soft)">ID</div>
+            <div style="display:flex;align-items:center"><b style="font-size:20px;flex:1">123 456 789</b><i data-icon="copy"></i></div>
+            <div style="font-size:11px;color:var(--m-soft);margin-top:6px">Password monouso</div>
+            <div style="display:flex;align-items:center;gap:8px"><b style="font-size:17px;flex:1">k7m2xq</b><i data-icon="refresh"></i><i data-icon="copy"></i></div>
+            <div style="margin-top:6px;color:#21b04b">✓ Pronto</div>
+            <span class="pin">2</span>
+          </div>
+          <div class="ph-card rel">
+            <h6>Permessi</h6>
+            <span class="ph-btn" style="background:#e3463d;margin-bottom:6px">⏹ Arresta servizio</span>
+            <div style="display:flex;align-items:center;padding:3px 0"><span style="flex:1">Cattura schermo</span><span class="ph-switch on"></span></div>
+            <div style="display:flex;align-items:center;padding:3px 0"><span style="flex:1">Controllo input</span><span class="ph-switch on"></span></div>
+            <div style="display:flex;align-items:center;padding:3px 0"><span style="flex:1">Trasferisci file</span><span class="ph-switch"></span></div>
+            <div style="display:flex;align-items:center;padding:3px 0"><span style="flex:1">Acquisizione audio</span><span class="ph-switch"></span></div>
+            <div style="display:flex;align-items:center;padding:3px 0"><span style="flex:1">Abilita appunti</span><span class="ph-switch"></span></div>
+            <span class="pin">3</span>
+          </div>
+        </div>
+        <div class="ph-nav"><span><i data-icon="chat"></i>Chat</span><span class="on"><i data-icon="mobile"></i>Condividi schermo</span><span><i data-icon="settings"></i>Impostazioni</span></div>
+      </div>
+      <p class="phone-caption">Servizio attivo</p>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span><span class="ui">Avvia servizio</span>: Android chiede il permesso per le notifiche, poi quello di comparire sopra le altre app (per l'icona flottante) e infine di registrare lo schermo. Al primo avvio compare anche un avviso contro le truffe: leggilo prima di accettare.</span></li>
+  <li><b>2</b><span>ID e password monouso da comunicare al tecnico, con i pulsanti per copiarli. <span class="ui">Pronto</span> indica che il telefono è raggiungibile.</span></li>
+  <li><b>3</b><span>I <strong>permessi</strong>: cosa può fare il tecnico (sotto).</span></li>
+</ol>
+<div class="warn"><p><strong>Attenzione alle truffe.</strong> Nessun operatore di banca, corriere o assistenza «Microsoft» ti chiederà di installare un'app di controllo remoto. Avvia la condivisione solo se sei tu ad aver chiesto assistenza a {{companyShort}}.</p></div>
+
+<h2 id="permessi">I permessi</h2>
+<table>
+  <tr><th>Interruttore</th><th>Effetto</th></tr>
+  <tr><td><span class="ui">Cattura schermo</span></td><td>Il tecnico vede lo schermo. Indispensabile.</td></tr>
+  <tr><td><span class="ui">Controllo input</span></td><td>Il tecnico può toccare, scorrere e scrivere. Richiede il servizio Accessibilità (sotto).</td></tr>
+  <tr><td><span class="ui">Trasferisci file</span></td><td>Il tecnico può inviare e prendere file.</td></tr>
+  <tr><td><span class="ui">Acquisizione audio</span></td><td>Il tecnico sente l'audio del dispositivo (Android 11 e successivi).</td></tr>
+  <tr><td><span class="ui">Abilita appunti</span></td><td>Copia e incolla con il tecnico.</td></tr>
+</table>
+<p>Durante una sessione file, audio e appunti non si possono cambiare. <span class="ui">Arresta servizio</span> chiude tutto e rende il telefono irraggiungibile.</p>
+
+<h2 id="accessibilita">Il servizio Accessibilità</h2>
+<p>Attivando <span class="ui">Controllo input</span>, prima di aprire le impostazioni di Android, {{mobileName}} mostra un'informativa e chiede il tuo consenso:</p>
+<div class="mock">
+  <div class="phone" style="width:300px">
+    <div class="ph-body" style="min-height:0;background:rgba(0,0,0,.35)">
+      <div class="ph-card" style="font-size:11.5px">
+        <h6>Consenso al controllo remoto</h6>
+        <p style="margin:0 0 6px">{{mobileName}} utilizza il servizio Accessibilità esclusivamente per consentire a un operatore remoto da te autorizzato di controllare questo dispositivo. Durante una sessione il servizio può accedere alle finestre attive e al contenuto dei campi di testo modificabili per riprodurre tocchi, scorrimenti e inserimenti da tastiera.</p>
+        <p style="margin:0 0 6px">Queste informazioni vengono elaborate sul dispositivo soltanto per eseguire i comandi della sessione: il servizio Accessibilità non le salva e non le invia autonomamente. L'operatore autorizzato può comunque vedere lo schermo condiviso durante la sessione remota.</p>
+        <p style="margin:0 0 10px">Il servizio non esegue automazioni autonome. Puoi rifiutare ora, interrompere la sessione e disattivare {{mobileName}} Input in qualsiasi momento dalle impostazioni Android.</p>
+        <div style="display:grid;gap:6px"><span class="ph-btn outline">Non accetto</span><span class="ph-btn">Accetto e apri Impostazioni</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Con <span class="ui">Accetto e apri Impostazioni</span> si apre la pagina Accessibilità di Android: attiva <strong>{{mobileName}} Input</strong> (nell'app Host: <strong>{{mobileName}} Host Input</strong>). L'arresto del servizio non toglie questo permesso: lo revochi tu dalle impostazioni di Android, o l'MDM aziendale.</p>
+
+<h2 id="richiesta">Quando il tecnico si collega</h2>
+<div class="mock">
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="ph-top"><span>9:41</span></div>
+        <div class="ph-appbar"><span class="grow" style="text-align:center">{{mobileName}}</span></div>
+        <div class="ph-body" style="min-height:250px">
+          <div class="ph-card">
+            <h6>Condividi schermo</h6>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="cm-avatar" style="width:30px;height:30px;font-size:14px">M</span><div><b>Mario Rossi</b><br><span style="color:var(--m-soft)">987 654 321</span></div></div>
+            <p style="margin:0 0 8px">È stata ricevuta una nuova richiesta di controllo per il dispositivo attuale.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><span class="ph-btn outline">Rifiuta</span><span class="ph-btn">Accetta</span></div>
+          </div>
+        </div>
+        <div class="ph-nav"><span><i data-icon="chat"></i>Chat</span><span class="on"><i data-icon="mobile"></i>Condividi schermo</span><span><i data-icon="settings"></i>Impostazioni</span></div>
+      </div>
+      <p class="phone-caption">Richiesta di accesso</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="ph-top" style="background:#740000;opacity:.85;color:#fff;font-weight:600;font-size:9.5px;height:26px">● Sessione remota · Mario Rossi (987654321) · S-7Q2K-91XD · dalle 09:15</div>
+        <div class="ph-body" style="min-height:300px;background:linear-gradient(160deg,#dfe9f6,#f5f7fb)">
+          <div style="margin-top:auto;align-self:flex-end;position:relative" class="rel">
+            <img data-src="{{mobileLogo}}" alt="" style="width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--m-shadow);object-fit:contain;padding:6px">
+            <span style="position:absolute;top:-4px;right:-6px;background:#e3463d;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 6px">2</span>
+          </div>
+          <div class="ph-card" style="align-self:flex-end;width:170px;padding:4px 0">
+            <div style="padding:5px 12px">Mostra {{mobileName}}</div>
+            <div style="padding:5px 12px">Chat (2)</div>
+            <div style="padding:5px 12px">Aggiorna appunti client</div>
+            <div style="padding:5px 12px">Arresta servizio</div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-caption">Barra della sessione e icona flottante</p>
+    </div>
+  </div>
+</div>
+<ul>
+  <li>Se il dispositivo accetta solo con conferma, compare la richiesta: controlla nome e ID e tocca <span class="ui">Accetta</span> o <span class="ui">Rifiuta</span>. Anche la notifica <span class="ui">Accetti?</span> porta alla richiesta.</li>
+  <li>Durante la sessione la card mostra il tecnico con il pulsante rosso <span class="ui">Disconnetti</span> e quello della chat.</li>
+  <li>Se l'amministratore l'ha attivata, in cima allo schermo compare la barra <span class="ui">Sessione remota</span> con tecnico, codice sessione e ora (vedi <a href="protezione-dati.html#barra-host">Barra sull'host</a>).</li>
+</ul>
+
+<h3 id="icona">L'icona flottante</h3>
+<p>Mentre il servizio è attivo resta sul bordo dello schermo un'icona con il logo di {{mobileName}}: si sposta trascinandola e il numero rosso indica i messaggi non letti (fino a 99+). Toccandola si apre il menu <span class="ui">Mostra {{mobileName}}</span>, <span class="ui">Chat (N)</span> (porta alla chat e azzera il contatore), <span class="ui">Aggiorna appunti client</span> e <span class="ui">Arresta servizio</span>. Si disattiva in <span class="ui">Impostazioni → Miglioramenti → Finestra galleggiante</span>.</p>
+
+<h3 id="notifiche">Notifiche</h3>
+<table>
+  <tr><th>Notifica</th><th>Quando</th></tr>
+  <tr><td><span class="ui">Il servizio è in esecuzione</span></td><td>Sempre, finché il servizio è attivo: è il promemoria che il telefono è raggiungibile.</td></tr>
+  <tr><td><span class="ui">Accetti?</span></td><td>Un tecnico chiede di collegarsi.</td></tr>
+  <tr><td><span class="ui">Condividi schermo Stabilita</span></td><td>La sessione è iniziata.</td></tr>
+  <tr><td><span class="ui">Chiamata vocale</span></td><td>Il tecnico chiede una chiamata vocale: <span class="ui">Accetta</span> o <span class="ui">Rifiuta</span> nella card.</td></tr>
+  <tr><td><span class="ui">Hai un nuovo messaggio</span></td><td>Messaggio in chat. Con il telefono bloccato il testo non è mostrato.</td></tr>
+</table>
+
+<h2 id="chat">La scheda Chat</h2>
+<p>Nella scheda <span class="ui">Chat</span> scrivi al tecnico in <span class="ui">Scrivi un messaggio</span>. Con più sessioni, l'icona dei gruppi in alto permette di cambiare conversazione. Senza una sessione attiva la chat è in sola lettura.</p>
+
+<h2 id="disconnettere">Disconnettere o arrestare</h2>
+<div class="mock">
+  <div class="phone" style="width:300px">
+    <div class="ph-body" style="min-height:0;background:rgba(0,0,0,.35)">
+      <div class="ph-card" style="font-size:11.5px">
+        <h6>Termina la sessione remota</h6>
+        <p style="margin:0 0 10px">Disconnetti chiude soltanto questa sessione. Il servizio {{mobileName}} resta attivo e, se le regole di accesso lo consentono, un dispositivo autorizzato potrà collegarsi nuovamente. Disconnetti e arresta chiude tutte le sessioni e rende il telefono non raggiungibile finché il servizio non viene riattivato.</p>
+        <div style="display:grid;gap:6px"><span class="ph-btn outline">Annulla</span><span class="ph-btn outline">Solo disconnetti</span><span class="ph-btn">Disconnetti e arresta</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Dopo <span class="ui">Solo disconnetti</span> compare «Sessione terminata. {{mobileName}} resta disponibile per nuove connessioni.» con il pulsante <span class="ui">Arresta ora</span>, per cambiare idea al volo.</p>
+
+<h2 id="password">Password e modalità di accesso</h2>
+<p>Il menu ⋮ in alto nella scheda <span class="ui">Condividi schermo</span> offre: <span class="ui">Cambia ID</span>; <span class="ui">Accetta sessioni via password</span>, <span class="ui">via clic</span> o <span class="ui">con entrambe le password</span>; <span class="ui">Imposta password permanente</span>, <span class="ui">Lunghezza password monouso</span>, <span class="ui">Password numerica monouso</span> e la scelta tra password monouso, permanente o entrambe. Il significato è lo stesso del computer: <a href="password-accesso.html">Password e modalità di accesso</a>. La rotazione della password si imposta in <span class="ui">Impostazioni → Sicurezza</span>.</p>
+
+<h2 id="sempre-attivo">Tenere il dispositivo sempre raggiungibile</h2>
+<p>Per i monitor interattivi e i tablet aziendali, in <span class="ui">Impostazioni → Miglioramenti</span>:</p>
+<ul>
+  <li><span class="ui">Mantieni il servizio di {{mobileName}} in background</span>: ignora le ottimizzazioni della batteria.</li>
+  <li><span class="ui">Avvia all'accensione</span>: avvia la condivisione all'avvio del dispositivo (richiede autorizzazioni speciali).</li>
+  <li><span class="ui">Finestra galleggiante</span>: l'icona flottante aiuta Android a non chiudere il servizio.</li>
+  <li><span class="ui">Mantieni schermo acceso</span>: <span class="ui">Mai</span>, <span class="ui">Durante il controllo</span> o <span class="ui">Quando il servizio è attivo</span>.</li>
+</ul>
+<p>Per proteggere ID e password visibili sullo schermo usa la <a href="impostazioni-mobile.html#password-impostazioni">password delle impostazioni</a> con <span class="ui">Proteggi anche la schermata host</span>.</p>
+</article>
+</body>
+</html>
