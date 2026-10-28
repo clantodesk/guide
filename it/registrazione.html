@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrazione e schermate — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Registrazione e schermate</h1>
+<p class="lead">Registra un video della sessione o salva un'immagine dello schermo remoto, per documentare un intervento.</p>
+
+<h2 id="registrare">Registrare la sessione</h2>
+<ol class="steps">
+  <li>Durante la sessione fai clic su <i data-icon="record"></i> <span class="ui">Inizia registrazione sessione</span>. Il pulsante diventa <span class="ui">Ferma registrazione sessione</span>.</li>
+  <li>Per terminare fai clic di nuovo; la registrazione si ferma anche alla chiusura della sessione.</li>
+</ol>
+<p>Il video si salva sul <strong>tuo</strong> computer, nella cartella indicata in <span class="ui">Impostazioni → Generale → Registrazione</span> (<span class="ui">Modifica</span> per cambiarla).</p>
+
+<h3 id="automatica">Registrazione automatica</h3>
+<p>Nella stessa sezione:</p>
+<ul>
+  <li><span class="ui">Registra automaticamente sessioni in uscita</span>: ogni sessione che apri viene registrata sul tuo computer.</li>
+  <li><span class="ui">Registra automaticamente sessioni in entrata</span>: ogni sessione ricevuta viene registrata sul PC assistito (Windows, con {{name}} installato: i video vanno nella cartella <span class="ui">In entrata</span>).</li>
+</ul>
+
+<h3 id="quando-no">Quando la registrazione non è disponibile</h3>
+<ul>
+  <li>Il PC assistito non concede il permesso (<span class="ui">Abilita registrazione sessione</span> spento, o tolto dall'utente durante la sessione).</li>
+  <li>Il PC assistito richiede la <a href="sicurezza-ingresso.html#filigrane">filigrana del controller</a>: la registrazione è sempre disattivata.</li>
+  <li>L'amministratore del tuo PC ha vietato la registrazione in <a href="sicurezza-uscita.html">Sicurezza in uscita</a>.</li>
+</ul>
+<div class="warn"><p>Le registrazioni possono contenere dati personali e riservati visibili sullo schermo: conservale in modo sicuro, per il tempo necessario, e informa l'utente assistito.</p></div>
+
+<h2 id="schermata">Cattura schermata</h2>
+<p><i data-icon="bolt"></i> <span class="ui">Azioni controllo</span> → <span class="ui">Cattura schermata</span> salva un'immagine del monitor remoto che stai guardando: al termine scegli <span class="ui">Salva come</span> per salvarla in un file o <span class="ui">Copia negli appunti</span> per incollarla, per esempio, in un ticket.</p>
+<ul>
+  <li>Funziona un monitor alla volta: con <span class="ui">Tutti gli schermi</span> attivo compare l'avviso di passare a un singolo display.</li>
+  <li>Dopo una cattura il comando resta in attesa per qualche secondo.</li>
+</ul>
+</article>
+</body>
+</html>

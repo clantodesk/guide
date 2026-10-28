@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stampante remota — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Stampante remota</h1>
+<p class="lead">Stampa sulla stampante del tuo computer un documento aperto sul PC remoto, durante la sessione.</p>
+<div class="platforms"><span class="tag">Windows 10 e 11</span></div>
+
+<h2 id="come">Come funziona</h2>
+<p>Sul PC remoto {{name}} installa una stampante virtuale. Durante la sessione, stampando su quella stampante, il documento arriva al tuo computer e viene stampato sulla tua stampante.</p>
+
+<h2 id="installare">Installare la stampante sul PC remoto</h2>
+<ul>
+  <li>Durante l'installazione di {{name}}, con la casella <span class="ui">Installa la stampante {{name}}</span>.</li>
+  <li>Oppure in <span class="ui">Impostazioni → Stampante</span>, riquadro <span class="ui">Lavori di stampa in uscita</span>, con il pulsante di installazione. Quando è pronta compare un messaggio di conferma.</li>
+</ul>
+<p>Serve {{name}} installato e Windows 10 o successivo. Sul PC remoto deve essere attivo il permesso <span class="ui">Abilita stampante remota</span>.</p>
+
+<h2 id="ricevere">Ricevere le stampe sul tuo computer</h2>
+<p>In <span class="ui">Impostazioni → Stampante</span>, riquadro <span class="ui">Lavori di stampa in entrata</span>, scegli cosa fare delle stampe che arrivano:</p>
+<ul>
+  <li><span class="ui">Rifiuta</span>: nessuna stampa remota;</li>
+  <li><span class="ui">Usa la stampante predefinita</span>;</li>
+  <li><span class="ui">Usa la stampante selezionata</span>, dall'elenco; con <span class="ui">Stampa usando automaticamente la stampante selezionata.</span> non viene chiesta conferma.</li>
+</ul>
+
+<h2 id="sicurezza">Sicurezza</h2>
+<ul>
+  <li>L'amministratore del tuo PC può vietare la stampa remota con <span class="ui">Consenti stampante remota</span> in <a href="sicurezza-uscita.html">Sicurezza in uscita</a>.</li>
+  <li>Stampare porta fuori dal PC remoto il contenuto del documento: valuta il permesso come quello del trasferimento file. Vedi <a href="protezione-dati.html">Proteggere i dati durante l'assistenza</a>.</li>
+</ul>
+</article>
+</body>
+</html>

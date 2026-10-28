@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminale — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Terminale</h1>
+<p class="lead">Una riga di comando sul PC remoto (PowerShell o Prompt dei comandi su Windows, shell su macOS e Linux), senza aprire il desktop.</p>
+<div class="platforms"><span class="tag">Beta</span></div>
+
+<h2 id="aprire">Aprire il terminale</h2>
+<ul>
+  <li>Dalla finestra principale: scrivi l'ID, apri <i data-icon="dots"></i> accanto a <span class="ui">Connetti</span> → <span class="ui">Terminale (beta)</span>.</li>
+  <li>Da un dispositivo salvato: tasto destro → <span class="ui">Terminale (beta)</span> oppure, verso Windows, <span class="ui">Terminale (esegui come amministratore) (beta)</span>.</li>
+  <li>Durante una sessione: <i data-icon="bolt"></i> <span class="ui">Azioni controllo</span> → <span class="ui">Terminale (beta)</span>.</li>
+</ul>
+
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Terminale · PC-UFFICIO</span><span class="tab ghost">+</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <pre style="margin:0;border-radius:0 0 10px 10px;background:#0c0c0c;color:#d4d4d4;font-size:12px;min-height:150px">PS C:\Users\anna&gt; ipconfig /flushdns
+
+Configurazione IP di Windows
+
+Svuotamento della cache del resolver DNS riuscito.
+PS C:\Users\anna&gt; _</pre>
+  </div>
+</div>
+
+<h2 id="amministratore">Come amministratore</h2>
+<p>Verso un PC Windows, <span class="ui">Terminale (esegui come amministratore) (beta)</span> chiede nome utente e password di un amministratore del PC remoto («Inserisci il nome utente e la password dell'amministratore del lato controllato.») e apre un terminale con i privilegi elevati.</p>
+
+<h2 id="sessioni">Più terminali e riconnessione</h2>
+<p>Con <span class="ui">+</span> apri più terminali in schede. Con <span class="ui">Quando disconetti mantieni attiva sessione terminale</span> (<span class="ui">Impostazioni → Visualizzazione → Altre opzioni predefinite</span>) i comandi in corso continuano anche se la connessione cade e li ritrovi riconnettendoti. <span class="ui">Consenti alle app terminali di copiare negli appunti</span> permette ai programmi nel terminale di copiare testo nei tuoi appunti.</p>
+
+<h2 id="permessi">Permessi</h2>
+<ul>
+  <li>Sul PC assistito il terminale è <strong>spento di default</strong> in {{name}}: va attivato con <span class="ui">Abilita terminale</span> in <span class="ui">Impostazioni → Sicurezza → Permessi</span>.</li>
+  <li>L'amministratore del tuo PC può vietarlo con <span class="ui">Consenti terminale</span> in <a href="sicurezza-uscita.html">Sicurezza in uscita</a>.</li>
+  <li>Ogni apertura viene registrata nel <a href="report-sessioni.html">report sessioni</a> del PC assistito, come sessione di tipo terminale.</li>
+</ul>
+<div class="warn"><p>Il terminale dà accesso completo al PC con i permessi dell'utente: attivalo solo sui PC dove serve davvero.</p></div>
+</article>
+</body>
+</html>

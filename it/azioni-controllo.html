@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azioni controllo — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Azioni controllo</h1>
+<p class="lead">Il pulsante <i data-icon="bolt"></i> raccoglie i comandi che agiscono sul PC remoto: combinazioni di tasti, riavvio, blocco, permessi di amministratore e gli strumenti aggiuntivi.</p>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-UFFICIO</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:470px">
+      <div class="taskbar"></div>
+      <div class="toolbar">
+        <span class="tb"><i data-icon="pushpin"></i></span><span class="tb"><i data-icon="monitor"></i></span>
+        <span class="tb on"><i data-icon="bolt"></i></span>
+        <span class="tb"><i data-icon="sliders"></i></span><span class="tb"><i data-icon="keyboard"></i></span><span class="tb"><i data-icon="chat"></i></span>
+        <span class="sep"></span><span class="tb red"><i data-icon="x"></i></span>
+      </div>
+      <div class="m-menu" style="top:42px;left:calc(50% - 150px)">
+        <div>Richiedi elevazione dei diritti</div>
+        <div><i data-icon="pencil"></i>Password sistema operativo</div>
+        <div>Invia sequenze tasti appunti</div>
+        <div><i data-icon="folder"></i>Trasferisci file</div>
+        <div><i data-icon="terminal"></i>Terminale (beta)</div>
+        <div>Tunnel TCP</div>
+        <div><i data-icon="network"></i>Forwarding rete</div>
+        <div><i data-icon="camera"></i>Forwarding webcam</div>
+        <hr>
+        <div>Inserisci Ctrl + Alt + Del</div>
+        <div>Riavvia dispositivo remoto</div>
+        <div>Blocco inserimento</div>
+        <div>Blocca input utente</div>
+        <div>Cambia lato</div>
+        <div>Aggiorna</div>
+        <div>Cattura schermata</div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="mock-caption">Il menu completo; ogni voce compare solo se il PC remoto la supporta e ne concede il permesso.</p>
+
+<h2 id="elevazione">Richiedi elevazione dei diritti</h2>
+<div class="platforms"><span class="tag">PC remoto Windows</span></div>
+<p>Se {{name}} non è installato sul PC remoto, le finestre che chiedono i permessi di amministratore (Controllo account utente) appaiono nere o non rispondono. Con questa voce chiedi i permessi per controllarle:</p>
+<ul>
+  <li><span class="ui">Chiedi autenticazione all'utente remoto</span>: l'utente conferma sul suo PC.</li>
+  <li>oppure inserisci nome utente e password di un amministratore (<span class="ui">Scegli questa opzione se l'account remoto è amministratore</span>).</li>
+</ul>
+<p>Con {{name}} installato sul PC remoto non serve: il servizio gestisce già queste finestre. Chi ti assiste può anche accettare direttamente con <span class="ui">Accetta ed eleva</span>.</p>
+
+<h2 id="password-os">Password sistema operativo</h2>
+<p>Salva la password di accesso a Windows o macOS del PC remoto per quel dispositivo. Quando il PC remoto è bloccato, {{name}} la usa per sbloccarlo con un clic, senza doverla digitare. La password è conservata cifrata sul tuo computer.</p>
+
+<h2 id="sequenze">Invia sequenze tasti appunti</h2>
+<p>Digita sul PC remoto il testo che hai negli appunti, un tasto alla volta. Serve dove l'incolla non funziona: schermata di accesso, finestre di installazione, console di macchine virtuali.</p>
+
+<h2 id="strumenti">Strumenti</h2>
+<p><span class="ui">Trasferisci file</span>, <span class="ui">Terminale (beta)</span>, <span class="ui">Tunnel TCP</span>, <span class="ui">Forwarding rete</span> e <span class="ui">Forwarding webcam</span> aprono gli strumenti descritti in <a href="trasferimento-file.html">Trasferimento file</a>, <a href="terminale.html">Terminale</a>, <a href="tunnel-rdp.html">Tunnel TCP e RDP</a>, <a href="forwarding-rete.html">Forwarding rete</a> e <a href="forwarding-webcam.html">Forwarding webcam</a>.</p>
+
+<h2 id="ctrl-alt-canc">Inserisci Ctrl + Alt + Del</h2>
+<p>Invia la combinazione al PC remoto, per esempio per arrivare alla schermata di accesso di Windows o al Task Manager. Premere i tasti sulla tua tastiera non funziona: li intercetta il tuo computer.</p>
+
+<h2 id="riavvio">Riavvia dispositivo remoto</h2>
+<p>Dopo la conferma <span class="ui">Vuoi riavviare?</span> il PC remoto si riavvia e {{name}} si ricollega da solo appena torna disponibile. Serve il permesso di riavvio, che in {{name}} è <strong>spento di default</strong> sul PC assistito (<span class="ui">Abilita riavvio da remoto</span>).</p>
+
+<h2 id="blocco">Blocco inserimento</h2>
+<p>Blocca il PC remoto, come <kbd>Win</kbd>+<kbd>L</kbd>: per riprendere serve la password dell'utente (o la <a href="#password-os">password del sistema operativo</a> salvata).</p>
+
+<h2 id="blocca-input">Blocca input utente</h2>
+<div class="platforms"><span class="tag">PC remoto Windows</span></div>
+<p>Impedisce a chi è davanti al PC remoto di usare mouse e tastiera mentre lavori, per evitare interferenze. <span class="ui">Sblocca input utente</span> lo riattiva; alla fine della sessione si sblocca da solo.</p>
+
+<h2 id="cambia-lato">Cambia lato</h2>
+<p>Inverte i ruoli: l'altra persona passa a controllare il tuo computer. Utile per farsi mostrare un problema sul proprio PC senza aprire una nuova connessione.</p>
+
+<h2 id="aggiorna">Aggiorna</h2>
+<p>Richiede subito un'immagine completa dello schermo remoto. Usalo se l'immagine resta sporca o ferma.</p>
+
+<h2 id="screenshot">Cattura schermata</h2>
+<p>Salva un'immagine dello schermo remoto: vedi <a href="registrazione.html#schermata">Registrazione e schermate</a>.</p>
+
+<h2 id="permessi">Perché manca una voce</h2>
+<p>Le voci compaiono solo se servono e se sono permesse: per esempio <span class="ui">Blocca input utente</span> solo con un PC remoto Windows, <span class="ui">Riavvia dispositivo remoto</span> solo con il permesso di riavvio, il forwarding solo se attivato nelle <a href="forwarding-rete.html#attivare">impostazioni</a>. Anche il tuo profilo, se il PC remoto usa gli <a href="permessi-id.html">ID autorizzati</a>, può togliere voci.</p>
+</article>
+</body>
+</html>

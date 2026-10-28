@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitare le connessioni da PC non sicuri — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Accesso da PC non sicuri</p>
+<h1>Limitare le connessioni da PC non sicuri</h1>
+<p class="lead">Un tecnico che si collega da un computer infetto o non aggiornato può portare il problema sul tuo PC. {{name}} può accettare connessioni solo da computer in regola, e bloccare tutti gli altri.</p>
+<div class="platforms"><span class="tag new">Funzione {{name}}</span></div>
+
+<h2 id="come-funziona">Come funziona</h2>
+<ol class="steps">
+  <li>Il tecnico avvia la connessione. Il suo {{name}} raccoglie lo <strong>stato di sicurezza</strong> del suo computer (sistema, aggiornamenti, antivirus, firewall…) e lo firma.</li>
+  <li>Il tuo PC invia questi dati al servizio di verifica di {{companyShort}}, che controlla la firma, la versione di {{name}} e le regole di sicurezza.</li>
+  <li>Solo se la risposta è positiva il tuo PC passa a controllare la password. Altrimenti rifiuta e spiega al tecnico il motivo.</li>
+</ol>
+<p>La verifica è <strong>fail-closed</strong>: se non si può fare (rete assente, servizio non raggiungibile entro 5 secondi, risposta non valida) la connessione è rifiutata.</p>
+
+<h2 id="attivare">Attivarlo</h2>
+<p>Sul PC da proteggere: <span class="ui">Impostazioni → Sicurezza</span>, sblocca, e nella sezione <span class="ui">Sicurezza in ingresso</span> spunta <span class="ui">Accetta connessioni solo da dispositivi aggiornati e protetti</span>.</p>
+<div class="mock">
+  <div class="dialog wide" style="margin:0 auto">
+    <h5><i data-icon="shield-check"></i> Regole di postura del dispositivo</h5>
+    <div style="border-bottom:1px solid var(--m-border);padding:6px 0"><b>Windows non riceve aggiornamenti cumulativi da più di 60 giorni…</b><div class="opt"><span class="cb"></span>Ignora questa regola su questo PC</div></div>
+    <div style="border-bottom:1px solid var(--m-border);padding:6px 0"><b>Nessun antivirus attivo…</b><div class="opt"><span class="cb"></span>Ignora questa regola su questo PC</div></div>
+    <div style="border-bottom:1px solid var(--m-border);padding:6px 0"><b>Il firewall è disattivato…</b><div class="opt"><span class="cb on"></span>Ignora questa regola su questo PC</div></div>
+    <div style="padding:6px 0"><b>È installato un software spacciato per antivirus…</b><div style="color:var(--m-soft);font-size:12px">Si applica a: Windows</div></div>
+    <div class="actions"><span class="m-btn primary">Chiudi</span></div>
+  </div>
+</div>
+<p>Il pulsante <span class="ui">Modifica</span> accanto all'opzione apre l'elenco delle regole. Per le regole che lo consentono, <span class="ui">Ignora questa regola su questo PC</span> crea un'eccezione valida solo per questo PC (per esempio se un tecnico usa un firewall aziendale non rilevato). Ogni accesso entrato grazie a un'eccezione viene registrato nell'audit. Alcune regole non si possono ignorare.</p>
+<p>Per tutti i PC: criteri <code>RequireProtectedDevice</code> e <code>PostureBypass</code> (<a href="gestione-centralizzata.html">Gestione centralizzata</a>).</p>
+
+<h2 id="regole">Le regole</h2>
+<p>Le regole sono decise da {{companyShort}} sul server e si aggiornano senza installare nulla. Queste sono quelle attive al momento della stesura della guida; il messaggio è quello che riceve il tecnico.</p>
+<table>
+  <tr><th>Regola</th><th>Sistemi</th><th>Messaggio al tecnico</th></tr>
+  <tr><td>Aggiornamenti cumulativi</td><td>Windows</td><td>Windows non riceve aggiornamenti cumulativi da più di 60 giorni: eseguire Windows Update o aggiornare a una versione ancora supportata.</td></tr>
+  <tr><td>Versione minima</td><td>Windows</td><td>Versione di Windows troppo vecchia: aggiornare a Windows 11.</td></tr>
+  <tr><td>Versione minima</td><td>macOS</td><td>Versione di macOS non più supportata: aggiornare almeno a macOS 15 Sequoia.</td></tr>
+  <tr><td>Versione minima</td><td>iOS</td><td>Versione di iOS non più supportata: aggiornare almeno a iOS 18.</td></tr>
+  <tr><td>Patch di sicurezza</td><td>Android</td><td>Le patch di sicurezza Android hanno più di 6 mesi: aggiornare il dispositivo o sostituirlo se non riceve più aggiornamenti.</td></tr>
+  <tr><td>Sistema supportato</td><td>Linux</td><td>Il sistema operativo non riceve più aggiornamenti di sicurezza dal produttore: aggiornarlo alla versione più recente.</td></tr>
+  <tr><td>Aggiornamenti recenti</td><td>Windows, macOS, Linux</td><td>Nessun aggiornamento di sistema installato negli ultimi 45 giorni: eseguire gli aggiornamenti.</td></tr>
+  <tr><td>Antivirus attivo</td><td>Windows</td><td>Nessun antivirus attivo: attivare Microsoft Defender o un antivirus equivalente.</td></tr>
+  <tr><td>Antivirus aggiornato</td><td>Windows</td><td>L'antivirus non è aggiornato: aggiornarlo prima di collegarsi.</td></tr>
+  <tr><td>Firme antivirus</td><td>Windows</td><td>Le firme antivirus hanno più di 7 giorni: aggiornarle.</td></tr>
+  <tr><td>Falsi antivirus <span class="tag">non ignorabile</span></td><td>Windows</td><td>È installato un software spacciato per antivirus e non affidabile: disinstallarlo e usare Microsoft Defender o un antivirus riconosciuto.</td></tr>
+  <tr><td>Firewall</td><td>Windows, macOS</td><td>Il firewall è disattivato: riattivarlo.</td></tr>
+  <tr><td>Controllo account utente</td><td>Windows</td><td>Il Controllo dell'account utente (UAC) è disattivato: riattivarlo.</td></tr>
+  <tr><td>Avvio UEFI</td><td>Windows</td><td>Il PC si avvia in modalità BIOS legacy: serve l'avvio UEFI.</td></tr>
+  <tr><td>Avvio protetto</td><td>Windows</td><td>Avvio protetto (Secure Boot) disattivato: attivarlo dal firmware UEFI.</td></tr>
+  <tr><td>SIP</td><td>macOS</td><td>La protezione dell'integrità di sistema (SIP) è disattivata: riattivarla.</td></tr>
+  <tr><td>Gatekeeper</td><td>macOS</td><td>Gatekeeper è disattivato: riattivarlo.</td></tr>
+  <tr><td>Disco cifrato</td><td>macOS</td><td>FileVault è disattivato: attivare la cifratura del disco.</td></tr>
+  <tr><td>Wi-Fi protetta</td><td>tutti</td><td>Rete Wi-Fi non protetta (aperta o WEP): collegarsi a una rete protetta o usare una VPN.</td></tr>
+  <tr><td>Dispositivo non modificato <span class="tag">non ignorabile</span></td><td>Android</td><td>Il dispositivo risulta modificato (root): non è ammesso.</td></tr>
+</table>
+<p>Quando un dato non si può rilevare (per esempio senza privilegi) molte regole lo considerano superato, per non bloccare chi è in regola.</p>
+
+<h2 id="versione">Versione e client ufficiale</h2>
+<p>Indipendentemente dalle regole, vengono sempre rifiutati:</p>
+<ul>
+  <li><strong>versioni non aggiornate</strong> di {{name}}: quelle precedenti alla 1.5.0 e quelle ritirate per problemi di sicurezza;</li>
+  <li><strong>client non ufficiali</strong>: programmi ricompilati o modificati, che non hanno la firma della versione ufficiale.</li>
+</ul>
+<p>La stessa verifica del client ufficiale, senza le regole sul computer, si attiva anche da sola con la <a href="protezione-dati.html#filigrana-controller">filigrana del controller</a>.</p>
+
+<h2 id="messaggi">Cosa vede il tecnico rifiutato</h2>
+<div class="mock">
+  <div class="dialog" style="margin:0 auto">
+    <h5><i data-icon="shield" class="warn-icon"></i> Errore accesso</h5>
+    <p>Dispositivo non protetto. Il firewall è disattivato: riattivarlo.</p>
+    <div class="actions"><span class="m-btn primary">OK</span></div>
+  </div>
+</div>
+<table>
+  <tr><th>Messaggio</th><th>Cosa deve fare il tecnico</th></tr>
+  <tr><td>La versione di {{name}} di questo dispositivo non è aggiornata…</td><td>Fare clic su <span class="ui">Aggiorna</span> nello stesso avviso.</td></tr>
+  <tr><td>Questo dispositivo non usa un client {{name}} ufficiale…</td><td>Installare {{name}} dai <a href="installazione.html">download ufficiali</a>.</td></tr>
+  <tr><td>Il dispositivo remoto non riesce a raggiungere clanto.it…</td><td>Nulla dal suo lato: il PC da assistere non ha accesso a Internet o un firewall blocca la verifica.</td></tr>
+  <tr><td>Dispositivo non protetto. <em>+ regola</em></td><td>Sistemare quanto indicato (aggiornamenti, antivirus, firewall…) e riprovare.</td></tr>
+</table>
+
+<h2 id="tutti-i-blocchi">Tutti i controlli all'accesso, in ordine</h2>
+<p>Quando un tecnico si collega, il PC assistito esegue questi controlli uno dopo l'altro; il primo che fallisce rifiuta la connessione.</p>
+<table>
+  <tr><th>#</th><th>Controllo</th><th>Messaggio al tecnico</th><th>Dove si configura</th></tr>
+  <tr><td>1</td><td>Indirizzo IP autorizzato</td><td>Il tuo IP è bloccato dal dispositivo remoto</td><td><span class="ui">Usa elenco IP autorizzati</span></td></tr>
+  <tr><td>2</td><td>ID autorizzato e relativo profilo</td><td>Il tuo ID è bloccato dal dispositivo remoto</td><td><a href="permessi-id.html">ID autorizzati</a></td></tr>
+  <tr><td>3</td><td>Fascia oraria</td><td>L'accesso al PC remoto non è consentito in questo orario.</td><td><a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a></td></tr>
+  <tr><td>4</td><td>2FA obbligatoria ma non configurata</td><td>Il PC remoto richiede l'autenticazione a due fattori, ma non l'ha ancora configurata…</td><td><a href="autenticazione-2fa.html#obbligatoria">2FA obbligatoria</a></td></tr>
+  <tr><td>5</td><td>2FA illeggibile</td><td>Il PC remoto ha l'autenticazione a due fattori attiva ma non riesce a leggerne la configurazione…</td><td>Disattivare e riattivare la 2FA</td></tr>
+  <tr><td>6</td><td>PC del tecnico sicuro, client ufficiale e aggiornato</td><td>Vedi la tabella sopra</td><td>Questa pagina</td></tr>
+  <tr><td>7</td><td>Password o conferma dell'utente</td><td>Password errata; dopo troppi tentativi il PC blocca temporaneamente</td><td><a href="password-accesso.html">Password e modalità di accesso</a></td></tr>
+  <tr><td>8</td><td>Codice 2FA</td><td>Richiesta del codice di verifica</td><td><a href="autenticazione-2fa.html">2FA e controller fidati</a></td></tr>
+</table>
+<p>Altre condizioni: con <span class="ui">Consenti connessione solo se la finestra {{name}} è aperta</span> il PC rifiuta se l'app è chiusa; con <span class="ui">Accetta sessioni via clic</span> serve la conferma di chi è davanti al PC. Ogni rifiuto è registrato nel <a href="report-sessioni.html">report sessioni</a> e nell'<a href="audit-siem.html">audit</a> (eventi 61120–61130).</p>
+
+<h2 id="privacy">Privacy del tecnico</h2>
+<p>Per la verifica il computer del tecnico invia solo dati tecnici sullo stato di sicurezza: mai nome della rete Wi-Fi, nome del computer, nomi utente, indirizzi IP o MAC. Il risultato resta memorizzato sul suo computer per qualche minuto, così le connessioni successive sono immediate.</p>
+
+<h2 id="requisiti">Requisiti e limiti</h2>
+<ul>
+  <li>Il PC assistito deve poter raggiungere <code>clanto.it</code> via HTTPS.</li>
+  <li>Con l'opzione attiva l'accesso diretto tramite IP non funziona.</li>
+  <li>È una misura contro i computer trascurati, non contro chi ha strumenti per falsificare un client: per quello servono anche password robuste, <a href="autenticazione-2fa.html">2FA</a> e <a href="permessi-id.html">ID autorizzati</a>.</li>
+</ul>
+</article>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunnel TCP e RDP — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Tunnel TCP e RDP</h1>
+<p class="lead">Il tunnel TCP collega una porta del tuo computer a un servizio raggiungibile dal PC remoto, senza aprire il desktop. È la funzione originale di RustDesk: per la maggior parte dei casi conviene il <a href="forwarding-rete.html">Forwarding rete</a> di {{name}}.</p>
+
+<h2 id="differenze">Tunnel TCP o Forwarding rete?</h2>
+<table>
+  <tr><th></th><th>Tunnel TCP</th><th>Forwarding rete</th></tr>
+  <tr><td>Direzione</td><td>Solo dal tuo PC verso la rete del PC remoto</td><td>Nei due sensi</td></tr>
+  <tr><td>Cosa si può raggiungere</td><td>Qualsiasi destinazione, se il tunnel è abilitato</td><td>Solo i servizi e le destinazioni ammessi da ciascun lato</td></tr>
+  <tr><td>Serve una sessione</td><td>No, è una connessione a sé</td><td>Sì, dentro il controllo remoto</td></tr>
+  <tr><td>Predefinito in {{name}}</td><td>Spento</td><td>Spento</td></tr>
+</table>
+
+<h2 id="tunnel">Aprire un tunnel</h2>
+<ol class="steps">
+  <li>Dalla finestra principale scrivi l'ID e scegli <i data-icon="dots"></i> → <span class="ui">Tunnel TCP</span> (oppure tasto destro su un dispositivo salvato).</li>
+  <li>Nella tabella inserisci <span class="ui">Porta locale</span>, <span class="ui">Host remoto</span> (per esempio <code>localhost</code> o <code>192.168.1.20</code>) e <span class="ui">Porta remota</span>, poi aggiungi la riga.</li>
+  <li>Usa <code>localhost:&lt;porta locale&gt;</code> nel programma che deve raggiungere il servizio.</li>
+</ol>
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Tunnel TCP · PC-UFFICIO</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div style="padding:12px">
+      <table class="m-table">
+        <tr><th>Porta locale</th><th>Host remoto</th><th>Porta remota</th><th></th></tr>
+        <tr><td>8443</td><td>192.168.1.20</td><td>443</td><td><i data-icon="trash"></i></td></tr>
+        <tr><td><span class="m-field" style="height:26px;width:80px"></span></td><td><span class="m-field" style="height:26px;width:120px">localhost</span></td><td><span class="m-field" style="height:26px;width:80px"></span></td><td><span class="m-btn small primary"><i data-icon="plus"></i></span></td></tr>
+      </table>
+      <p style="margin:10px 0 0"><span class="m-btn small">Nuovo RDP</span></p>
+    </div>
+  </div>
+</div>
+
+<h2 id="rdp">Desktop remoto Windows (RDP)</h2>
+<p>Verso un PC Windows con Desktop remoto attivo, <span class="ui">Nuovo RDP</span> (o la voce <span class="ui">RDP</span> nel menu del dispositivo) apre direttamente Connessione Desktop remoto di Windows attraverso il tunnel. Le credenziali si possono indicare in <span class="ui">Impostazioni RDP</span> (<span class="ui">Nome utente</span> e password).</p>
+<p>{{name}} non scrive la password RDP nelle variabili di sistema né in file: la passa a Windows come credenziale temporanea, cancellata alla chiusura del tunnel.</p>
+
+<h2 id="permessi">Permessi</h2>
+<ul>
+  <li>Sul PC assistito il tunnel è <strong>spento di default</strong>: va attivato con <span class="ui">Abilita tunnel TCP</span> in <span class="ui">Impostazioni → Sicurezza → Permessi</span>.</li>
+  <li>L'amministratore del tuo PC può vietarlo con <span class="ui">Consenti port forwarding e RDP</span> in <a href="sicurezza-uscita.html">Sicurezza in uscita</a>.</li>
+  <li><span class="ui">Per l'inoltro delle porte riusa una sola connessione</span> (<span class="ui">Impostazioni → Generale → Altro</span>) fa passare più tunnel verso lo stesso PC in un'unica connessione.</li>
+</ul>
+<div class="warn"><p>Un tunnel abilitato permette di raggiungere qualsiasi destinazione della rete del PC remoto. Se ti serve solo un servizio preciso, usa il <a href="forwarding-rete.html">Forwarding rete</a> con le destinazioni ammesse.</p></div>
+</article>
+</body>
+</html>

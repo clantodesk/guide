@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat e chiamata vocale — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Chat e chiamata vocale</h1>
+<p class="lead">Parla o scrivi con l'utente assistito senza uscire dalla sessione.</p>
+
+<h2 id="chat">Chat testuale</h2>
+<ol class="steps">
+  <li>Durante la sessione apri <i data-icon="chat"></i> <span class="ui">Chat</span> → <span class="ui">Chat testuale</span>.</li>
+  <li>Scrivi nel campo <span class="ui">Scrivi un messaggio</span> e premi <kbd>Invio</kbd>.</li>
+</ol>
+<p>L'utente assistito vede i messaggi nella sua finestra di gestione della connessione e può rispondere. Il numero sulla scheda indica i messaggi non letti. La chat è utile per inviare istruzioni, un link o un codice senza interrompere ciò che l'utente sta facendo.</p>
+
+<div class="mock">
+  <div class="win sm">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">Mario Rossi</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div style="padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--m-bg2)">
+      <div style="align-self:flex-start;background:var(--m-card);border:1px solid var(--m-border);border-radius:10px;padding:6px 10px;max-width:75%">Buongiorno, ora installo l'aggiornamento: non spegnere il PC.</div>
+      <div style="align-self:flex-end;background:var(--m-accent);color:#fff;border-radius:10px;padding:6px 10px;max-width:75%">Va bene, grazie!</div>
+      <div class="m-field">Scrivi un messaggio</div>
+    </div>
+  </div>
+</div>
+<p class="mock-caption">La chat dal lato dell'utente assistito (ricostruzione).</p>
+
+<h2 id="chiamata">Chiamata vocale</h2>
+<ol class="steps">
+  <li>Apri <i data-icon="chat"></i> <span class="ui">Chat</span> → <span class="ui">Chiamata vocale</span>. Il pulsante mostra <span class="ui">In attesa</span>.</li>
+  <li>L'utente assistito vede la richiesta e sceglie <span class="ui">Accetta</span> o <span class="ui">Rifiuta</span>.</li>
+  <li>Durante la chiamata, dal pulsante della chiamata nella barra scegli il microfono o chiudi la chiamata. Anche l'utente assistito può chiuderla con <span class="ui">Interrompi chiamata vocale</span>.</li>
+</ol>
+<div class="note"><p>Il microfono si apre solo durante la chiamata e solo dopo che l'utente l'ha accettata. Il microfono da usare si sceglie anche in <span class="ui">Impostazioni → Generale → Dispositivo ingresso audio</span>.</p></div>
+
+<h2 id="mobile">Su telefoni e tablet</h2>
+<p>Su Android i nuovi messaggi e le richieste di chiamata arrivano come notifiche, anche con l'app in background; la richiesta di chiamata ha una notifica propria. Vedi <a href="dispositivi-mobili.html#notifiche-chat">Telefoni e tablet</a>.</p>
+</article>
+</body>
+</html>

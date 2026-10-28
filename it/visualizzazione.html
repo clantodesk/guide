@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizzazione e qualità — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Visualizzazione e qualità</h1>
+<p class="lead">Il pulsante <i data-icon="sliders"></i> <span class="ui">Impostazioni visualizzazione</span> regola come vedi lo schermo remoto e cosa passa tra i due computer.</p>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-UFFICIO</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:560px">
+      <div class="taskbar"></div>
+      <div class="toolbar">
+        <span class="tb"><i data-icon="pushpin"></i></span><span class="tb"><i data-icon="monitor"></i></span><span class="tb"><i data-icon="bolt"></i></span>
+        <span class="tb on"><i data-icon="sliders"></i></span>
+        <span class="tb"><i data-icon="keyboard"></i></span><span class="tb"><i data-icon="chat"></i></span>
+        <span class="sep"></span><span class="tb red"><i data-icon="x"></i></span>
+      </div>
+      <div class="m-menu" style="top:42px;left:calc(50% - 120px);min-width:280px">
+        <div><span class="rb"></span>Scala originale</div>
+        <div><span class="rb on"></span>Scala adattiva</div>
+        <div><span class="rb"></span>Scala personalizzata</div>
+        <hr>
+        <div>Qualità immagine <span style="margin-left:auto">›</span></div>
+        <div>Codec <span style="margin-left:auto">›</span></div>
+        <div>Risoluzione <span style="margin-left:auto">›</span></div>
+        <hr>
+        <div><span class="cb on"></span>Visualizza cursore remoto</div>
+        <div><span class="cb"></span>Segui cursore remoto</div>
+        <div><span class="cb"></span>Segui focus finestra remota</div>
+        <div><span class="cb"></span>Cursore zoom</div>
+        <hr>
+        <div><span class="cb"></span>Visualizza qualità video</div>
+        <div><span class="cb on"></span>Audio disabilitato</div>
+        <div><span class="cb"></span>Consenti copia e incolla di file</div>
+        <div><span class="cb on"></span>Disabilita appunti</div>
+        <div><span class="cb"></span>Blocca al termine della sessione</div>
+        <div><span class="cb"></span>Colore reale (4:4:4)</div>
+        <div>Modalità privacy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 id="scala">Dimensione dell'immagine</h2>
+<table>
+  <tr><th>Voce</th><th>Effetto</th></tr>
+  <tr><td><span class="ui">Scala originale</span></td><td>Un pixel remoto per ogni pixel tuo: massima nitidezza, ma con uno schermo remoto più grande del tuo serve scorrere.</td></tr>
+  <tr><td><span class="ui">Scala adattiva</span></td><td>Lo schermo remoto si adatta alla finestra. È il predefinito.</td></tr>
+  <tr><td><span class="ui">Scala personalizzata</span></td><td>Una percentuale a scelta, con il cursore o i pulsanti <span class="ui">Diminuisci</span> e <span class="ui">Aumenta</span>.</td></tr>
+  <tr><td><span class="ui">Adatta finestra</span></td><td>Ridimensiona la finestra sulle proporzioni dello schermo remoto, eliminando le bande.</td></tr>
+</table>
+<p>Con la scala originale o personalizzata scegli anche come scorrere: <span class="ui">Scorri automaticamente</span> (segue il mouse), <span class="ui">Barra scorrimento</span> o <span class="ui">Bordo scorrimento</span> (scorre quando il mouse tocca il bordo).</p>
+
+<h2 id="qualita">Qualità immagine</h2>
+<ul>
+  <li><span class="ui">Qualità immagine buona</span>: immagine più nitida, più banda.</li>
+  <li><span class="ui">Bilanciata qualità/velocità</span>: il compromesso consigliato.</li>
+  <li><span class="ui">Ottimizza tempo reazione</span>: per connessioni lente o quando conta la reattività.</li>
+  <li><span class="ui">Profilo personalizzato</span>: qualità e fotogrammi al secondo scelti con i cursori.</li>
+</ul>
+<p><span class="ui">Visualizza qualità video</span> mostra in sovrimpressione velocità, fotogrammi, ritardo e codec: utile per capire se il problema è la rete. <span class="ui">Colore reale (4:4:4)</span> migliora i colori e il testo piccolo (per esempio nei programmi di grafica), a costo di più banda.</p>
+
+<h2 id="codec">Codec</h2>
+<p><span class="ui">Automatico</span> sceglie da solo il formato video migliore tra quelli che i due computer supportano. Puoi forzare VP8, VP9, AV1, H264 o H265 se disponibili: H264 e H265 usano l'accelerazione hardware della scheda video, se attiva in <span class="ui">Impostazioni → Generale → Codec hardware</span>.</p>
+
+<h2 id="risoluzione">Risoluzione</h2>
+<ul>
+  <li><span class="ui">Risoluzione originale</span>: quella impostata sul PC remoto.</li>
+  <li><span class="ui">Adatta risoluzione locale</span>: cambia la risoluzione del PC remoto per farla coincidere con il tuo schermo, così il testo è nitido senza scalare.</li>
+  <li><span class="ui">Risoluzione personalizzata</span>: un valore a scelta.</li>
+</ul>
+<p>La risoluzione del PC remoto torna quella originale alla fine della sessione.</p>
+
+<h2 id="cursore">Cursore</h2>
+<ul>
+  <li><span class="ui">Visualizza cursore remoto</span>: mostra il puntatore del PC remoto (attivo per i dispositivi nuovi).</li>
+  <li><span class="ui">Segui cursore remoto</span>: con lo zoom, la vista segue il mouse dell'utente remoto; utile per guardare cosa fa.</li>
+  <li><span class="ui">Segui focus finestra remota</span>: la vista segue la finestra attiva.</li>
+  <li><span class="ui">Cursore zoom</span>: il puntatore si ingrandisce insieme all'immagine.</li>
+</ul>
+
+<h2 id="audio-appunti">Audio, appunti e file</h2>
+<ul>
+  <li><span class="ui">Audio disabilitato</span>: non ricevi l'audio del PC remoto.</li>
+  <li><span class="ui">Disabilita appunti</span>: niente copia e incolla di testo tra i due computer.</li>
+  <li><span class="ui">Consenti copia e incolla di file</span>: copi file con <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+</ul>
+<div class="note"><p>Per i dispositivi a cui ti colleghi la prima volta audio e appunti sono spenti e la copia di file non è consentita: attivali solo se servono. Per la protezione dei dati vedi <a href="protezione-dati.html">Proteggere i dati durante l'assistenza</a>.</p></div>
+
+<h2 id="privacy">Modalità privacy e blocco</h2>
+<ul>
+  <li><span class="ui">Modalità privacy</span>: lo schermo del PC remoto diventa nero per chi è davanti, mentre tu continui a vederlo e a lavorare. Su alcuni PC Windows ci sono più modi di realizzarla, tra cui scegliere nel sottomenu.</li>
+  <li><span class="ui">Blocca al termine della sessione</span>: alla chiusura il PC remoto viene bloccato, così nessuno trova la sessione aperta.</li>
+</ul>
+<p>{{name}} propone la modalità privacy all'inizio di ogni sessione: vedi <a href="connettersi.html#privacy">Collegarsi a un dispositivo</a>.</p>
+
+<h2 id="predefiniti">Impostazioni predefinite</h2>
+<p>Le scelte fatte durante una sessione valgono per quel dispositivo. Quelle per tutti i dispositivi sono in <span class="ui">Impostazioni → Visualizzazione</span>: <span class="ui">Stile visualizzazione predefinito</span>, <span class="ui">Qualità immagine predefinita</span>, <span class="ui">Codec predefinito</span> e <span class="ui">Altre opzioni predefinite</span>.</p>
+</article>
+</body>
+</html>

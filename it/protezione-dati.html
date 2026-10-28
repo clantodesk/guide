@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proteggere i dati durante l'assistenza — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Protezione contro la fuga di dati</p>
+<h1>Proteggere i dati durante l'assistenza</h1>
+<p class="lead">Chi assiste un PC vede e tocca i suoi dati. {{name}} offre strumenti per limitare cosa può uscire dal PC assistito, rendere riconoscibile chi guarda e lasciare traccia di tutto.</p>
+<div class="platforms"><span class="tag new">Funzioni {{name}}</span></div>
+
+<h2 id="canali">Da dove possono uscire i dati</h2>
+<p>Durante una sessione i dati possono lasciare il PC assistito in diversi modi. Per ognuno c'è un controllo dal lato del <strong>PC assistito</strong> (vale per chiunque si colleghi) e uno dal lato del <strong>PC del tecnico</strong> (vale per tutto ciò che quel tecnico fa).</p>
+<table>
+  <tr><th>Canale</th><th>Controllo sul PC assistito</th><th>Controllo sul PC del tecnico</th></tr>
+  <tr><td>Schermo (foto, schermate)</td><td><a href="#filigrane">Filigrana del controller</a>, <a href="#filigrane">barra sull'host</a>, profilo <span class="ui">Sola visualizzazione</span></td><td>—</td></tr>
+  <tr><td>Registrazione video</td><td>Permesso <span class="ui">Abilita registrazione sessione</span>; sempre spenta con la filigrana del controller</td><td><span class="ui">Consenti registrazione sessione</span></td></tr>
+  <tr><td>File</td><td><a href="#file">Direzione, estensioni bloccate, scansione antivirus</a>, permesso trasferimento file</td><td><span class="ui">Consenti trasferimento file e copia e incolla di file</span></td></tr>
+  <tr><td>Appunti</td><td>Permesso <span class="ui">Abilita appunti</span></td><td><span class="ui">Consenti condivisione appunti</span></td></tr>
+  <tr><td>Stampa</td><td>Permesso <span class="ui">Abilita stampante remota</span></td><td><span class="ui">Consenti stampante remota</span></td></tr>
+  <tr><td>Rete (tunnel, forwarding, RDP)</td><td>Tunnel spento di default; forwarding con destinazioni ammesse</td><td><span class="ui">Consenti port forwarding e RDP</span></td></tr>
+  <tr><td>Terminale</td><td>Spento di default (<span class="ui">Abilita terminale</span>)</td><td><span class="ui">Consenti terminale</span></td></tr>
+  <tr><td>Audio e webcam</td><td>Permesso audio; webcam solo con consenso ogni volta</td><td>—</td></tr>
+</table>
+<p>I controlli del PC del tecnico sono in <a href="sicurezza-uscita.html">Sicurezza in uscita</a>; quelli del PC assistito in <span class="ui">Impostazioni → Sicurezza</span>, sezioni <span class="ui">Permessi</span> e <span class="ui">Sicurezza in ingresso</span>.</p>
+
+<h2 id="filigrane">Filigrane</h2>
+<p>Una schermata o una foto dello schermo non si possono impedire. Le filigrane fanno sì che ogni immagine porti con sé chi stava guardando e quando: è un deterrente forte e permette di risalire alla sessione.</p>
+
+<h3 id="filigrana-controller">Filigrana del controller</h3>
+<p>Si attiva sul PC assistito con <span class="ui">Forza la filigrana del controller</span> (<span class="ui">Impostazioni → Sicurezza → Sicurezza in ingresso</span>). Lo schermo del tecnico mostra, sopra l'immagine del PC remoto, righe diagonali con:</p>
+<ul>
+  <li>il nome del tecnico (account o utente di sistema), il suo ID e il <strong>codice della sessione</strong>;</li>
+  <li>il nome del PC assistito, la data e l'ora.</li>
+</ul>
+<div class="mock">
+  <div class="win md">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-CONTABILITA</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:220px">
+      <div class="wm"><span>mario.rossi · ID 123456789 · S-7Q2K-91XD<br>→ PC-CONTABILITA · 28/10/2026 09:15<br>mario.rossi · ID 123456789 · S-7Q2K-91XD</span></div>
+      <div class="taskbar"></div>
+    </div>
+  </div>
+</div>
+<p class="mock-caption">Lo schermo del tecnico con la filigrana (ricostruzione: nell'app è più tenue).</p>
+<ul>
+  <li>Il PC assistito accetta solo client {{name}} <strong>ufficiali</strong>, verificati online prima della password: un programma modificato per non mostrare la filigrana viene rifiutato.</li>
+  <li>La <strong>registrazione</strong> della sessione viene disattivata e non si può riattivare, né dal tecnico né dalla finestra di gestione.</li>
+  <li>Vale per controllo remoto e visualizzazione della camera; non per trasferimento file, terminale e tunnel, dove lo schermo non si vede.</li>
+  <li>Non intercetta mouse e tastiera e resta sopra l'immagine anche con zoom e cambio monitor.</li>
+</ul>
+
+<h3 id="barra-host">Barra sull'host</h3>
+<p>Con <span class="ui">Mostra la filigrana sull'host</span>, chi è davanti al PC assistito vede in cima a ogni schermo chi è collegato:</p>
+<div class="mock">
+  <div class="win md">
+    <div class="remote-screen" style="height:110px;border-radius:10px">
+      <div class="host-bar">● Sessione remota · Mario Rossi (123456789) · S-7Q2K-91XD · dalle 09:15</div>
+      <div class="taskbar"></div>
+    </div>
+  </div>
+</div>
+<p>La barra non si può chiudere né spostare, non riceve mouse e tastiera e su Windows e macOS non compare nell'immagine inviata al tecnico. Con più sessioni indica quante sono (<code>+N</code>). Sparisce alla fine dell'ultima sessione.</p>
+
+<h3 id="codice-sessione">Il codice della sessione</h3>
+<p>Ogni connessione riceve un codice come <code>S-7Q2K-91XD</code>, generato in modo casuale. Compare nelle filigrane, nel <a href="report-sessioni.html">report sessioni</a>, nell'<a href="audit-siem.html">audit</a> e nel CSV. Da una foto dello schermo si risale così alla sessione, al tecnico e all'orario, senza mostrare indirizzi IP.</p>
+<div class="note"><p>Le filigrane sono un deterrente, non una barriera tecnica: non impediscono una foto con il telefono. Su Linux la barra può comparire anche nell'immagine trasmessa e con Wayland il sistema può ignorarne la posizione.</p></div>
+
+<h2 id="file">Blocco del passaggio di file</h2>
+<p>Sul PC assistito, in <span class="ui">Sicurezza in ingresso</span>:</p>
+<ul>
+  <li><span class="ui">Direzione trasferimento file</span>: <span class="ui">Solo verso questo dispositivo</span> permette al tecnico di portare file sul PC (per esempio un programma) ma non di prenderne; <span class="ui">Nessun trasferimento file</span> li blocca del tutto. Vale anche per il copia e incolla di file.</li>
+  <li><span class="ui">Estensioni file bloccate</span>: rifiuta i file con certe estensioni, anche se mascherate (<code>fattura.pdf.exe</code>).</li>
+  <li><span class="ui">Scansione antivirus dei file ricevuti</span>: con <span class="ui">Blocca i file non sicuri</span> i file infetti o non controllabili finiscono in quarantena.</li>
+</ul>
+<p>Dettagli in <a href="controllo-file.html">Controllo dei file ricevuti</a>. Dal lato del tecnico, <span class="ui">Consenti trasferimento file e copia e incolla di file</span> spento impedisce a quel PC di scaricare file da qualsiasi dispositivo.</p>
+
+<h2 id="appunti">Appunti</h2>
+<p>Il copia e incolla di testo e immagini è un canale facile da dimenticare. Per i dispositivi a cui ci si collega la prima volta {{name}} lo tiene <strong>spento</strong>. Si può vietare dal PC assistito (permesso <span class="ui">Abilita appunti</span>, o profilo per ID senza appunti) o dal PC del tecnico (<span class="ui">Consenti condivisione appunti</span>).</p>
+
+<h2 id="privacy">Modalità privacy</h2>
+<p>Protegge dagli sguardi nella stanza: lo schermo del PC assistito diventa nero mentre il tecnico lavora. {{name}} la propone all'inizio di ogni sessione. Vedi <a href="visualizzazione.html#privacy">Visualizzazione e qualità</a>.</p>
+
+<h2 id="permessi">Dare solo i permessi necessari</h2>
+<p>Con gli <a href="permessi-id.html">ID autorizzati</a> ogni tecnico ha il suo profilo: <span class="ui">Sola visualizzazione</span> per chi deve solo guardare, <span class="ui">Assistenza</span> per l'intervento normale, <span class="ui">Profilo personalizzato</span> per togliere singoli permessi (per esempio file e appunti). Chi è davanti al PC può comunque togliere permessi durante la sessione.</p>
+
+<h2 id="tracciabilita">Tracciabilità</h2>
+<ul>
+  <li><a href="report-sessioni.html">Report sessioni</a> sul PC assistito: chi, quando, con quali permessi, quali file (nome, dimensione, impronta, esito antivirus). Protetto contro le modifiche.</li>
+  <li><a href="audit-siem.html">Audit e SIEM</a>: gli stessi eventi inviati fuori dal PC, dove nessuno può cancellarli.</li>
+  <li><a href="connettersi.html#link">Riferimento del ticket</a>: collega ogni sessione alla richiesta di assistenza.</li>
+</ul>
+
+<h2 id="ricette">Configurazioni consigliate</h2>
+<h3>PC con dati riservati (contabilità, risorse umane, sanità)</h3>
+<ul>
+  <li><span class="ui">Forza la filigrana del controller</span> e <span class="ui">Mostra la filigrana sull'host</span> attive.</li>
+  <li><span class="ui">Direzione trasferimento file</span>: <span class="ui">Solo verso questo dispositivo</span>.</li>
+  <li>Scansione antivirus in modalità <span class="ui">Blocca i file non sicuri</span>, estensioni eseguibili bloccate se non servono.</li>
+  <li>ID autorizzati con profilo <span class="ui">Assistenza</span> senza appunti, oppure <span class="ui">Sola visualizzazione</span>.</li>
+  <li><a href="dispositivi-protetti.html">Accesso solo da PC sicuri</a> e <a href="autenticazione-2fa.html">2FA</a>.</li>
+  <li>Audit verso il SIEM aziendale.</li>
+</ul>
+<h3>Postazioni dei tecnici</h3>
+<ul>
+  <li>In <a href="sicurezza-uscita.html">Sicurezza in uscita</a>: niente file e registrazione se non necessari, appunti a discrezione.</li>
+  <li>Impostazioni bloccate con il criterio <code>LockSettings</code>.</li>
+</ul>
+<p>Tutte queste opzioni si distribuiscono con i <a href="gestione-centralizzata.html">criteri di gruppo o l'MDM</a>; i valori sono in <a href="riga-di-comando.html#opzioni">Riga di comando e opzioni</a>.</p>
+</article>
+</body>
+</html>

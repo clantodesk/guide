@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schermi e multimonitor — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Schermi e multimonitor</h1>
+<p class="lead">Se il PC remoto ha più monitor, scegli quale vedere, guardali tutti insieme o aprili in finestre separate sui tuoi schermi.</p>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-UFFICIO</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:300px">
+      <div class="taskbar"></div>
+      <div class="toolbar">
+        <span class="tb"><i data-icon="pushpin"></i></span>
+        <span class="tb rel"><i data-icon="display2"></i><span class="pin below">1</span></span>
+        <span class="tb on"><i data-icon="monitor"></i></span>
+        <span class="tb"><i data-icon="bolt"></i></span>
+        <span class="tb"><i data-icon="sliders"></i></span>
+        <span class="tb"><i data-icon="keyboard"></i></span>
+        <span class="sep"></span>
+        <span class="tb red"><i data-icon="x"></i></span>
+      </div>
+      <div class="m-menu" style="top:66px;left:calc(50% - 140px);min-width:300px">
+        <div style="gap:6px" class="rel">
+          <span class="m-btn small primary">1</span><span class="m-btn small">2</span><span class="m-btn small">3</span><span class="m-btn small"><i data-icon="grid"></i></span>
+          <span class="pin" style="right:-20px;top:4px">2</span>
+        </div>
+        <hr>
+        <div class="rel"><span class="cb"></span>Visualizza schermi come finestre individuali<span class="pin" style="right:-10px">3</span></div>
+        <div class="rel"><span class="cb"></span>Nella sessione remota usa tutti gli schermi<span class="pin" style="right:-10px">4</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<ol class="pin-legend">
+  <li><b>1</b><span><span class="ui">Cambia schermo</span>: passa al monitor successivo con un clic. Compare se attivato nelle impostazioni (vedi sotto).</span></li>
+  <li><b>2</b><span><span class="ui">Seleziona schermo</span>: un pulsante per ogni monitor del PC remoto e uno per <span class="ui">Tutti gli schermi</span>.</span></li>
+  <li><b>3</b><span>Ogni monitor remoto in una finestra a sé, da spostare sui tuoi monitor.</span></li>
+  <li><b>4</b><span>Usa tutti i tuoi monitor per la sessione remota.</span></li>
+</ol>
+
+<h2 id="scegliere">Scegliere il monitor</h2>
+<p>Apri <i data-icon="monitor"></i> <span class="ui">Seleziona schermo</span> e fai clic sul numero del monitor. Il numero corrisponde all'ordine dei monitor nelle impostazioni dello schermo del PC remoto. Il pulsante compare solo se il PC remoto ha più di un monitor.</p>
+
+<h2 id="tutti">Tutti gli schermi insieme</h2>
+<p><span class="ui">Tutti gli schermi</span> mostra i monitor remoti affiancati, come sono disposti sul PC remoto. È comodo per spostare finestre da un monitor all'altro; con monitor grandi riduce la leggibilità, quindi conviene usare la <a href="visualizzazione.html#scala">scala adattiva</a> o lo schermo intero.</p>
+<div class="note"><p>La <a href="registrazione.html#schermata">cattura schermata</a> funziona su un monitor alla volta: con <span class="ui">Tutti gli schermi</span> attivo, passa prima a un singolo monitor.</p></div>
+
+<h2 id="finestre">Monitor in finestre separate</h2>
+<p>Con <span class="ui">Visualizza schermi come finestre individuali</span> ogni monitor remoto si apre in una finestra propria: puoi mettere il monitor 1 remoto sul tuo monitor sinistro e il 2 su quello destro. Con <span class="ui">Nella sessione remota usa tutti gli schermi</span> {{name}} apre le finestre già distribuite su tutti i tuoi monitor.</p>
+<p>Per usarle sempre: <span class="ui">Impostazioni → Visualizzazione → Altre opzioni predefinite</span>, con le stesse due voci.</p>
+
+<h2 id="cambia-schermo">Il pulsante «Cambia schermo»</h2>
+<p>In <span class="ui">Impostazioni → Generale → Altro</span>:</p>
+<ul>
+  <li><span class="ui">Visualizza nella barra strumenti principale il pulsante per il cambio schermo</span>: aggiunge alla barra il pulsante che passa al monitor successivo (<span class="ui">Cambia schermo (1/3)</span>).</li>
+  <li><span class="ui">Visualizza nella barra strumenti ridotta a icona</span>: lo mostra anche con la barra compressa.</li>
+</ul>
+<p>In <span class="ui">Impostazioni → Visualizzazione → Altre opzioni predefinite</span>, <span class="ui">Visualizza schermi nella barra strumenti</span> mostra direttamente i numeri dei monitor nella barra.</p>
+
+<h2 id="schermo-virtuale">Schermo virtuale</h2>
+<p>Su alcuni PC Windows senza monitor collegato (per esempio un server o un mini PC), dal menu <span class="ui">Impostazioni visualizzazione</span> la voce <span class="ui">Schermo virtuale</span> aggiunge un monitor virtuale da usare durante la sessione; <span class="ui">Scollega tutto</span> li toglie. La voce compare solo se il PC remoto la supporta.</p>
+</article>
+</body>
+</html>

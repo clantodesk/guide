@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tastiera e mouse — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Assistere un dispositivo</p>
+<h1>Tastiera e mouse</h1>
+<p class="lead">Il pulsante <i data-icon="keyboard"></i> <span class="ui">Impostazioni tastiera</span> decide come i tasti e il mouse arrivano al PC remoto.</p>
+
+<div class="mock">
+  <div class="win">
+    <div class="win-title"><span class="tab"><img data-src="{{logo}}" alt="">PC-UFFICIO</span><span class="grow"></span><span class="ctl"><i data-icon="x"></i></span></div>
+    <div class="remote-screen" style="height:380px">
+      <div class="taskbar"></div>
+      <div class="toolbar">
+        <span class="tb"><i data-icon="pushpin"></i></span><span class="tb"><i data-icon="monitor"></i></span><span class="tb"><i data-icon="bolt"></i></span><span class="tb"><i data-icon="sliders"></i></span>
+        <span class="tb on"><i data-icon="keyboard"></i></span>
+        <span class="tb"><i data-icon="chat"></i></span><span class="sep"></span><span class="tb red"><i data-icon="x"></i></span>
+      </div>
+      <div class="m-menu" style="top:42px;left:calc(50% - 60px);min-width:270px">
+        <div><span class="rb"></span>Modalità legacy</div>
+        <div><span class="rb on"></span>Modalità mappa</div>
+        <div><span class="rb"></span>Modalità traduzione beta</div>
+        <hr>
+        <div><span class="cb"></span>Modalità visualizzazione</div>
+        <div><span class="cb"></span>Visualizza il mio cursore</div>
+        <div><span class="cb"></span>Scambia tasto controllo-comando</div>
+        <div><span class="cb"></span>Modalità relativa mouse</div>
+        <div><span class="cb"></span>Funzione rotellina mouse inversa</div>
+        <div><span class="cb"></span>Scambia pulsante sinistro-destro mouse</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 id="modalita">Modalità della tastiera</h2>
+<table>
+  <tr><th>Modalità</th><th>Quando usarla</th></tr>
+  <tr><td><span class="ui">Modalità mappa</span></td><td>Ogni tasto fisico corrisponde allo stesso tasto sul PC remoto, con la disposizione di tastiera del PC remoto. Consigliata se le due tastiere hanno la stessa lingua, e indispensabile per giochi e scorciatoie.</td></tr>
+  <tr><td><span class="ui">Modalità traduzione beta</span></td><td>Arriva il carattere che vedi sulla tua tastiera, anche se il PC remoto usa un'altra lingua (per esempio tastiera italiana verso un PC con tastiera inglese).</td></tr>
+  <tr><td><span class="ui">Modalità legacy</span></td><td>Il comportamento delle versioni precedenti: da provare se le altre due danno problemi con un programma particolare.</td></tr>
+</table>
+<p>Se un tasto produce il carattere sbagliato (per esempio <kbd>@</kbd> o le lettere accentate), cambia modalità. La voce <span class="ui">Tipo tastiera locale</span> indica la disposizione rilevata sul tuo computer.</p>
+
+<h2 id="opzioni">Altre opzioni</h2>
+<ul>
+  <li><span class="ui">Modalità visualizzazione</span>: solo guardare, senza inviare mouse e tastiera. Utile per seguire il lavoro dell'utente senza toccare nulla per errore.</li>
+  <li><span class="ui">Visualizza il mio cursore</span>: mostra anche il tuo puntatore sullo schermo remoto.</li>
+  <li><span class="ui">Scambia tasto controllo-comando</span>: tra Mac e Windows, scambia <kbd>Ctrl</kbd> e <kbd>⌘</kbd> così le scorciatoie (copia, incolla) restano quelle a cui sei abituato.</li>
+  <li><span class="ui">Modalità relativa mouse</span>: il mouse invia movimenti invece di posizioni; serve per giochi e programmi 3D che bloccano il puntatore. Non disponibile su Wayland.</li>
+  <li><span class="ui">Funzione rotellina mouse inversa</span> e <span class="ui">Scambia pulsante sinistro-destro mouse</span>: per abitudini o mouse diversi.</li>
+  <li><span class="ui">Velocità trackpad</span>: velocità dello scorrimento con il trackpad.</li>
+</ul>
+
+<h2 id="tasti">Tasti speciali</h2>
+<ul>
+  <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Canc</kbd>: usa <a href="azioni-controllo.html#ctrl-alt-canc">Azioni controllo → Inserisci Ctrl + Alt + Del</a>.</li>
+  <li>Per digitare un testo dove incollare non funziona, usa <a href="azioni-controllo.html#sequenze">Invia sequenze tasti appunti</a>.</li>
+</ul>
+
+<h2 id="android">Dispositivi Android</h2>
+<p>Collegato a un telefono o tablet Android, il menu e il pulsante <span class="ui">Azioni mobili</span> offrono i tasti <span class="ui">Indietro</span>, <span class="ui">Home</span>, <span class="ui">App</span>, <span class="ui">Volume +</span>, <span class="ui">Volume -</span> e <span class="ui">Alimentazione</span>. Il clic del mouse vale come un tocco, il trascinamento come uno scorrimento.</p>
+
+<h2 id="telefono">Dal telefono</h2>
+<p>Quando controlli un computer dal telefono, il dito fa da mouse; la tastiera si apre dal menu della sessione, con una riga di tasti speciali (<kbd>Ctrl</kbd>, <kbd>Alt</kbd>, <kbd>Esc</kbd>, frecce).</p>
+</article>
+</body>
+</html>
