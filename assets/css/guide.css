@@ -253,12 +253,13 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 }
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  :root { --header-h: 0px; --tab-bar-h: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  :root { --header-h: 0px; --tab-bar-h: 62px; }
+  /* A fine corsa i telefoni stirano tutta la pagina, barra compresa. */
+  html, body { overscroll-behavior-y: none; }
   body { padding-bottom: var(--tab-bar-h); }
   .site-header { display: none; }
   .tab-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--tab-bar-h);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
     display: flex; background: var(--bg); border-top: 1px solid var(--border);
   }
   .tab-bar a, .tab-bar button {
@@ -275,7 +276,7 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
     height: auto; z-index: 25; border-right: 0; padding: 0; overflow: hidden; flex-direction: column;
   }
   /* Scorre solo l'elenco: la ricerca resta ancorata sopra i pulsanti, con i risultati subito sopra. */
-  .nav-list { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 20px 14px 0; }
+  .nav-list { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: none; padding: 20px 14px 0; }
   .nav-list::before { content: ""; margin-top: auto; }
   .nav-group { flex: none; }
   .nav-filter { order: 1; flex: none; width: auto; margin: 10px 14px; padding: 10px 12px; font-size: 16px; }
