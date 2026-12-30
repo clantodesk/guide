@@ -39,36 +39,38 @@ Nelle pagine i valori si scrivono come `{{name}}`, `{{companyShort}}`,
 `{{supportUrl}}` e così via; `assets/js/guide.js` li sostituisce all'apertura.
 Usare solo dati pubblici: niente password, token o dati personali.
 
-## Partner: download e guida con due file PHP
+## Siti con download e guida (ClantoDesk e partner)
 
-I due file sono già configurati nella cartella `sito/` della repo di ogni partner
-(`clantodesk/<partner>`), che li scarica e li pubblica sul proprio sito: `index.php`, da non
-modificare, e `config.php` con i suoi dati. Il modello è in [`partner/`](partner): se cambia
-`index.php` va ricopiato in ogni `sito/` e i partner devono caricarlo di nuovo.
+Sul server si caricano **due file**, uguali per tutti tranne il nome del sito:
 
-La cartella [`sito/`](sito) di questa repo contiene gli stessi due file già pronti per
-ClantoDesk (`partner` = `clantodesk`), con tutti i download: anche Windows 32 bit, Linux e
-Android. Non sostituisce `clantodesk.php`, che resta su `clanto.it/api/`.
+- `index.php`: scarica questa repo e la serve. Non contiene dati, testi né elenchi.
+- `config.php`: una riga con il nome del sito, per esempio `return 'datafelix';`.
 
-La pagina iniziale è quella di download (`it/scarica.html`): propone il file per il sistema di
-chi legge e porta alla guida. Il resto arriva da questa repo: il server del partner la scarica
-al massimo ogni 10 minuti e la tiene in cache, quindi dopo un push su `main` tutte le guide si
-aggiornano da sole.
+Sono pronti in [`sito/`](sito) per ClantoDesk e nella cartella `sito/` della repo di ogni
+partner. Tutto il resto si cambia qui e arriva online da solo entro circa 10 minuti dal push su
+`main`, senza ricaricare niente:
+
+| Cosa | Dove |
+|---|---|
+| Nome, azienda, contatti, privacy, colore | `siti/<nome>.js` |
+| Logo del partner | `siti/<nome>.png` |
+| Elenco dei download | `PROGRAMS` e `CLANTO_PROGRAMS` in `assets/js/guide.js` |
+| Testi e grafica | `it/`, `assets/` |
+
+**Nuovo partner:** creare `siti/<repo>.js` e `siti/<repo>.png` (copia di `icons/icon.png`), poi
+copiare `sito/` nella sua repo e scrivere il nome in `config.php`. `release` è il nome della
+repo in `github.com/clantodesk`.
 
 - **Privacy:** il browser di chi legge contatta solo il sito del partner, mai GitHub (lo
   impone la Content-Security-Policy). I download partono da `clanto.it` solo al clic.
 - **Se GitHub non risponde** resta online l'ultima copia scaricata.
-- **Requisiti del sito:** HTTPS, PHP 7.4 o successivo con l'estensione `zip`, connessioni
-  in uscita verso `codeload.github.com`, `raw.githubusercontent.com` e `clanto.it`, cartella
-  scrivibile dal server web (`index.php` crea `cache/`).
-- **Requisiti di questa repo:** pubblica, con nome e branch `main` invariati. GitHub Pages
-  non serve.
-- **Logo:** se `logo` è vuoto si usa `icons/icon.png` della repo del partner.
-- **Versione e download:** sono quelli di `clantodesk.php` su `clanto.it`. L'API non va
-  copiata sui siti dei partner: il programma chiama solo l'indirizzo di `clanto.it`, fissato
-  nella build.
+- **Requisiti del sito:** HTTPS, PHP 7.4 o successivo con le estensioni `curl` e `zip`,
+  connessioni in uscita verso `codeload.github.com` e `clanto.it`, cartella scrivibile dal
+  server web (`index.php` crea `cache/`).
+- **Requisiti di questa repo:** pubblica, con nome e branch `main` invariati.
+- **Versione:** è quella di `clantodesk.php` su `clanto.it`, che non va copiato altrove.
 - **Link:** le pagine si aprono con `?p=<nome>`, per esempio `?p=connettersi#link`.
-- **Sicurezza:** chi può scrivere su `main` cambia testi e JavaScript dei siti dei partner.
+- **Sicurezza:** chi può scrivere su `main` cambia testi, contatti e JavaScript di tutti i siti.
   Proteggere il branch e usare la 2FA. Dalla repo non viene mai eseguito PHP.
 
 Chi non ha PHP può copiare l'intera cartella, come sotto, ma deve aggiornarla a mano.
@@ -92,8 +94,8 @@ it/                  pagine in italiano
 assets/fonts/        DM Sans, Outfit e JetBrains Mono (licenza SIL OFL), serviti dal sito
 assets/css/          guide.css (impaginazione), mock.css (finestre dell'app)
 assets/js/guide.js   applica config.js, menu, indice, download, tema
-sito/                pagina di download e guida di ClantoDesk, da caricare su clanto.it
-partner/             modello dei due file nelle repo dei partner (sito/)
+sito/                i due file da caricare sul server (qui con il nome di ClantoDesk)
+siti/                dati e logo di ogni sito
 assets/img/logo.png  logo predefinito
 ```
 

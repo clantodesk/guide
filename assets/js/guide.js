@@ -13,10 +13,14 @@
   var root = (document.documentElement.getAttribute("data-root") || ".").replace(/\/$/, "");
 
   function isAbsolute(url) { return /^(https?:)?\/\//i.test(url) || /^data:/i.test(url); }
-  // Guida servita da partner/index.php: i percorsi di config.js sono già pronti
-  // e i link tra le pagine diventano ?p=<nome>.
+  // Guida servita da sito/index.php: i file si chiedono con ?f=<percorso> e i
+  // link tra le pagine diventano ?p=<nome>.
   var servedPage = document.documentElement.getAttribute("data-page");
-  function fromRoot(path) { return isAbsolute(path) || servedPage ? path : root + "/" + path.replace(/^\.?\//, ""); }
+  function fromRoot(path) {
+    if (isAbsolute(path)) return path;
+    if (servedPage) return path.indexOf("?") === -1 ? "?f=" + path : path;
+    return root + "/" + path.replace(/^\.?\//, "");
+  }
   function linkPages(node) {
     if (!servedPage) return;
     var links = node.querySelectorAll("a[href]");
@@ -39,6 +43,41 @@
       window.localStorage.setItem(key, value);
     } catch (e) { /* storage non disponibile: si usa il predefinito */ }
     return null;
+  }
+
+  // Siti in siti/<nome>.js: basta `release`, i download sono quelli di clanto.it.
+  // [chiave di clantodesk.php o indirizzo https, sistema, testo]
+  var PROGRAMS = [
+    ["win_x64_exe", "Windows", "Windows (64 bit) — .exe"],
+    ["win_x64_msi", "Windows", "Windows (64 bit) — .msi per la distribuzione"],
+    ["win_arm_exe", "Windows", "Windows ARM — .exe"],
+    ["win_arm_msi", "Windows", "Windows ARM — .msi per la distribuzione"],
+    ["mac_arm", "macOS", "macOS Apple Silicon (M1 e successivi)"],
+    ["mac_x64", "macOS", "macOS Intel"]
+  ];
+  // Solo ClantoDesk: le build dei partner esistono per Windows e macOS.
+  var CLANTO_PROGRAMS = [
+    ["win_x86_sciter", "Windows", "Windows 32 bit — .exe"],
+    ["linux_deb_x64", "Linux", "Linux .deb (Debian, Ubuntu)"],
+    ["linux_rpm_x64", "Linux", "Linux .rpm (Fedora, RHEL)"],
+    ["linux_rpm_suse_x64", "Linux", "Linux .rpm (openSUSE)"],
+    ["linux_app_x64", "Linux", "Linux AppImage"],
+    ["linux_deb_arm", "Linux", "Linux ARM64 .deb"],
+    ["linux_rpm_arm", "Linux", "Linux ARM64 .rpm (Fedora, RHEL)"],
+    ["linux_app_arm", "Linux", "Linux ARM64 AppImage"],
+    ["https://play.google.com/store/apps/details?id=it.clanto.clantodesk", "Android", "Android — Google Play"]
+  ];
+  if (cfg.release) {
+    var isClanto = cfg.release === "clantodesk";
+    cfg.filePrefix = cfg.release;
+    cfg.mobileName = "ClantoDesk";
+    cfg.mobileLogo = "assets/img/logo-mobile.png";
+    cfg.downloads = PROGRAMS.concat(isClanto ? CLANTO_PROGRAMS : []).map(function (p) {
+      return {
+        os: p[1], label: p[2],
+        url: isAbsolute(p[0]) ? p[0] : "https://clanto.it/api/clantodesk.php?dl=" + p[0] + (isClanto ? "" : "&repo=" + cfg.release)
+      };
+    });
   }
 
   var repo = /^[\w.-]+\/[\w.-]+$/.test(cfg.repo || "") ? cfg.repo : "";
