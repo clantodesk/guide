@@ -29,7 +29,7 @@ window.GUIDE_CONFIG = {
 
   // Repo GitHub delle release, nella forma "owner/repo". I link di download
   // vengono generati da qui.
-  repo: "clanto/clantodesk-client",
+  repo: "clantodesk/clantodesk-client",
 
   // Inizio dei nomi dei file nelle release (es. clantodesk-1.5.1-x86_64.exe).
   filePrefix: "clantodesk",
