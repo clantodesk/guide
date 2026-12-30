@@ -46,6 +46,10 @@ I due file sono già configurati nella cartella `sito/` della repo di ogni partn
 modificare, e `config.php` con i suoi dati. Il modello è in [`partner/`](partner): se cambia
 `index.php` va ricopiato in ogni `sito/` e i partner devono caricarlo di nuovo.
 
+La cartella [`sito/`](sito) di questa repo contiene gli stessi due file già pronti per
+ClantoDesk (`partner` = `clantodesk`), con tutti i download: anche Windows 32 bit, Linux e
+Android. Non sostituisce `clantodesk.php`, che resta su `clanto.it/api/`.
+
 La pagina iniziale è quella di download (`it/scarica.html`): propone il file per il sistema di
 chi legge e porta alla guida. Il resto arriva da questa repo: il server del partner la scarica
 al massimo ogni 10 minuti e la tiene in cache, quindi dopo un push su `main` tutte le guide si
@@ -87,6 +91,7 @@ it/                  pagine in italiano
   strings.js         testi fissi e menu laterale
 assets/css/          guide.css (impaginazione), mock.css (finestre dell'app)
 assets/js/guide.js   applica config.js, menu, indice, download, tema
+sito/                pagina di download e guida di ClantoDesk, da caricare su clanto.it
 partner/             modello dei due file nelle repo dei partner (sito/)
 assets/img/logo.png  logo predefinito
 ```
