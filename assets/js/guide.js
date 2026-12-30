@@ -327,6 +327,8 @@
     return div;
   }
 
+  // L'AGPL chiede di offrire il codice a chi riceve il programma: il link vale anche per i partner.
+  var SOURCE_URL = "https://github.com/clantodesk/clantodesk-client";
   function buildFooter() {
     var f = document.createElement("footer");
     f.className = "site-footer";
@@ -337,7 +339,9 @@
     if (values.phone) links.push('<a href="' + escapeHtml(values.phoneUrl) + '">' + escapeHtml(values.phone) + "</a>");
     if (values.privacyUrl) links.push('<a href="' + escapeHtml(values.privacyUrl) + '">' + escapeHtml(ui.privacy || "Informativa privacy") + "</a>");
     f.innerHTML = '<div class="inner"><span>© ' + values.year + " " + escapeHtml(values.company) + "</span>" + links.join("") +
-      '<span class="credit">' + escapeHtml(fill(ui.credit || "")) + "</span></div>";
+      '<span class="credit">' + escapeHtml(fill(ui.credit || "")) +
+      ' <a href="' + SOURCE_URL + '/blob/HEAD/LICENCE">' + escapeHtml(ui.license || "AGPL-3.0") + '</a> · <a href="' + SOURCE_URL + '">' +
+      escapeHtml(ui.sourceCode || "Source code") + "</a></span></div>";
     return f;
   }
 

@@ -26,7 +26,9 @@ window.GUIDE_STRINGS = {
     downloadFallback: "Non è stato possibile leggere l'elenco dei file. Tutti i download sono qui:",
     otherSystem: "Il programma va scaricato sul computer da usare. Qui sotto trovi tutti i download disponibili.",
     noDownloads: "I link di download non sono configurati.",
-    credit: "{{name}} è basato sul progetto open source RustDesk."
+    credit: "{{name}} è basato sul progetto open source RustDesk.",
+    license: "Licenza AGPL-3.0",
+    sourceCode: "Codice sorgente"
   },
   nav: [
     {
