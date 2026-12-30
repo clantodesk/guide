@@ -264,9 +264,10 @@
     function toggle(open) {
       document.body.classList.toggle("nav-open", open);
       btn.setAttribute("aria-expanded", String(open));
-      btn.innerHTML = icon(open ? "x" : "menu") + "<span>" + escapeHtml(ui.menu || "Menu") + "</span>";
+      btn.innerHTML = icon(open ? "x" : "menu") + "<span>" + escapeHtml(ui.guide || "Guida") + "</span>";
       var current = open && nav.querySelector('[aria-current="page"]');
-      if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
+      var list = nav.querySelector(".nav-list");
+      if (current) list.scrollTop = current.offsetTop - list.clientHeight / 2;
     }
     toggle(false);
     btn.addEventListener("click", function () { toggle(!document.body.classList.contains("nav-open")); });
@@ -303,7 +304,7 @@
     nav.className = "sidebar";
     nav.id = "menu";
     nav.setAttribute("aria-label", ui.contents || "Indice");
-    var html = '<input class="nav-filter" type="search" placeholder="' + escapeHtml(ui.filter || "Cerca nel menu") + '">';
+    var html = '<input class="nav-filter" type="search" placeholder="' + escapeHtml(ui.filter || "Cerca nel menu") + '"><div class="nav-list">';
     (str.nav || []).forEach(function (group) {
       html += '<div class="nav-group"><h4>' + escapeHtml(group.title) + "</h4>";
       (group.pages || []).forEach(function (p) {
@@ -312,7 +313,7 @@
       });
       html += "</div>";
     });
-    nav.innerHTML = fill(html);
+    nav.innerHTML = fill(html + "</div>");
     var filter = nav.querySelector(".nav-filter");
     filter.addEventListener("input", function () {
       var q = filter.value.trim().toLowerCase();

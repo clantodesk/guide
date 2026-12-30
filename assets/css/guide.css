@@ -272,10 +272,14 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   .tab-bar :focus-visible { outline-offset: -3px; }
   .sidebar, .landing .sidebar {
     display: none; position: fixed; left: 0; right: 0; top: var(--header-h); bottom: var(--tab-bar-h);
-    height: auto; z-index: 25; border-right: 0; overscroll-behavior: contain;
+    height: auto; z-index: 25; border-right: 0; padding: 0; overflow: hidden; flex-direction: column;
   }
-  .nav-filter { font-size: 16px; }
-  .nav-open .sidebar, .nav-open .landing .sidebar { display: block; }
+  /* Scorre solo l'elenco: la ricerca resta ancorata sopra i pulsanti, con i risultati subito sopra. */
+  .nav-list { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 20px 14px 0; }
+  .nav-list::before { content: ""; margin-top: auto; }
+  .nav-group { flex: none; }
+  .nav-filter { order: 1; flex: none; width: auto; margin: 10px 14px; padding: 10px 12px; font-size: 16px; }
+  .nav-open .sidebar, .nav-open .landing .sidebar { display: flex; }
   body.nav-open { overflow: hidden; }
   .nav-group a { padding: 9px 10px; font-size: 15.5px; }
   .options, .options tbody, .options tr, .options td { display: block; border: 0; }

@@ -8,7 +8,6 @@ window.GUIDE_STRINGS = {
     guide: "Guida",
     contents: "Indice",
     commands: "Comandi",
-    menu: "Menu",
     themeShort: "Tema",
     privacyShort: "Privacy",
     filter: "Cerca nel menu…",
