@@ -25,7 +25,7 @@ return [
     // Colore di link e pulsanti.
     'accentColor'  => '#1456f0',
 
-    // Download oltre a Windows e macOS: chiave di clantodesk.php, sistema, testo.
+    // Download oltre a Windows e macOS: chiave di clantodesk.php (o indirizzo https), sistema, testo.
     'moreDownloads' => [
         ['win_x86_sciter', 'Windows', 'Windows 32 bit — .exe'],
         ['linux_deb_x64', 'Linux', 'Linux .deb (Debian, Ubuntu)'],
@@ -35,6 +35,6 @@ return [
         ['linux_deb_arm', 'Linux', 'Linux ARM64 .deb'],
         ['linux_rpm_arm', 'Linux', 'Linux ARM64 .rpm (Fedora, RHEL)'],
         ['linux_app_arm', 'Linux', 'Linux ARM64 AppImage'],
-        ['android_univ', 'Android', 'Android — APK universale'],
+        ['https://play.google.com/store/apps/details?id=it.clanto.clantodesk', 'Android', 'Android — Google Play'],
     ],
 ];

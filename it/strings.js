@@ -17,6 +17,7 @@ window.GUIDE_STRINGS = {
     privacy: "Informativa privacy",
     download: "Scarica",
     downloadFor: "Scarica per",
+    readGuide: "Leggi la guida",
     version: "Versione",
     otherFormats: "Altri sistemi e formati",
     theme: "Tema chiaro o scuro",

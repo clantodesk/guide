@@ -133,6 +133,7 @@
     star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    book: '<path d="M12 6c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V4c-3.4 0-6 .6-8 2zM12 6v14"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/>',
     pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
@@ -199,7 +200,7 @@
       '<a class="brand" href="' + (landingPage ? "scarica.html" : "index.html") + '"><img src="' + escapeHtml(values.logo) + '" alt=""><span>' + escapeHtml(values.name) +
       (landingPage ? "" : " <small>" + escapeHtml(ui.guide || "Guida") + "</small>") + "</span></a>" +
       '<span class="header-spacer"></span>' +
-      (landingPage ? '<a class="header-link keep" href="index.html">' + escapeHtml(ui.guide || "Guida") + "</a>" : "") +
+      (landingPage ? '<a class="header-link header-cta keep" href="index.html">' + escapeHtml(ui.guide || "Guida") + "</a>" : "") +
       (values.supportUrl ? '<a class="header-link" href="' + escapeHtml(values.supportUrl) + '">' + escapeHtml(ui.support || "Assistenza") + "</a>" : "") +
       (!landingPage && (cfg.downloads || []).length ? '<a class="header-link header-cta" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
       '<button class="icon-btn theme-btn" type="button" aria-label="' + escapeHtml(ui.theme || "Tema") + '"></button>';
@@ -323,12 +324,13 @@
   // Con data-for-system mostra solo i file per il sistema di chi legge.
   function buildDownloads(box) {
     var list = Array.isArray(cfg.downloads) ? cfg.downloads : [];
+    var guideButton = '<a class="dl-guide" href="index.html">' + icon("book") + escapeHtml(ui.readGuide || "Leggi la guida") + "</a>";
     if (box.hasAttribute("data-for-system")) {
       var os = currentSystem();
       list = list.filter(function (d) { return d.os === os; });
       if (os === "Windows") list = list.slice(0, 1);
       if (!list.length) {
-        box.innerHTML = '<p class="dl-other">' + escapeHtml(fill(ui.otherSystem || "")) + ' <a href="#tutti">' + escapeHtml(ui.otherFormats || "") + "</a></p>";
+        box.innerHTML = '<p class="dl-other">' + escapeHtml(fill(ui.otherSystem || "")) + ' <a href="#tutti">' + escapeHtml(ui.otherFormats || "") + '</a></p><div class="dl-buttons">' + guideButton + "</div>";
         return;
       }
     }
@@ -338,8 +340,9 @@
       return;
     }
     function link(d, cls, body) {
-      return '<a class="dl ' + cls + '" data-match="' + escapeHtml(d.match) + '" href="' + escapeHtml(direct ? d.url : values.releasesUrl) + '">' + body + "</a>";
+      return '<a class="dl ' + cls + '" data-match="' + escapeHtml(d.match) + '" href="' + escapeHtml(safeUrl(d.url) ? d.url : values.releasesUrl) + '">' + body + "</a>";
     }
+    function isStore(d) { return /^https:\/\/play\.google\.com\//.test(d.url || ""); }
     var version = '<span class="dl-version" data-version>' + escapeHtml(ui.checking || "") + "</span>";
     var html = "";
     if (box.hasAttribute("data-for-system")) {
@@ -347,11 +350,12 @@
       html = '<div class="dl-buttons">' + link(list[0], "dl-main", icon(OS_ICONS[list[0].os] || "download") +
         "<span><b>" + escapeHtml((ui.downloadFor || "Scarica per") + " " + (list[0].os === "macOS" ? "Mac" : list[0].os)) + "</b>" +
         escapeHtml(first.name + (first.format ? " · " + first.format : "")) + "</span>");
+      html += guideButton + '</div><p class="dl-more">' + version;
       // Il browser non dice quale processore ha il Mac: si propongono entrambi.
       if (list[0].os === "macOS") list.slice(1).forEach(function (d) {
-        html += link(d, "dl-alt", "<span><b>Mac</b>" + escapeHtml(splitLabel(d).name) + "</span>");
+        html += link(d, "dl-text", escapeHtml((ui.downloadFor || "Scarica per") + " Mac " + splitLabel(d).name));
       });
-      html += '</div><p class="dl-more">' + version + '<a href="#tutti">' + escapeHtml(ui.otherFormats || "") + "</a></p>";
+      html += '<a href="#tutti">' + escapeHtml(ui.otherFormats || "") + "</a></p>";
     } else {
       var order = [];
       list.forEach(function (d) { if (order.indexOf(d.os) === -1) order.push(d.os); });
@@ -362,7 +366,7 @@
           if (d.os !== os) return;
           var l = splitLabel(d);
           html += link(d, "dl-row", '<span class="dl-label"><b>' + escapeHtml(l.name) + "</b>" + (l.format ? " " + escapeHtml(l.format) : "") +
-            '</span><span class="dl-go">' + icon("download") + '<span class="sr">' + escapeHtml(ui.download || "Scarica") + "</span></span>");
+            '</span><span class="dl-go">' + icon(isStore(d) ? "external" : "download") + '<span class="sr">' + escapeHtml(ui.download || "Scarica") + "</span></span>");
         });
         html += "</section>";
       });
@@ -371,7 +375,7 @@
     box.innerHTML = html;
     var versionEl = box.querySelector("[data-version]");
     function showVersion(v) { versionEl.textContent = v ? (ui.version || "Versione") + " " + v : ""; }
-    if (direct) { showVersion(cfg.version); return; }
+    if (direct) { showVersion(list.every(isStore) ? "" : cfg.version); return; }
     if (!window.fetch) { versionEl.textContent = ""; return; }
     fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

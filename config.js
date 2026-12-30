@@ -35,7 +35,8 @@ window.GUIDE_CONFIG = {
   filePrefix: "clantodesk",
 
   // Download mostrati nella pagina «Installazione». `match` è la fine del nome
-  // del file dopo la versione; si possono togliere le piattaforme non pubblicate.
+  // del file dopo la versione, `url` un indirizzo fisso (es. uno store); si possono
+  // togliere le piattaforme non pubblicate.
   downloads: [
     { id: "windows-exe", os: "Windows", label: "Windows (64 bit) — .exe", match: "x86_64.exe" },
     { id: "windows-msi", os: "Windows", label: "Windows (64 bit) — .msi per la distribuzione", match: "x86_64.msi" },
@@ -43,7 +44,7 @@ window.GUIDE_CONFIG = {
     { id: "macos-intel", os: "macOS", label: "macOS Intel", match: "x86_64.dmg" },
     { id: "linux-deb", os: "Linux", label: "Linux .deb (Debian, Ubuntu)", match: "x86_64.deb" },
     { id: "linux-rpm", os: "Linux", label: "Linux .rpm (Fedora, RHEL)", match: "x86_64.rpm" },
-    { id: "android", os: "Android", label: "Android — APK universale", match: "universal.apk" }
+    { id: "android", os: "Android", label: "Android — Google Play", url: "https://play.google.com/store/apps/details?id=it.clanto.clantodesk" }
   ],
 
   // Sito dell'azienda.
