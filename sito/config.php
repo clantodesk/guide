@@ -23,5 +23,5 @@ return [
     'privacyUrl'   => 'https://supporto.clanto.it/documentazione/privacy-clantodesk/',
 
     // Colore di link e pulsanti.
-    'accentColor'  => '#0074c8',
+    'accentColor'  => '#1456f0',
 ];

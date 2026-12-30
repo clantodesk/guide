@@ -65,5 +65,5 @@ window.GUIDE_CONFIG = {
   language: "it",
 
   // Colore principale della guida (pulsanti, link, evidenziazioni).
-  accentColor: "#0074c8"
+  accentColor: "#1456f0"
 };

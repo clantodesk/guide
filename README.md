@@ -89,7 +89,7 @@ config.js            unico file da personalizzare
 index.html           apre la guida nella lingua di config.js
 it/                  pagine in italiano
   strings.js         testi fissi e menu laterale
-assets/fonts/        Roboto (licenza SIL OFL), servito dal sito e mai da Google
+assets/fonts/        DM Sans, Outfit e JetBrains Mono (licenza SIL OFL), serviti dal sito
 assets/css/          guide.css (impaginazione), mock.css (finestre dell'app)
 assets/js/guide.js   applica config.js, menu, indice, download, tema
 sito/                pagina di download e guida di ClantoDesk, da caricare su clanto.it

@@ -23,5 +23,5 @@ return [
     'privacyUrl'   => '',
 
     // Colore di link e pulsanti.
-    'accentColor'  => '#0071ff',
+    'accentColor'  => '#1456f0',
 ];
