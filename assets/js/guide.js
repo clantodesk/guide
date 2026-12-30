@@ -61,6 +61,8 @@
     year: String(new Date().getFullYear()),
     root: root
   };
+  // data-if="linux": le istruzioni compaiono solo se il programma esiste per Linux.
+  values.linux = (cfg.downloads || []).some(function (d) { return d.os === "Linux"; }) ? "Linux" : "";
   values.emailUrl = values.email ? "mailto:" + values.email : "";
   values.phoneUrl = values.phone ? "tel:" + values.phone.replace(/[^\d+]/g, "") : "";
 

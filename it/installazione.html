@@ -74,6 +74,7 @@
   <p>Dopo aver concesso un permesso, macOS può chiedere di riaprire l'app. Se lo schermo resta nero per chi ti assiste, controlla che {{name}} sia attivo in <strong>Registrazione schermo</strong>.</p>
 </div>
 
+<div data-if="linux">
 <h2 id="linux">Linux</h2>
 <p>Installa il pacchetto adatto alla tua distribuzione:</p>
 <pre><code># Debian, Ubuntu e derivate
@@ -82,6 +83,8 @@ sudo apt install ./{{filePrefix}}-<em>versione</em>-x86_64.deb
 # Fedora, RHEL e derivate
 sudo dnf install ./{{filePrefix}}-<em>versione</em>-x86_64.rpm</code></pre>
 <p>Il pacchetto installa il servizio di sistema. Con le sessioni grafiche <strong>Wayland</strong>, la condivisione dello schermo richiede una conferma a ogni sessione; per l'accesso non presidiato (senza nessuno davanti al PC) usa una sessione X11. Le guide dettagliate sono su <a href="{{supportUrl}}">{{supportUrl}}</a>.</p>
+
+</div>
 
 <h2 id="mobile">Android e iOS</h2>
 <p>Su telefoni e tablet {{name}} si usa soprattutto per collegarsi ai computer; su Android il telefono può anche essere assistito. Installazione e permessi sono spiegati in <a href="dispositivi-mobili.html">Telefoni e tablet</a>. Per sapere da dove scaricare l'app per il tuo dispositivo, segui le indicazioni di {{companyShort}}.</p>
