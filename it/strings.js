@@ -33,7 +33,6 @@ window.GUIDE_STRINGS = {
       title: "Per iniziare",
       pages: [
         { file: "index.html", title: "Benvenuto" },
-        { file: "scarica.html", title: "Scarica", keys: "download windows macos linux" },
         { file: "installazione.html", title: "Download e installazione", keys: "windows macos linux android ios msi dmg permessi" },
         { file: "primi-passi.html", title: "La finestra principale", keys: "id password stato server pronto" }
       ]
