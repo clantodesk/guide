@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarica {{name}}</title>
+<meta name="description" content="Guida completa all'uso di {{name}}: assistenza remota, trasferimento file, forwarding, sicurezza e amministrazione.">
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article data-landing>
+
+<div class="hero">
+  <img data-src="{{logo}}" alt="Logo di {{name}}">
+  <div>
+    <h1>Scarica {{name}}</h1>
+    <p class="lead">Il programma di {{companyShort}} per assistere e controllare un computer a distanza.</p>
+  </div>
+</div>
+
+<div data-downloads data-for-system class="downloads"></div>
+
+<p>Il programma è firmato digitalmente. Scaricalo solo da questa pagina o dai link forniti da {{companyShort}}.</p>
+
+<h2 id="assistenza">Devi ricevere assistenza?</h2>
+<ol class="steps">
+  <li>Scarica {{name}} e aprilo: su Windows funziona anche senza installarlo.</li>
+  <li>Comunica al tecnico l'<strong>ID</strong> e la <strong>password monouso</strong> che vedi nella finestra.</li>
+  <li>Se compare una richiesta di accesso, controlla il nome del tecnico e fai clic su <span class="ui">Accetta</span>.</li>
+</ol>
+<div class="note"><p>Comunica ID e password solo a chi hai contattato tu. Nessuna banca o azienda seria te li chiede con una telefonata inattesa.</p></div>
+<p><a href="{{supportUrl}}" data-if="supportUrl">Contatta l'assistenza di {{companyShort}}</a></p>
+
+<h2 id="tutti">Tutti i download</h2>
+<div data-downloads class="downloads"></div>
+<p>Per l'installazione passo per passo vedi <a href="installazione.html">Download e installazione</a>. Per assistere un computer dal telefono usa l'app {{mobileName}}: vedi <a href="dispositivi-mobili.html">Telefoni e tablet</a>.</p>
+
+<h2 id="guida">Guida</h2>
+<div class="cards">
+  <a class="card" href="installazione.html"><h3><i data-icon="download"></i> Installazione</h3><p>I passaggi e i permessi da concedere su ogni sistema.</p></a>
+  <a class="card" href="primi-passi.html"><h3><i data-icon="home"></i> La finestra principale</h3><p>Il tuo ID, la password e lo stato della connessione.</p></a>
+  <a class="card" href="ricevere-assistenza.html"><h3><i data-icon="users"></i> Ricevere assistenza</h3><p>Cosa vedi quando un tecnico si collega a te.</p></a>
+  <a class="card" href="connettersi.html"><h3><i data-icon="monitor"></i> Assistere un dispositivo</h3><p>Collegarsi a un altro computer e lavorarci sopra.</p></a>
+  <a class="card" href="risoluzione-problemi.html"><h3><i data-icon="help"></i> Risoluzione dei problemi</h3><p>Messaggi di errore e soluzioni.</p></a>
+  <a class="card" href="index.html"><h3><i data-icon="list"></i> Tutta la guida</h3><p>Tutte le funzioni, spiegate con le schermate.</p></a>
+</div>
+
+</article>
+</body>
+</html>

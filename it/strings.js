@@ -20,6 +20,7 @@ window.GUIDE_STRINGS = {
     checking: "Ricerca dell'ultima versione…",
     latestVersion: "Ultima versione:",
     downloadFallback: "Non è stato possibile leggere l'elenco dei file. Tutti i download sono qui:",
+    otherSystem: "Il programma va scaricato sul computer da usare. Qui sotto trovi tutti i download disponibili.",
     noDownloads: "I link di download non sono configurati.",
     credit: "{{name}} è basato sul progetto open source RustDesk."
   },
@@ -28,6 +29,7 @@ window.GUIDE_STRINGS = {
       title: "Per iniziare",
       pages: [
         { file: "index.html", title: "Benvenuto" },
+        { file: "scarica.html", title: "Scarica", keys: "download windows macos linux" },
         { file: "installazione.html", title: "Download e installazione", keys: "windows macos linux android ios msi dmg permessi" },
         { file: "primi-passi.html", title: "La finestra principale", keys: "id password stato server pronto" }
       ]

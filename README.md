@@ -39,6 +39,36 @@ Nelle pagine i valori si scrivono come `{{name}}`, `{{companyShort}}`,
 `{{supportUrl}}` e così via; `assets/js/guide.js` li sostituisce all'apertura.
 Usare solo dati pubblici: niente password, token o dati personali.
 
+## Partner: download e guida con due file PHP
+
+I due file sono già configurati nella cartella `sito/` della repo di ogni partner
+(`clantodesk/<partner>`), che li scarica e li pubblica sul proprio sito: `index.php`, da non
+modificare, e `config.php` con i suoi dati. Il modello è in [`partner/`](partner): se cambia
+`index.php` va ricopiato in ogni `sito/` e i partner devono caricarlo di nuovo.
+
+La pagina iniziale è quella di download (`it/scarica.html`): propone il file per il sistema di
+chi legge e porta alla guida. Il resto arriva da questa repo: il server del partner la scarica
+al massimo ogni 10 minuti e la tiene in cache, quindi dopo un push su `main` tutte le guide si
+aggiornano da sole.
+
+- **Privacy:** il browser di chi legge contatta solo il sito del partner, mai GitHub (lo
+  impone la Content-Security-Policy). I download partono da `clanto.it` solo al clic.
+- **Se GitHub non risponde** resta online l'ultima copia scaricata.
+- **Requisiti del sito:** HTTPS, PHP 7.4 o successivo con l'estensione `zip`, connessioni
+  in uscita verso `codeload.github.com`, `raw.githubusercontent.com` e `clanto.it`, cartella
+  scrivibile dal server web (`index.php` crea `cache/`).
+- **Requisiti di questa repo:** pubblica, con nome e branch `main` invariati. GitHub Pages
+  non serve.
+- **Logo:** se `logo` è vuoto si usa `icons/icon.png` della repo del partner.
+- **Versione e download:** sono quelli di `clantodesk.php` su `clanto.it`. L'API non va
+  copiata sui siti dei partner: il programma chiama solo l'indirizzo di `clanto.it`, fissato
+  nella build.
+- **Link:** le pagine si aprono con `?p=<nome>`, per esempio `?p=connettersi#link`.
+- **Sicurezza:** chi può scrivere su `main` cambia testi e JavaScript dei siti dei partner.
+  Proteggere il branch e usare la 2FA. Dalla repo non viene mai eseguito PHP.
+
+Chi non ha PHP può copiare l'intera cartella, come sotto, ma deve aggiornarla a mano.
+
 ## Pubblicare
 
 - **GitHub Pages:** nel repo, *Settings → Pages → Deploy from a branch*, cartella
@@ -57,6 +87,7 @@ it/                  pagine in italiano
   strings.js         testi fissi e menu laterale
 assets/css/          guide.css (impaginazione), mock.css (finestre dell'app)
 assets/js/guide.js   applica config.js, menu, indice, download, tema
+partner/             modello dei due file nelle repo dei partner (sito/)
 assets/img/logo.png  logo predefinito
 ```
 

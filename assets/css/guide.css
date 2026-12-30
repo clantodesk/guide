@@ -235,3 +235,11 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   .layout { display: block; }
   html:not(.ready) body { visibility: visible; }
 }
+
+/* Pagina di download: una colonna sola, senza menu laterale. */
+.layout.landing { grid-template-columns: minmax(0, 1fr); }
+.landing .content { width: 100%; max-width: 956px; margin: 0 auto; box-sizing: border-box; }
+.downloads[data-for-system] .dl { background: var(--accent); border-color: var(--accent); padding-top: 16px; padding-bottom: 16px; }
+.downloads[data-for-system] .dl span { color: #fff; }
+.downloads:not([data-for-system]) .dl-version { display: none; }
+article:not([data-landing]) .downloads .dl-version { display: block; }

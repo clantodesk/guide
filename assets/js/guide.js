@@ -13,7 +13,18 @@
   var root = (document.documentElement.getAttribute("data-root") || ".").replace(/\/$/, "");
 
   function isAbsolute(url) { return /^(https?:)?\/\//i.test(url) || /^data:/i.test(url); }
-  function fromRoot(path) { return isAbsolute(path) ? path : root + "/" + path.replace(/^\.?\//, ""); }
+  // Guida servita da partner/index.php: i percorsi di config.js sono già pronti
+  // e i link tra le pagine diventano ?p=<nome>.
+  var servedPage = document.documentElement.getAttribute("data-page");
+  function fromRoot(path) { return isAbsolute(path) || servedPage ? path : root + "/" + path.replace(/^\.?\//, ""); }
+  function linkPages(node) {
+    if (!servedPage) return;
+    var links = node.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var m = /^([a-z0-9-]+)\.html(#.*)?$/.exec(links[i].getAttribute("href"));
+      if (m) links[i].setAttribute("href", "?p=" + m[1] + (m[2] || ""));
+    }
+  }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -173,7 +184,7 @@
   (str.nav || []).forEach(function (group) {
     (group.pages || []).forEach(function (p) { pages.push({ file: p.file, title: p.title, group: group.title }); });
   });
-  var here = (location.pathname.split("/").pop() || "index.html").replace(/[?#].*$/, "");
+  var here = servedPage ? servedPage + ".html" : (location.pathname.split("/").pop() || "index.html").replace(/[?#].*$/, "");
   var hereIndex = -1;
   for (var pi = 0; pi < pages.length; pi++) if (pages[pi].file === here) hereIndex = pi;
 
@@ -186,7 +197,7 @@
       " <small>" + escapeHtml(ui.guide || "Guida") + "</small></span></a>" +
       '<span class="header-spacer"></span>' +
       (values.supportUrl ? '<a class="header-link" href="' + escapeHtml(values.supportUrl) + '">' + escapeHtml(ui.support || "Assistenza") + "</a>" : "") +
-      (values.releasesUrl ? '<a class="header-link" href="installazione.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
+      ((cfg.downloads || []).length ? '<a class="header-link" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
       '<button class="icon-btn theme-btn" type="button" aria-label="' + escapeHtml(ui.theme || "Tema") + '"></button>';
     var themeBtn = h.querySelector(".theme-btn");
     function paintThemeBtn() { themeBtn.innerHTML = icon(currentDark() ? "sun" : "moon"); }
@@ -197,7 +208,8 @@
       storage("set", "guide-theme", next);
       paintThemeBtn();
     });
-    h.querySelector(".menu-btn").addEventListener("click", function () {
+    if (document.querySelector("article[data-landing]")) h.querySelector(".menu-btn").remove();
+    else h.querySelector(".menu-btn").addEventListener("click", function () {
       document.body.classList.toggle("nav-open");
     });
     return h;
@@ -287,20 +299,44 @@
 
   // Link di download: cerca i file dell'ultima release su GitHub; se l'API non
   // risponde (limite di richieste, rete) porta alla pagina della release.
+  // Con `url` in ogni voce e `version` in config.js non si contatta GitHub.
+  function currentSystem() {
+    var ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) return "iOS";
+    if (/Windows/.test(ua)) return "Windows";
+    if (/Mac/.test(ua)) return "macOS";
+    return /Linux|X11/.test(ua) ? "Linux" : "";
+  }
+  // Con data-for-system mostra solo i file per il sistema di chi legge.
   function buildDownloads(box) {
     var list = Array.isArray(cfg.downloads) ? cfg.downloads : [];
-    if (!values.releasesUrl || !list.length) {
+    if (box.hasAttribute("data-for-system")) {
+      var os = currentSystem();
+      list = list.filter(function (d) { return d.os === os; });
+      if (os === "Windows") list = list.slice(0, 1);
+      if (!list.length) {
+        box.innerHTML = "<p>" + escapeHtml(fill(ui.otherSystem || "")) + "</p>";
+        return;
+      }
+    }
+    var direct = list.length > 0 && list.every(function (d) { return safeUrl(d.url); });
+    if (!list.length || (!direct && !values.releasesUrl)) {
       box.innerHTML = "<p>" + escapeHtml(ui.noDownloads || "") + "</p>";
       return;
     }
     var html = '<p class="dl-version" data-version>' + escapeHtml(ui.checking || "") + "</p>";
     list.forEach(function (d) {
-      html += '<a class="dl" data-match="' + escapeHtml(d.match) + '" href="' + escapeHtml(values.releasesUrl) + '">' +
+      html += '<a class="dl" data-match="' + escapeHtml(d.match) + '" href="' + escapeHtml(direct ? d.url : values.releasesUrl) + '">' +
         '<span class="dl-os">' + escapeHtml(d.os || "") + '</span><span class="dl-label">' + escapeHtml(d.label || d.match) +
         '</span><span class="dl-go">' + icon("download") + " " + escapeHtml(ui.download || "Scarica") + "</span></a>";
     });
     box.innerHTML = html;
     var versionEl = box.querySelector("[data-version]");
+    if (direct) {
+      versionEl.textContent = cfg.version ? (ui.latestVersion || "Ultima versione:") + " " + cfg.version : "";
+      return;
+    }
     if (!window.fetch) { versionEl.textContent = ""; return; }
     fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -346,19 +382,21 @@
     for (var d = 0; d < dl.length; d++) buildDownloads(dl[d]);
 
     var layout = document.createElement("div");
-    layout.className = "layout";
+    var landing = article.hasAttribute("data-landing");
+    layout.className = landing ? "layout landing" : "layout";
     var main = document.createElement("main");
     main.className = "content";
     article.parentNode.insertBefore(layout, article);
     main.appendChild(article);
-    var pager = buildPager();
+    var pager = landing ? null : buildPager();
     if (pager) article.appendChild(pager);
-    layout.appendChild(buildSidebar());
+    if (!landing) layout.appendChild(buildSidebar());
     layout.appendChild(main);
-    var toc = buildToc(article);
+    var toc = landing ? null : buildToc(article);
     if (toc) layout.appendChild(toc);
     document.body.insertBefore(buildHeader(), layout);
     document.body.appendChild(buildFooter());
+    linkPages(document.body);
 
     main.addEventListener("click", function () { document.body.classList.remove("nav-open"); });
     document.documentElement.classList.add("ready");
