@@ -1,7 +1,7 @@
 /*
  * Testi fissi della guida in italiano e menu laterale. Per una nuova lingua:
  * copiare la cartella it/ (es. in en/), tradurre questo file e le pagine.
- * `keys` aggiunge parole di ricerca al filtro del menu.
+ * `keys` aggiunge parole con cui la ricerca trova la pagina.
  */
 window.GUIDE_STRINGS = {
   ui: {
@@ -10,7 +10,8 @@ window.GUIDE_STRINGS = {
     commands: "Comandi",
     themeShort: "Tema",
     privacyShort: "Privacy",
-    filter: "Cerca nel menu…",
+    filter: "Cerca nella guida…",
+    noResults: "Nessuna sezione trovata",
     onThisPage: "In questa pagina",
     prev: "Precedente",
     next: "Successiva",

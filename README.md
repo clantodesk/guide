@@ -13,8 +13,16 @@ marchio. Un push su `main` aggiorna **tutti i siti** da solo, in circa 10 minuti
 | Pagina di download | `it/scarica.html` |
 | Pagine della guida | `it/*.html` |
 | Menu laterale e testi fissi | `it/strings.js` |
+| Frasi trovate dalla ricerca | `assets/js/ricerca-it.js`, creato dallo script qui sotto |
 | Grafica | `assets/css/` |
 | Link alla licenza e al codice sorgente | `SOURCE_URL` in `assets/js/guide.js` |
+
+Dopo ogni modifica ai testi delle pagine o al menu va ricreato l'indice della ricerca (Python 3),
+da includere nello stesso commit:
+
+```
+python strumenti/indice-ricerca.py
+```
 
 Nelle pagine i dati del sito si scrivono come `{{name}}`, `{{companyShort}}`, `{{supportUrl}}` e
 così via: `assets/js/guide.js` li sostituisce all'apertura. Usare solo dati pubblici: niente
@@ -65,6 +73,8 @@ it/                  pagine in italiano
   scarica.html       pagina di download, quella iniziale dei siti
   strings.js         testi fissi e menu laterale
 assets/js/guide.js   dati del sito, menu, indice, download, piè di pagina, tema
+assets/js/ricerca-it.js  frasi per la ricerca (file generato)
+strumenti/           script che crea l'indice della ricerca
 assets/css/          guide.css (impaginazione), mock.css (finestre dell'app)
 assets/fonts/        DM Sans, Outfit e JetBrains Mono (licenza SIL OFL)
 assets/img/          logo di ClantoDesk e delle app mobili
@@ -99,7 +109,8 @@ risponde, i link portano alla pagina della release.
 ## Aggiungere una lingua
 
 1. Copiare `it/` in una nuova cartella (es. `en/`).
-2. Tradurre `strings.js` e le pagine, cambiando `lang="it"` in `<html>`.
+2. Tradurre `strings.js` e le pagine, cambiando `lang="it"` in `<html>`, e creare l'indice
+   della ricerca con `python strumenti/indice-ricerca.py en`.
 3. Per la copia statica impostare `language: "en"` in `config.js`. `sito/index.php` serve solo
    `it/`: per un'altra lingua va modificato e ricaricato sui server.
 

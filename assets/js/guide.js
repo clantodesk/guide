@@ -225,7 +225,7 @@
   // Pagine in ordine, dal menu definito in strings.js della lingua.
   var pages = [];
   (str.nav || []).forEach(function (group) {
-    (group.pages || []).forEach(function (p) { pages.push({ file: p.file, title: p.title }); });
+    (group.pages || []).forEach(function (p) { pages.push({ file: p.file, title: p.title, keys: p.keys || "" }); });
   });
   var here = servedPage ? servedPage + ".html" : (location.pathname.split("/").pop() || "index.html").replace(/[?#].*$/, "");
   var hereIndex = -1;
@@ -268,7 +268,29 @@
       var current = open && nav.querySelector('[aria-current="page"]');
       var list = nav.querySelector(".nav-list");
       if (current) list.scrollTop = current.offsetTop - list.clientHeight / 2;
+      if (open) pageTop = window.pageYOffset;
+      fitKeyboard();
     }
+    // Con la tastiera aperta il menu occupa solo la parte visibile: la ricerca resta appena sopra i tasti.
+    var pageTop = 0, keyboard = false;
+    function fitKeyboard() {
+      var view = window.visualViewport;
+      if (!view) return;
+      var open = document.body.classList.contains("nav-open") && view.scale < 1.05 &&
+        document.documentElement.clientHeight - view.height > 120;
+      nav.style.top = open ? view.offsetTop + "px" : "";
+      nav.style.height = open ? view.height + "px" : "";
+      nav.style.bottom = open ? "auto" : "";
+      document.body.classList.toggle("keyboard-open", open);
+      // Alla chiusura della tastiera alcuni telefoni lasciano la pagina spostata.
+      if (keyboard && !open) window.scrollTo(0, pageTop);
+      keyboard = open;
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", fitKeyboard);
+      window.visualViewport.addEventListener("scroll", fitKeyboard);
+    }
+    nav.addEventListener("guide-close", function () { toggle(false); });
     toggle(false);
     btn.addEventListener("click", function () { toggle(!document.body.classList.contains("nav-open")); });
     document.addEventListener("keydown", function (e) {
@@ -304,31 +326,152 @@
     nav.className = "sidebar";
     nav.id = "menu";
     nav.setAttribute("aria-label", ui.contents || "Indice");
-    var html = '<input class="nav-filter" type="search" placeholder="' + escapeHtml(ui.filter || "Cerca nel menu") + '"><div class="nav-list">';
+    var html = '<input class="nav-filter" type="search" enterkeyhint="search" autocomplete="off" placeholder="' + escapeHtml(ui.filter || "Cerca nella guida") + '" aria-label="' + escapeHtml(ui.filter || "Cerca nella guida") + '"><div class="nav-list"><div class="nav-results" hidden></div><div class="nav-tree">';
     (str.nav || []).forEach(function (group) {
       html += '<div class="nav-group"><h4>' + escapeHtml(group.title) + "</h4>";
       (group.pages || []).forEach(function (p) {
         html += '<a href="' + escapeHtml(p.file) + '"' + (p.file === here ? ' aria-current="page"' : "") +
-          ' data-keys="' + escapeHtml((p.title + " " + (p.keys || "")).toLowerCase()) + '">' + escapeHtml(p.title) + "</a>";
+          '>' + escapeHtml(p.title) + "</a>";
       });
       html += "</div>";
     });
-    nav.innerHTML = fill(html + "</div>");
-    var filter = nav.querySelector(".nav-filter");
-    filter.addEventListener("input", function () {
-      var q = filter.value.trim().toLowerCase();
-      var groups = nav.querySelectorAll(".nav-group");
-      for (var g = 0; g < groups.length; g++) {
-        var links = groups[g].querySelectorAll("a"), shown = 0;
-        for (var l = 0; l < links.length; l++) {
-          var ok = !q || links[l].getAttribute("data-keys").indexOf(q) !== -1;
-          links[l].style.display = ok ? "" : "none";
-          if (ok) shown++;
-        }
-        groups[g].style.display = shown ? "" : "none";
-      }
-    });
+    nav.innerHTML = fill(html + "</div></div>");
+    bindSearch(nav);
     return nav;
+  }
+
+  // Ricerca nei titoli e nelle frasi. Le frasi sono in assets/js/ricerca-<lingua>.js, creato da
+  // strumenti/indice-ricerca.py e caricato solo quando serve.
+  function fold(text) {
+    return text.split("").map(function (c) {
+      var plain = c === "’" ? "'" : c.normalize("NFD").charAt(0).toLowerCase();
+      return plain.length === 1 ? plain : c;
+    }).join("");
+  }
+  // Posizioni in cui una parola del testo inizia con quella cercata.
+  function findWord(folded, word) {
+    var found = [], at = folded.indexOf(word);
+    while (at !== -1) {
+      if (at === 0 || !/[a-z0-9]/.test(folded.charAt(at - 1))) found.push(at);
+      at = folded.indexOf(word, at + word.length);
+    }
+    return found;
+  }
+  function hasAll(folded, words) {
+    return words.every(function (w) { return findWord(folded, w).length > 0; });
+  }
+  function highlight(text, words) {
+    var folded = fold(text), marks = [];
+    words.forEach(function (w) {
+      findWord(folded, w).forEach(function (at) { marks.push([at, at + w.length]); });
+    });
+    marks.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var from = 0, to = text.length;
+    if (marks.length && to > 170) {
+      if (marks[0][0] > 70) from = text.indexOf(" ", marks[0][0] - 60) + 1;
+      if (from > marks[0][0]) from = marks[0][0];
+      if (to - from > 170) to = Math.max(text.lastIndexOf(" ", from + 160), marks[0][1]);
+    }
+    var html = from ? "…" : "", at = from;
+    marks.forEach(function (m) {
+      if (m[0] < at || m[1] > to) return;
+      html += escapeHtml(text.slice(at, m[0])) + "<mark>" + escapeHtml(text.slice(m[0], m[1])) + "</mark>";
+      at = m[1];
+    });
+    return html + escapeHtml(text.slice(at, to)) + (to < text.length ? "…" : "");
+  }
+  function bindSearch(nav) {
+    var filter = nav.querySelector(".nav-filter");
+    var list = nav.querySelector(".nav-list");
+    var tree = nav.querySelector(".nav-tree");
+    var results = nav.querySelector(".nav-results");
+    var index = null, loading = false, timer = 0;
+
+    function load() {
+      if (index || loading) return;
+      loading = true;
+      var script = document.createElement("script");
+      script.src = fromRoot("assets/js/ricerca-" + (document.documentElement.lang || "it") + ".js");
+      script.onload = script.onerror = function () {
+        loading = false;
+        index = pages.map(function (p) {
+          return ((window.GUIDE_SEARCH || {})[p.file] || []).filter(function (e) {
+            // Niente frasi su dati che questo sito non ha, come l'email.
+            return (!e[2] || values[e[2]]) && (e[1].match(/\w+(?=\}\})/g) || []).every(function (k) { return values[k] !== ""; });
+          })
+            .map(function (e) { var text = fill(e[1]); return { id: e[0], text: text, folded: fold(text) }; });
+        });
+        search();
+      };
+      document.head.appendChild(script);
+    }
+    function search() {
+      var words = fold(filter.value).split(/[^a-z0-9]+/).filter(Boolean);
+      var active = words.length > 0;
+      tree.hidden = active;
+      results.hidden = !active;
+      var html = "";
+      if (active) pages.forEach(function (p, i) {
+        var title = fill(p.title);
+        var phrases = index && words.join("").length > 1 ? index[i].filter(function (e) { return hasAll(e.folded, words); }) : [];
+        if (!phrases.length && !hasAll(fold(title + " " + p.keys), words)) return;
+        html += '<div class="nav-group"><a class="hit-page" href="' + escapeHtml(p.file) + '">' + highlight(title, words) + "</a>";
+        phrases.forEach(function (e) {
+          html += '<a class="hit" href="' + escapeHtml(p.file + (e.id ? "#" + e.id : "")) + '" data-page="' + i + '" data-text="' + escapeHtml(e.text) + '">' +
+            highlight(e.text, words) + "</a>";
+        });
+        html += "</div>";
+      });
+      if (active && !html && index) html = '<p class="nav-none" role="status">' + escapeHtml(ui.noResults || "Nessuna sezione trovata") + "</p>";
+      results.innerHTML = html;
+      linkPages(results);
+      list.scrollTop = 0;
+    }
+    filter.addEventListener("focus", load);
+    filter.addEventListener("input", function () {
+      load();
+      clearTimeout(timer);
+      timer = setTimeout(search, 120);
+    });
+    filter.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && document.body.classList.contains("nav-open")) filter.blur();
+    });
+    results.addEventListener("click", function (e) {
+      var hit = e.target.closest(".hit");
+      if (!hit || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var target = { file: pages[hit.getAttribute("data-page")].file, text: hit.getAttribute("data-text") };
+      if (target.file === here) {
+        e.preventDefault();
+        filter.blur();
+        nav.dispatchEvent(new Event("guide-close"));
+        showPhrase(target.text);
+        return;
+      }
+      try { window.sessionStorage.setItem("guide-find", JSON.stringify(target)); } catch (err) { /* si apre alla sezione */ }
+    });
+  }
+  // Porta alla frase scelta nella ricerca e la evidenzia.
+  function showPhrase(text) {
+    function bare(s) { return s.replace(/[\s\u00a0—]+/g, ""); }
+    var wanted = bare(text), best = null, size = Infinity;
+    var els = document.querySelectorAll("article h2, article h3, article p, article li, article tr, article pre, article .links a, article div");
+    for (var i = 0; i < els.length; i++) {
+      var own = bare(els[i].textContent);
+      if (own.length < size && own.indexOf(wanted) !== -1) { best = els[i]; size = own.length; }
+    }
+    var old = document.querySelector(".found");
+    if (old) old.classList.remove("found");
+    if (!best) return false;
+    best.classList.add("found");
+    best.scrollIntoView({ block: "center" });
+    return true;
+  }
+  function showSavedPhrase() {
+    try {
+      var saved = JSON.parse(window.sessionStorage.getItem("guide-find") || "null");
+      window.sessionStorage.removeItem("guide-find");
+      return !!saved && saved.file === here && showPhrase(saved.text);
+    } catch (e) { return false; }
   }
 
   function buildToc(article) {
@@ -527,7 +670,7 @@
     linkPages(document.body);
 
     document.documentElement.classList.add("ready");
-    if (location.hash) {
+    if (!showSavedPhrase() && location.hash) {
       var target = document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView();
     }
