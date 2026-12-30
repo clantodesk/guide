@@ -21,18 +21,18 @@
 <ol class="steps">
   <li>Apri <span class="ui">Impostazioni → Sicurezza</span> e sblocca le impostazioni.</li>
   <li>Nella sezione <span class="ui">Sicurezza</span> spunta <span class="ui">Usa elenco ID autorizzati</span>: si apre la finestra <span class="ui">ID autorizzati</span>.</li>
-  <li>Aggiungi una riga per ogni ID (o gruppo di ID) con <span class="ui">Aggiungi ID</span>, scegli il profilo e conferma con <span class="ui">OK</span>.</li>
+  <li>Aggiungi una riga per ogni ID (o gruppo di ID) con <span class="ui">Aggiungi ID</span>, scegli il profilo, indica se puoi la <a href="#chiave">chiave del dispositivo</a> del tecnico e conferma con <span class="ui">OK</span>.</li>
 </ol>
 
 <div class="mock">
-  <div class="dialog wide" style="margin:0 auto;width:640px">
+  <div class="dialog wide" style="margin:0 auto;width:760px">
     <h5><i data-icon="users"></i> ID autorizzati</h5>
     <p style="color:var(--m-soft);font-size:12px">Sono supportati i caratteri jolly: '*' corrisponde a un numero qualsiasi di caratteri, '?' a un solo carattere</p>
     <table class="m-table">
-      <tr><th>ID o pattern</th><th>Nome</th><th>Profilo</th><th></th></tr>
-      <tr><td>123456789</td><td>Mario (assistenza {{companyShort}})</td><td><span class="m-select" style="min-width:150px">Controllo completo</span></td><td><i data-icon="trash"></i></td></tr>
-      <tr><td>987654321</td><td>Ufficio contabilità</td><td><span class="m-select" style="min-width:150px">Sola visualizzazione</span></td><td><i data-icon="trash"></i></td></tr>
-      <tr><td>55500*</td><td>Tecnici sede</td><td><span class="m-select" style="min-width:150px">Profilo personalizzato</span> <span class="m-btn small">Modifica</span></td><td><i data-icon="trash"></i></td></tr>
+      <tr><th>ID o pattern</th><th>Nome</th><th>Profilo</th><th>Chiave del dispositivo</th><th></th></tr>
+      <tr><td>123456789</td><td>Mario Rossi</td><td><span class="m-select" style="min-width:0">Controllo completo</span></td><td>uX3k…Q9aT</td><td><i data-icon="trash"></i></td></tr>
+      <tr><td>987654321</td><td>Ufficio contabilità</td><td><span class="m-select" style="min-width:0">Sola visualizzazione</span></td><td></td><td><i data-icon="trash"></i></td></tr>
+      <tr><td>55500*</td><td>Tecnici sede</td><td><span class="m-select" style="min-width:0">Profilo personalizzato</span></td><td></td><td style="white-space:nowrap"><i data-icon="shield" class="warn-icon"></i> <span class="m-btn small">Modifica</span> <i data-icon="trash"></i></td></tr>
     </table>
     <p style="margin-top:10px"><span class="m-btn small"><i data-icon="plus"></i>Aggiungi ID</span></p>
     <div class="actions"><span class="m-btn">Annulla</span><span class="m-btn primary">OK</span></div>
@@ -57,8 +57,15 @@
   </ul>
 </div>
 
+<h2 id="chiave">Legare un ID al dispositivo del tecnico</h2>
+<p>L'ID è dichiarato da chi si collega: senza altri controlli, chi lo imita ottiene lo stesso profilo. Per evitarlo scrivi nella riga la <span class="ui">Chiave del dispositivo</span> del tecnico, che la legge in <a href="sicurezza-uscita.html">Sicurezza in uscita</a> o con <code>clantodesk --device-key</code>.</p>
+<ul>
+  <li>Con la chiave, il profilo vale solo se il computer del tecnico dimostra di possederla. Altrimenti si applica <span class="ui">Sola visualizzazione</span>.</li>
+  <li>Senza chiave la riga funziona come prima. Un simbolo di avviso segnala le righe che danno più della sola visualizzazione.</li>
+</ul>
+
 <div class="warn">
-  <p>L'ID è dichiarato da chi si collega: l'elenco riduce chi può provare ad accedere, ma <strong>non sostituisce la password o la 2FA</strong>.</p>
+  <p>L'elenco riduce chi può provare ad accedere, ma <strong>non sostituisce la password o la 2FA</strong>.</p>
 </div>
 
 <h2 id="report">Nel report</h2>

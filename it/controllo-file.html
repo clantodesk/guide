@@ -59,7 +59,7 @@
 <p><span class="ui">Direzione trasferimento file</span>: <span class="ui">Entrambe le direzioni</span>, <span class="ui">Solo verso questo dispositivo</span>, <span class="ui">Solo da questo dispositivo</span> o <span class="ui">Nessun trasferimento file</span>. Vale anche per il copia e incolla di file.</p>
 
 <h2 id="estensioni">Estensioni bloccate</h2>
-<p>In <span class="ui">Estensioni file bloccate</span> scrivi le estensioni separate da virgole, senza punto (per esempio <code>exe, bat, ps1</code>). I file con quelle estensioni vengono rifiutati prima ancora di essere creati. Il controllo ignora maiuscole e trucchi come <code>fattura.pdf.exe</code> o <code>file.exe.</code>.</p>
+<p>In <span class="ui">Estensioni file bloccate</span> scrivi le estensioni separate da virgole, senza punto (per esempio <code>exe, bat, ps1</code>). I file con quelle estensioni vengono rifiutati prima ancora di essere creati. Il blocco vale in entrambe le direzioni, quindi anche per i file che il tecnico prende da questo PC, e nel copia e incolla di file. Rinominare un file non permette di aggirarlo. Il controllo ignora maiuscole e trucchi come <code>fattura.pdf.exe</code> o <code>file.exe.</code>.</p>
 
 <h2 id="report">Nel report e nell'audit</h2>
 <p>Per ogni file ricevuto il <a href="report-sessioni.html">report sessioni</a> mostra l'esito: <span class="ui">Antimalware: pulito</span>, <span class="ui">Antimalware: malware rilevato</span>, <span class="ui">Antimalware: non scansionato</span> o <span class="ui">Bloccato dalla policy</span>. Gli stessi eventi vanno all'<a href="audit-siem.html">audit</a>.</p>

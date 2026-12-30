@@ -24,6 +24,7 @@
   <tr><td><code>--get-id</code></td><td>Stampa l'ID del dispositivo.</td></tr>
   <tr><td><code>--password &lt;password&gt;</code></td><td>Imposta la password permanente.</td></tr>
   <tr><td><code>--option &lt;chiave&gt; [valore]</code></td><td>Legge o scrive un'opzione (elenco sotto).</td></tr>
+  <tr><td><code>--import-config &lt;file&gt;</code></td><td>Importa una configurazione alla prima installazione. Solo da amministratore; non sostituisce quella di un PC che ha già un ID.</td></tr>
   <tr><td><code>--version</code></td><td>Stampa la versione.</td></tr>
   <tr><td><code>--silent-install</code></td><td>Installa senza finestre (Windows).</td></tr>
   <tr><td><code>--uninstall [--purge | --keep-config] [--remove-rustdesk]</code></td><td>Disinstalla: vedi <a href="disinstallazione.html">Disinstallazione</a>.</td></tr>
@@ -104,7 +105,7 @@
   <tr><td><code>clanto-privacy-prompt</code></td><td><code>Y</code>, <code>N</code> (attivo)</td><td>PrivacyPrompt</td></tr>
   <tr><td><code>allow-auto-update</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>)</td><td>AutoUpdate</td></tr>
   <tr><td><code>clanto-share-device-identity</code></td><td><code>Y</code>, <code>N</code> (<code>N</code>: nome PC e utente non inviati al server di gestione)</td><td>ShareDeviceIdentity</td></tr>
-  <tr><td><code>clanto-lock-settings</code></td><td><code>Y</code> (solo da GPO)</td><td>LockSettings</td></tr>
+  <tr><td><code>clanto-lock-settings</code></td><td><code>Y</code> (solo da GPO, MDM o <code>policy.json</code>)</td><td>LockSettings</td></tr>
 </table>
 
 <h3>Predefiniti del PC assistito</h3>
@@ -116,6 +117,7 @@
   <tr><td><code>enable-tunnel</code></td><td><code>N</code></td></tr>
   <tr><td><code>enable-remote-restart</code></td><td><code>N</code></td></tr>
   <tr><td><code>enable-terminal</code></td><td><code>N</code></td></tr>
+  <tr><td><code>enable-camera</code></td><td><code>N</code> (visualizzazione della webcam)</td></tr>
 </table>
 
 <h2 id="esempi">Esempi</h2>

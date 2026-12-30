@@ -55,11 +55,11 @@
 <h2 id="schede">Le schede</h2>
 <table>
   <tr><th>Scheda</th><th>Contenuto</th></tr>
-  <tr><td><span class="ui">Generale</span></td><td>Avvio e arresto del servizio, tema (<span class="ui">Chiaro</span>, <span class="ui">Scuro</span>, <span class="ui">Sistema</span>), lingua, codec hardware, microfono, <strong>registrazione</strong> automatica delle sessioni e cartella dei video, e la sezione <span class="ui">Altro</span> con <span class="ui">Aggiornamento automatico</span>, rendering e opzioni di connessione.</td></tr>
+  <tr><td><span class="ui">Generale</span></td><td>Avvio e arresto del servizio, tema (<span class="ui">Chiaro</span>, <span class="ui">Scuro</span>, <span class="ui">Sistema</span>), lingua, codec hardware, microfono, <strong>registrazione</strong> automatica delle sessioni e cartella dei video, e la sezione <span class="ui">Altro</span> con <span class="ui">Aggiornamento automatico</span>, rendering e opzioni di connessione. In fondo, le <a href="tastiera-mouse.html#scorciatoie">scorciatoie da tastiera</a>.</td></tr>
   <tr><td><span class="ui">Sicurezza</span></td><td>Tutto ciò che riguarda chi può collegarsi a questo PC e cosa può fare: <a href="password-accesso.html">permessi e password</a>, <a href="autenticazione-2fa.html">2FA</a>, <a href="audit-siem.html">Audit</a>, <a href="permessi-id.html">ID autorizzati</a>, <a href="sicurezza-ingresso.html">Sicurezza in ingresso</a>, <a href="sicurezza-uscita.html">Sicurezza in uscita</a>, <a href="forwarding-rete.html">Forwarding</a>.</td></tr>
   <tr><td><span class="ui">Report sessioni</span></td><td>Lo <a href="report-sessioni.html">storico delle connessioni</a> ricevute.</td></tr>
   <tr><td><span class="ui">Rete</span></td><td>Proxy e opzioni di connessione. I server di {{companyShort}} sono fissati e non modificabili.</td></tr>
-  <tr><td><span class="ui">Visualizzazione</span></td><td>Le impostazioni predefinite delle sessioni che apri: scala, qualità, codec e <span class="ui">Altre opzioni predefinite</span>, compresa la proposta della modalità privacy a inizio sessione.</td></tr>
+  <tr><td><span class="ui">Visualizzazione</span></td><td>Le impostazioni predefinite delle sessioni che apri: scala, qualità, codec, <span class="ui">Modo tastiera</span> e <span class="ui">Altre opzioni predefinite</span>, compresa la proposta della modalità privacy a inizio sessione.</td></tr>
   <tr><td><span class="ui">Account</span></td><td>Accesso all'account, quando disponibile.</td></tr>
   <tr><td><span class="ui">Stampante</span></td><td>Installazione della stampante virtuale e gestione delle stampe ricevute da remoto (solo Windows).</td></tr>
   <tr><td><span class="ui">Info programma</span></td><td>Versione, data di build, <strong>Impronta di sicurezza</strong> e ID di questo dispositivo, link all'informativa privacy, al sito e all'assistenza.</td></tr>
@@ -81,7 +81,7 @@
 <h2 id="predefiniti">Impostazioni predefinite più sicure</h2>
 <p>Rispetto a RustDesk, {{name}} parte con impostazioni più prudenti. Puoi sempre cambiarle; un valore che scegli tu prevale sul predefinito.</p>
 <ul>
-  <li><strong>Su questo PC, quando ti assistono:</strong> chiusura delle sessioni inattive dopo 10 minuti; rilevamento nella rete locale, tunnel TCP, riavvio remoto e terminale disattivati.</li>
+  <li><strong>Su questo PC, quando ti assistono:</strong> chiusura delle sessioni inattive dopo 10 minuti; rilevamento nella rete locale, tunnel TCP, riavvio remoto, terminale e visualizzazione della webcam disattivati.</li>
   <li><strong>Sui dispositivi a cui ti colleghi per la prima volta:</strong> scala adattiva, appunti e audio disattivati, copia e incolla di file non consentito, cursore remoto visibile.</li>
 </ul>
 
@@ -90,7 +90,7 @@
 
 <h2 id="quando">Quando valgono le modifiche</h2>
 <ul>
-  <li>Quasi tutte le impostazioni di sicurezza valgono <strong>dalla connessione successiva</strong>; le sessioni già aperte mantengono le regole con cui sono entrate.</li>
+  <li>Quasi tutte le impostazioni di sicurezza valgono <strong>dalla connessione successiva</strong>; le sessioni già aperte mantengono le regole con cui sono entrate. Fanno eccezione le <a href="sicurezza-ingresso.html#fasce-orarie">fasce orarie</a>: alla fine della fascia le sessioni aperte si chiudono.</li>
   <li>Le impostazioni imposte dall'amministratore valgono dopo il riavvio del servizio o del PC.</li>
 </ul>
 </article>

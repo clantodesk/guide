@@ -43,7 +43,7 @@
 </div>
 <ol class="pin-legend">
   <li><b>1</b><span>Il pallino di <strong>integrità</strong>: verde <span class="ui">Integrità verificata</span>, rosso <span class="ui">Record alterato o record mancanti</span>, grigio per i record delle versioni precedenti.</span></li>
-  <li><b>2</b><span><span class="ui">Esporta CSV</span> salva le righe filtrate, per esempio da allegare a un ticket o a un audit.</span></li>
+  <li><b>2</b><span><span class="ui">Esporta CSV</span> salva le righe filtrate, per esempio da allegare a un ticket o a un audit. I testi che un foglio di calcolo leggerebbe come formule vengono esportati come semplice testo.</span></li>
 </ol>
 
 <h2 id="filtri">Filtri e ricerca</h2>
@@ -60,7 +60,7 @@
 <h2 id="integrita">Integrità del registro</h2>
 <p>Ogni record è collegato al precedente con un'impronta crittografica (SHA-256). Se qualcuno modifica, toglie o sposta un record, la catena si rompe e da quel punto i pallini diventano rossi.</p>
 <div class="note">
-  <p>Un amministratore del PC potrebbe riscrivere l'intera catena. Per un'evidenza che non dipende dal PC, invia gli eventi anche a un sistema esterno: vedi <a href="audit-siem.html">Audit e SIEM</a>.</p>
+  <p>Un amministratore del PC potrebbe riscrivere l'intera catena. Per un'evidenza che non dipende dal PC, invia gli eventi anche a un sistema esterno: l'evento 61190 riporta l'impronta della catena, da confrontare con il report. Vedi <a href="audit-siem.html">Audit e SIEM</a>.</p>
 </div>
 
 <h2 id="conservazione">Conservazione</h2>

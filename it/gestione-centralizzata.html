@@ -41,7 +41,7 @@
 <p>I valori finiscono nel registro in <code>HKLM\Software\Policies\Clanto\ClantoDesk</code>.</p>
 
 <h3 id="blocco">Bloccare tutte le impostazioni</h3>
-<p>Il criterio <code>LockSettings</code> rende <strong>tutte</strong> le impostazioni di sola lettura, anche per gli amministratori locali, lasciando modificabili solo tema e lingua. Si può attivare solo da criterio di gruppo: l'app e la riga di comando non possono impostarlo né toglierlo. I tentativi di modifica rispondono <code>Settings are managed by policy</code>.</p>
+<p>Il criterio <code>LockSettings</code> rende <strong>tutte</strong> le impostazioni di sola lettura, anche per gli amministratori locali, lasciando modificabili solo tema e lingua. Si attiva solo da amministrazione centrale: criterio di gruppo, profilo MDM o, su Linux, <code>policy.json</code>. L'app e la riga di comando non possono impostarlo né toglierlo. Il blocco vale anche per il proxy. I tentativi di modifica rispondono <code>Settings are managed by policy</code>.</p>
 
 <h2 id="macos-linux">macOS e Linux</h2>
 <p>Si usano le stesse chiavi dei criteri, con il nome dell'opzione (la colonna «Chiave» nella tabella più sotto).</p>
@@ -66,7 +66,7 @@
 <p>L'elenco completo, con tutti i valori ammessi, è in <a href="riga-di-comando.html#opzioni">Riga di comando e opzioni</a>.</p>
 <table>
   <tr><th>Criterio (GPO)</th><th>Chiave</th><th>Effetto</th></tr>
-  <tr><td><code>LockSettings</code></td><td><code>clanto-lock-settings</code></td><td>Impostazioni in sola lettura (solo GPO)</td></tr>
+  <tr><td><code>LockSettings</code></td><td><code>clanto-lock-settings</code></td><td>Impostazioni in sola lettura (solo da GPO, MDM o <code>policy.json</code>)</td></tr>
   <tr><td><code>AutoUpdate</code></td><td><code>allow-auto-update</code></td><td><a href="aggiornamenti.html#automatico">Aggiornamento automatico</a></td></tr>
   <tr><td><code>RequireProtectedDevice</code></td><td><code>clanto-require-protected-device</code></td><td>Accesso solo da <a href="sicurezza-ingresso.html#dispositivi-protetti">dispositivi protetti</a></td></tr>
   <tr><td><code>AccessHours</code></td><td><code>clanto-access-hours</code></td><td><a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a></td></tr>

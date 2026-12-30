@@ -44,9 +44,11 @@
 <h3>Altri modi di indicare il dispositivo</h3>
 <ul>
   <li><strong>Dai dispositivi salvati</strong>: doppio clic su un dispositivo in <span class="ui">Sessioni recenti</span>, <span class="ui">Preferiti</span> o <span class="ui">Rubrica</span>.</li>
-  <li><strong>Indirizzo IP o nome</strong>: nella stessa rete, se il dispositivo ha attivo l'accesso diretto, puoi scrivere il suo IP o <code>nome:porta</code>.</li>
+  <li><strong>Indirizzo IP o nome</strong>: nella stessa rete, se il dispositivo ha attivo l'accesso diretto, puoi scrivere il suo IP o <code>nome:porta</code>. Questa connessione <strong>non è cifrata</strong> end-to-end: usala solo in una rete fidata.</li>
+  <li><strong>Senza password</strong>: con <span class="ui">Richiedi approvazione</span>, nel menu <i data-icon="dots"></i> accanto a <span class="ui">Connetti</span> o in quello di un dispositivo salvato, la password non viene chiesta e chi è davanti al dispositivo decide se accettare. Non funziona se il dispositivo accetta solo sessioni via password.</li>
   <li><strong>Sempre tramite relay</strong>: aggiungi <code>/r</code> alla fine dell'ID (per esempio <code>987654321/r</code>) per passare dai server di relay; utile con reti che bloccano il collegamento diretto.</li>
 </ul>
+<p>{{name}} usa solo i server di {{companyShort}}: un server scritto dopo l'ID (<code>ID@server</code>) o dentro un link viene ignorato.</p>
 
 <h2 id="2fa">Verifica in due passaggi</h2>
 <p>Se il dispositivo protegge l'accesso con la verifica in due passaggi, dopo la password compare <span class="ui">Autenticazione a due fattori</span>: chiedi all'utente (o all'amministratore) il codice a 6 cifre generato dalla sua app di autenticazione e scrivilo in <span class="ui">Codice di verifica</span>.</p>
@@ -71,7 +73,7 @@
     <div class="actions"><span class="m-btn">Continua</span><span class="m-btn primary">Disconnetti</span></div>
   </div>
 </div>
-<p>Normalmente ogni sessione è cifrata end-to-end. Questo avviso significa che {{name}} non è riuscito a verificare l'identità del dispositivo remoto. Se compare con un dispositivo appena installato, attendi qualche minuto e riprova. Se si ripete, scegli <span class="ui">Disconnetti</span> e consulta <a href="risoluzione-problemi.html#crittografia">Risoluzione dei problemi</a>.</p>
+<p>Le sessioni aperte con l'ID sono cifrate end-to-end. Questo avviso significa che {{name}} non è riuscito a verificare l'identità del dispositivo remoto. Se compare con un dispositivo appena installato, attendi qualche minuto e riprova. I dispositivi con la versione 1.5.5 o successiva rifiutano le sessioni non cifrate: con loro <span class="ui">Continua</span> di norma non apre la sessione. Se l'avviso si ripete, scegli <span class="ui">Disconnetti</span> e consulta <a href="risoluzione-problemi.html#crittografia">Risoluzione dei problemi</a>.</p>
 
 <h3 id="errore-accesso">Errore accesso: requisiti di sicurezza</h3>
 <p>Alcuni dispositivi accettano connessioni solo da computer aggiornati e protetti (vedi <a href="sicurezza-ingresso.html#dispositivi-protetti">Dispositivi protetti</a>). Se il tuo non li soddisfa, compare <span class="ui">Errore accesso</span> con uno di questi messaggi:</p>
@@ -85,7 +87,7 @@
 
 <h3 id="altri-rifiuti">Altri rifiuti</h3>
 <ul>
-  <li><strong>Fuori dalle fasce orarie</strong>: il dispositivo accetta connessioni solo in certi giorni e orari (<a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a>).</li>
+  <li><strong>Fuori dalle fasce orarie</strong>: il dispositivo accetta connessioni solo in certi giorni e orari (<a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a>). Alla fine della fascia si chiude anche la sessione in corso.</li>
   <li><strong>2FA richiesta</strong>: l'amministratore impone la verifica in due passaggi, ma sul dispositivo non è ancora configurata.</li>
   <li><strong>ID non autorizzato</strong>: il dispositivo accetta solo gli ID di un elenco (<a href="permessi-id.html">ID autorizzati</a>).</li>
 </ul>

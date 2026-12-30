@@ -29,6 +29,7 @@
 <ul>
   <li>Con un dispositivo appena installato o riavviato, attendi qualche minuto: deve prima registrarsi sul server.</li>
   <li>Se il dispositivo remoto è stato riportato a una versione precedente di {{name}}, la sua configurazione va ricreata (vedi <a href="disinstallazione.html#versioni-precedenti">Tornare a una versione precedente</a>).</li>
+  <li>I dispositivi con la versione 1.5.5 o successiva rifiutano le sessioni non cifrate: con loro <span class="ui">Continua</span> di norma non apre la sessione.</li>
   <li>Se l'avviso si ripete senza motivo, scegli <span class="ui">Disconnetti</span> e avvisa l'assistenza: potrebbe esserci un problema sulla rete.</li>
 </ul>
 
@@ -42,6 +43,7 @@
   <tr><td>Il dispositivo remoto non riesce a raggiungere clanto.it</td><td>Il PC assistito non può fare la verifica di sicurezza: deve poter raggiungere Internet.</td></tr>
   <tr><td>Fuori dalle fasce orarie</td><td>Il PC accetta connessioni solo in certi orari: vedi <a href="sicurezza-ingresso.html#fasce-orarie">Fasce orarie</a>.</td></tr>
   <tr><td>La policy richiede l'autenticazione a due fattori</td><td>Sul PC assistito la 2FA è obbligatoria ma non configurata: va attivata lì.</td></tr>
+  <tr><td>La sessione si chiude da sola a un certo orario</td><td>È finita la <a href="sicurezza-ingresso.html#fasce-orarie">fascia oraria</a> di accesso del PC assistito.</td></tr>
   <tr><td>Nessuna risposta dopo la password</td><td>Il PC usa l'approvazione manuale: qualcuno deve fare clic su <span class="ui">Accetta</span>.</td></tr>
 </table>
 
@@ -71,7 +73,8 @@
 <ul>
   <li>Con l'aggiornamento automatico, l'installazione aspetta che non ci siano sessioni attive.</li>
   <li>Su macOS l'app deve essere nella cartella Applicazioni.</li>
-  <li>Su Linux funziona solo per le installazioni da <code>.deb</code> o <code>.rpm</code>.</li>
+  <li>Su Linux funziona solo per le installazioni da <code>.deb</code> o <code>.rpm</code>, escluse quelle per ARMv7, da aggiornare a mano.</li>
+  <li>Se compare <span class="ui">Aggiornamento non riuscito.</span>, il messaggio indica il motivo, per esempio una firma non valida, e porta alla pagina della release.</li>
 </ul>
 
 <h2 id="webcam">La webcam non compare</h2>

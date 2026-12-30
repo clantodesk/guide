@@ -54,6 +54,7 @@
 <h3 id="msi">Distribuzione su molti PC (MSI)</h3>
 <p>Per installare {{name}} con Intune, SCCM, criteri di gruppo o altri strumenti usa il pacchetto <code>.msi</code>:</p>
 <pre><code>msiexec /i "{{filePrefix}}-<em>versione</em>-x86_64.msi" /qn</code></pre>
+<p>Per non creare le regole del firewall di Windows aggiungi <code>FIREWALLRULES=0</code>: la scelta resta valida anche negli aggiornamenti.</p>
 <p>Il pacchetto installa e avvia il servizio. Le impostazioni si distribuiscono separatamente con i <a href="gestione-centralizzata.html">criteri di gruppo</a>. Per rimuoverlo vedi <a href="disinstallazione.html">Disinstallazione</a>.</p>
 
 <h2 id="macos">macOS</h2>

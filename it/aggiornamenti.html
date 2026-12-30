@@ -30,7 +30,7 @@
         <div class="home-id">123 456 789</div>
         <div class="connect-card" style="border-color:var(--m-accent)">
           <b>Stato</b>
-          <p style="margin:6px 0 10px">È disponibile una nuova versione di {{name}} (1.5.2)</p>
+          <p style="margin:6px 0 10px">È disponibile una nuova versione di {{name}} (1.5.5)</p>
           <span class="m-btn primary" style="width:100%">Aggiorna</span>
           <p style="margin:8px 0 0;color:var(--m-accent)">Novità programma</p>
         </div>
@@ -51,7 +51,7 @@
   <p>Non serve essere amministratori: l'installazione la fa il servizio di sistema, quindi funziona anche per un utente standard e non compaiono richieste di password o finestre di Controllo account utente.</p>
 </div>
 
-<p>Si installano solo versioni <strong>più recenti</strong> di quella in uso, prese dalle release ufficiali di {{name}}. Su Windows e macOS il file deve essere firmato con la stessa identità dell'app installata: un file diverso viene rifiutato.</p>
+<p>Si installano solo versioni <strong>più recenti</strong> di quella in uso, prese dalle release ufficiali di {{name}}. Il file deve essere firmato da chi pubblica {{name}}: un file diverso viene rifiutato. Quando l'aggiornamento parte dalla finestra e non riesce, compare <span class="ui">Aggiornamento non riuscito.</span> con il motivo e il collegamento alla release.</p>
 
 <h3>Se il servizio non è disponibile</h3>
 <p>Con la versione portatile (non installata) o con il servizio fermo, {{name}} scarica l'aggiornamento dalla finestra e chiede i permessi di amministratore (<span class="ui">Aggiorna come amministratore</span> su Windows, la password su macOS). Su Linux apre la pagina della release.</p>
@@ -69,7 +69,7 @@
   <tr><th>Piattaforma</th><th>Come si aggiorna</th></tr>
   <tr><td>Windows</td><td>Installazione con <code>.exe</code> o <code>.msi</code> tramite il servizio. Il file deve avere la firma di {{name}}.</td></tr>
   <tr><td>macOS</td><td>L'app deve essere nella cartella <strong>Applicazioni</strong>. Il servizio scarica il DMG, verifica la firma e installa senza password.</td></tr>
-  <tr><td>Linux</td><td>Solo per le installazioni da <code>.deb</code> o <code>.rpm</code>: il servizio scarica il pacchetto della stessa famiglia e architettura e lo installa con il gestore di pacchetti del sistema. AppImage e Flatpak si aggiornano con i rispettivi strumenti.</td></tr>
+  <tr><td>Linux</td><td>Solo per le installazioni da <code>.deb</code> o <code>.rpm</code>: il servizio scarica il pacchetto della stessa famiglia e architettura, ne verifica la firma e lo installa con il gestore di pacchetti del sistema. AppImage e Flatpak si aggiornano con i rispettivi strumenti; i pacchetti per ARMv7 vanno aggiornati a mano.</td></tr>
   <tr><td>Android e iOS</td><td>Dallo store o secondo le indicazioni di {{companyShort}}.</td></tr>
 </table>
 
