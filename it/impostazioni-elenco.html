@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it" data-root="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutte le impostazioni — Guida di {{name}}</title>
+<link rel="stylesheet" href="../assets/css/guide.css">
+<link rel="stylesheet" href="../assets/css/mock.css">
+<noscript><style>html:not(.ready) body{visibility:visible}</style></noscript>
+<script src="../config.js"></script>
+<script src="strings.js"></script>
+<script src="../assets/js/guide.js" defer></script>
+</head>
+<body>
+<article>
+<p class="breadcrumb">Impostazioni e sicurezza</p>
+<h1>Tutte le impostazioni</h1>
+<p class="lead">Ogni voce delle impostazioni del computer, scheda per scheda: cosa fa e com'è impostata all'inizio.</p>
+<div class="tip"><p>Per trovare una voce usa la ricerca del browser: <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> su Mac). Alcune voci compaiono solo su certi sistemi. L'amministratore può aver cambiato o bloccato i valori iniziali.</p></div>
+
+<h2 id="generale">Generale</h2>
+<table class="options">
+  <tr><th>Voce</th><th>Cosa fa</th><th>Predefinito</th></tr>
+  <tr><td><span class="ui">Servizio</span></td><td>Avvia o arresta il servizio di {{name}}. Con il servizio fermo nessuno può collegarsi a questo PC.</td><td>Avviato</td></tr>
+  <tr><td><span class="ui">Tema</span></td><td><span class="ui">Chiaro</span>, <span class="ui">Scuro</span> o <span class="ui">Sistema</span>, che segue il computer.</td><td>Sistema</td></tr>
+  <tr><td><span class="ui">Lingua</span></td><td>La lingua dell'app.</td><td>Quella del sistema</td></tr>
+  <tr><td><span class="ui">Abilita codec hardware</span></td><td>Usa la scheda video per comprimere e leggere le immagini: meno carico sul processore. Spegnila se vedi immagini corrotte o schermo nero.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Dispositivo ingresso audio</span></td><td>Quale audio di questo PC sente chi si collega: quello del sistema o un microfono.</td><td>Audio del sistema, dove disponibile</td></tr>
+  <tr><td><span class="ui">Registra automaticamente sessioni in entrata</span></td><td>Registra in video ogni sessione ricevuta. Vedi <a href="registrazione.html">Registrazione</a>.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Registra automaticamente sessioni in uscita</span></td><td>Registra in video ogni sessione che apri. La cartella si sceglie con <span class="ui">Modifica</span>.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Usa cattura schermo DRM</span></td><td>Con Wayland cattura lo schermo dalla scheda grafica, senza la richiesta di condivisione e anche nella schermata di accesso. Non funziona con tutte le schede. Cambiarla chiude le sessioni aperte. <strong>Solo Linux.</strong></td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Annulla selezione schermata Wayland</span></td><td>Dimentica lo schermo scelto per la condivisione: alla prossima connessione viene chiesto di nuovo. <strong>Solo Linux.</strong></td><td>—</td></tr>
+</table>
+
+<h3>Altro</h3>
+<table class="options">
+  <tr><th>Voce</th><th>Cosa fa</th><th>Predefinito</th></tr>
+  <tr><td><span class="ui">Abilita input Unicode</span></td><td>Invia al PC remoto il testo scritto da programmi come KeePassXC (Auto-Type). <strong>Solo Windows.</strong></td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Conferma prima di chiudere più schede</span></td><td>Chiede conferma se chiudi una finestra con più sessioni aperte.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Consenti ancoraggio barra strumenti remota a qualsiasi bordo della finestra</span></td><td>La barra della sessione si può spostare anche in basso o ai lati, non solo in alto.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Bitrate adattivo</span></td><td>Abbassa o alza da sola la qualità del video in base alla rete. Vale quando assistono questo PC.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Rimuovi sfondo durante sessioni in entrata</span></td><td>Toglie lo sfondo del desktop mentre qualcuno è collegato: meno dati da inviare. Alla fine torna quello di prima.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Apri connessione in una nuova scheda</span></td><td>Le nuove sessioni si aprono come schede della stessa finestra. Spenta: una finestra per ogni sessione.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Per l'inoltro delle porte riusa una sola connessione</span></td><td>Nel tunnel TCP tutte le connessioni passano da una sola, senza autenticarsi ogni volta.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Usa sempre rendering software</span></td><td>Disegna le finestre senza la scheda grafica. Da provare se la finestra remota si chiude subito, per esempio con schede Nvidia. <strong>Solo Linux.</strong></td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Usa rendering texture</span></td><td>Rende più fluide le immagini remote. Spegnila se vedi difetti grafici.</td><td>Attiva su Windows 10 o successivo e Linux</td></tr>
+  <tr><td><span class="ui">Usa rendering D3D</span></td><td>Mostra il video remoto con Direct3D. Su alcuni PC la finestra remota diventa nera: in quel caso spegnila. <strong>Solo Windows.</strong></td><td>Spenta</td></tr>
+  <tr><td><span class="ui">All'avvio verifica presenza aggiornamenti programma</span></td><td>Avvisa se c'è una versione nuova.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Aggiornamento automatico</span></td><td>Installa da sola le nuove versioni. Vedi <a href="aggiornamenti.html#automatico">Aggiornamenti</a>.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Cattura schermo usando DirectX</span></td><td>Il modo più veloce di catturare lo schermo di questo PC. Spegnila se chi si collega vede nero. <strong>Solo Windows.</strong></td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Abilita hole punching TCP</span></td><td>Prova un collegamento diretto tra i due computer via TCP, più veloce del passaggio dai server.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Abilita hole punching UDP</span></td><td>Come sopra, via UDP.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Abilita connessione P2P IPv6</span></td><td>Riguarda il collegamento diretto via IPv6. In questa versione non ha effetto: la verifica IPv6 è disattivata perché userebbe server di terzi.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Sincronizza appunti tra le sessioni</span></td><td>Con più sessioni aperte, ciò che copi in una arriva anche negli appunti delle altre. Tienila spenta se assisti clienti diversi.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Mantieni lo schermo attivo durante le sessioni in uscita</span></td><td>Il tuo schermo non si spegne mentre controlli un altro dispositivo.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Visualizza nella barra strumenti principale il pulsante per il cambio schermo</span></td><td>Aggiunge alla barra della sessione il pulsante per passare da un monitor all'altro. Con <span class="ui">Visualizza nella barra strumenti ridotta a icona</span> resta anche quando la barra è ridotta.</td><td>Spenta</td></tr>
+</table>
+<p>In fondo alla scheda ci sono le <a href="tastiera-mouse.html#scorciatoie">scorciatoie da tastiera</a>, spente all'inizio.</p>
+
+<h2 id="sicurezza">Sicurezza</h2>
+<h3 id="permessi">Permessi</h3>
+<p>Cosa può fare chi si collega a questo PC. <span class="ui">Accesso completo</span> attiva tutto, <span class="ui">Condivisione schermo</span> spegne tutto, <span class="ui">Profilo personalizzato</span> usa le singole voci.</p>
+<table class="options">
+  <tr><th>Voce</th><th>Cosa fa</th><th>Predefinito</th></tr>
+  <tr><td><span class="ui">Abilita tastiera/mouse</span></td><td>Chi si collega può usare mouse e tastiera. Spento: guarda soltanto.</td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita stampante remota</span></td><td>Può stampare da questo PC sulla propria <a href="stampante-remota.html">stampante</a>. <strong>Solo Windows.</strong></td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita appunti</span></td><td>Copia e incolla tra i due computer.</td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita trasferimento file</span></td><td>Può inviare e prelevare file.</td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita audio</span></td><td>Sente l'audio di questo PC.</td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita camera</span></td><td>Può vedere la webcam di questo PC.</td><td>Spento</td></tr>
+  <tr><td><span class="ui">Abilita terminale</span></td><td>Può aprire un <a href="terminale.html">terminale</a>.</td><td>Spento</td></tr>
+  <tr><td><span class="ui">Abilita tunnel TCP</span></td><td>Può raggiungere servizi e porte attraverso questo PC con un <a href="tunnel-rdp.html">tunnel</a>.</td><td>Spento</td></tr>
+  <tr><td><span class="ui">Abilita riavvio da remoto</span></td><td>Può riavviare questo PC.</td><td>Spento</td></tr>
+  <tr><td><span class="ui">Abilita registrazione sessione</span></td><td>Può registrare la sessione in video.</td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita blocco input utente</span></td><td>Può bloccare mouse e tastiera di chi è davanti al PC. <strong>Solo Windows.</strong></td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita modalità privacy</span></td><td>Può oscurare lo schermo di questo PC mentre lavora.</td><td>Attivo</td></tr>
+  <tr><td><span class="ui">Abilita modifica remota configurazione</span></td><td>Può cambiare le impostazioni di {{name}} su questo PC durante la sessione. Lasciala spenta se non serve.</td><td>Spento</td></tr>
+</table>
+
+<h3>Password e 2FA</h3>
+<p>Modalità di accesso, password monouso e permanente sono in <a href="password-accesso.html">Password e modalità di accesso</a>; il codice aggiuntivo in <a href="autenticazione-2fa.html">Verifica in due passaggi</a>.</p>
+<h3>Sicurezza</h3>
+<table class="options">
+  <tr><th>Voce</th><th>Cosa fa</th><th>Predefinito</th></tr>
+  <tr><td><span class="ui">Abilita condivisione sessione RDP</span></td><td>Permette di vedere e controllare anche una sessione di Desktop remoto di Windows (RDP) aperta su questo PC. <strong>Solo Windows.</strong></td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Non effettuare rilevamento LAN</span></td><td>Il PC non compare tra i dispositivi <span class="ui">Rilevate</span> della rete locale.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Abilita accesso diretto tramite IP</span></td><td>Permette di collegarsi con l'indirizzo IP, sulla <span class="ui">Porta</span> indicata (21118). Queste connessioni <strong>non sono cifrate</strong> end-to-end.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Usa elenco IP autorizzati</span></td><td>Accetta connessioni solo dagli indirizzi IP scritti nell'elenco.</td><td>Elenco vuoto: tutti</td></tr>
+  <tr><td><span class="ui">Usa elenco ID autorizzati</span></td><td>Accetta solo gli ID in elenco, con permessi diversi per ciascuno. Vedi <a href="permessi-id.html">ID autorizzati</a>.</td><td>Elenco vuoto: tutti</td></tr>
+  <tr><td><span class="ui">Chiudi automaticamente sessioni in entrata per inattività utente</span></td><td>Chiude la sessione se chi è collegato non fa nulla per i <span class="ui">Timeout in minuti</span> indicati.</td><td>Attiva, 10 minuti</td></tr>
+  <tr><td><span class="ui">Mantieni lo schermo attivo durante le sessioni in ingresso</span></td><td>Lo schermo di questo PC non si spegne mentre qualcuno è collegato.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Consenti connessione solo se la finestra {{name}} è aperta</span></td><td>Con la finestra chiusa nessuno può collegarsi.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Abilita sblocco con PIN</span></td><td>Per sbloccare queste impostazioni basta un PIN, senza la password di amministratore.</td><td>Spenta</td></tr>
+</table>
+
+<h3>Le altre sezioni</h3>
+<ul>
+  <li><strong>Audit:</strong> <a href="audit-siem.html">Audit e SIEM</a>.</li>
+  <li><strong>Sicurezza in ingresso:</strong> <a href="sicurezza-ingresso.html">dispositivi protetti, fasce orarie e filigrane</a>, <a href="controllo-file.html">controllo dei file ricevuti</a>.</li>
+  <li><strong>Sicurezza in uscita:</strong> <a href="sicurezza-uscita.html">limiti per le connessioni che partono da questo PC</a>.</li>
+  <li><strong>Forwarding:</strong> <a href="forwarding-rete.html">rete</a> e <a href="forwarding-webcam.html">webcam</a>.</li>
+</ul>
+
+<h2 id="rete">Rete</h2>
+<p>I server sono quelli di {{companyShort}} e non si possono cambiare. Di solito qui non serve toccare nulla.</p>
+<table class="options">
+  <tr><th>Voce</th><th>Cosa fa</th><th>Predefinito</th></tr>
+  <tr><td><span class="ui">Proxy Socks5/Http(s)</span></td><td>Passa da un proxy aziendale: indirizzo, nome utente e password. Senza altre indicazioni usa Socks5 e la porta 1080.</td><td>Nessuno</td></tr>
+  <tr><td><span class="ui">Usa WebSocket</span></td><td>Collega con WebSocket, utile dove la rete lascia passare solo il traffico web. Le sessioni passano sempre dai server, quindi possono essere più lente.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Consenti fallback TLS non sicuro</span></td><td>Se il certificato del server non è valido si collega lo stesso. <strong>Tienila spenta</strong>: toglie una protezione contro chi si finge il server.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Disabilita UDP</span></td><td>Usa solo TCP verso i server. Da provare se la rete blocca UDP e lo stato resta «Non pronto».</td><td>Spenta</td></tr>
+</table>
+
+<h2 id="visualizzazione">Visualizzazione</h2>
+<p>I valori iniziali delle sessioni che apri. Ciò che cambi durante una sessione vale solo per quel dispositivo.</p>
+<table class="options">
+  <tr><th>Voce</th><th>Cosa fa</th><th>Predefinito</th></tr>
+  <tr><td><span class="ui">Stile visualizzazione predefinito</span></td><td><span class="ui">Scala originale</span> o <span class="ui">Scala adattiva</span>: <a href="visualizzazione.html#scala">differenze</a>.</td><td>Scala adattiva</td></tr>
+  <tr><td><span class="ui">Stile scorrimento predefinito</span></td><td>Come ti sposti se lo schermo remoto non entra nella finestra: <span class="ui">Scorri automaticamente</span>, <span class="ui">Barra scorrimento</span> o <span class="ui">Bordo scorrimento</span>.</td><td>Scorri automaticamente</td></tr>
+  <tr><td><span class="ui">Qualità immagine predefinita</span></td><td>Il compromesso tra nitidezza e velocità: <a href="visualizzazione.html#qualita">le quattro scelte</a>.</td><td>Bilanciata</td></tr>
+  <tr><td><span class="ui">Codec predefinito</span></td><td>Il formato del video: <a href="visualizzazione.html#codec">quale scegliere</a>.</td><td>Automatico</td></tr>
+  <tr><td><span class="ui">Velocità predefinita trackpad</span></td><td>La velocità dello scorrimento con il trackpad.</td><td>100%</td></tr>
+  <tr><td><span class="ui">Modo tastiera</span></td><td>Come vengono inviati i tasti: <a href="tastiera-mouse.html#modalita">le modalità</a>. Compare solo dove si può scegliere.</td><td>Modalità mappa</td></tr>
+  <tr><td><span class="ui">Modalità privacy</span></td><td>Il metodo usato per oscurare lo schermo. Compare solo se il PC ne ha più di uno.</td><td>Scelto da {{name}}</td></tr>
+</table>
+
+<h3>Altre opzioni predefinite</h3>
+<table class="options">
+  <tr><th>Voce</th><th>Cosa fa</th><th>Predefinito</th></tr>
+  <tr><td><span class="ui">Modalità visualizzazione</span></td><td>Guardi soltanto: mouse e tastiera non arrivano al PC remoto.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Visualizza schermi nella barra strumenti</span></td><td>Nella barra della sessione ogni monitor remoto ha il suo pulsante, senza aprire il menu.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Comprimi barra strumenti</span></td><td>La barra della sessione parte ridotta.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Visualizza cursore remoto</span></td><td>Mostra il puntatore del PC remoto.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Segui cursore remoto</span></td><td>Con più monitor passa da sola a quello in cui si trova il mouse remoto.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Segui focus finestra remota</span></td><td>Con più monitor passa da sola a quello in cui si trova la finestra attiva.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Cursore zoom</span></td><td>Il puntatore si ingrandisce o rimpicciolisce insieme all'immagine.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Visualizza qualità video</span></td><td>Mostra velocità, fotogrammi, ritardo e codec sopra l'immagine.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Audio disabilitato</span></td><td>Non ricevi l'audio del PC remoto.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Consenti copia e incolla di file</span></td><td>Copi file tra i due computer con copia e incolla.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Disabilita appunti</span></td><td>Niente copia e incolla di testo e immagini.</td><td>Attiva</td></tr>
+  <tr><td><span class="ui">Blocca al termine della sessione</span></td><td>Quando chiudi, il PC remoto si blocca e chiede la password.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Modalità privacy</span></td><td>Oscura lo schermo remoto appena ti colleghi.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Colore reale (4:4:4)</span></td><td>Colori e testo piccolo più precisi, con più banda.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Funzione rotellina mouse inversa</span></td><td>Inverte il verso della rotellina.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Scambia pulsante sinistro-destro mouse</span></td><td>Scambia i due pulsanti nella sessione.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Visualizza schermi come finestre individuali</span></td><td>Ogni monitor remoto in una <a href="schermi.html#finestre">finestra propria</a>.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Nella sessione remota usa tutti gli schermi</span></td><td>Distribuisce quelle finestre su tutti i tuoi monitor.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Mantieni attiva la sessione terminale alla disconnessione</span></td><td>I comandi avviati nel terminale continuano anche se cade la connessione.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Consenti alle app terminali di copiare negli appunti</span></td><td>I programmi aperti nel terminale remoto possono scrivere nei tuoi appunti. Attivala solo con PC fidati.</td><td>Spenta</td></tr>
+  <tr><td><span class="ui">Chiedi di attivare la modalità privacy all'inizio di ogni sessione</span></td><td>All'inizio di ogni sessione {{name}} ti propone di oscurare lo schermo remoto.</td><td>Attiva</td></tr>
+</table>
+
+<h2 id="altre">Report sessioni, Stampante e Info programma</h2>
+<ul>
+  <li><strong>Report sessioni:</strong> storico delle connessioni ricevute e giorni di conservazione (180). Vedi <a href="report-sessioni.html">Report sessioni</a>.</li>
+  <li><strong>Stampante</strong> (solo Windows)<strong>:</strong> cosa fare delle stampe che arrivano dal PC remoto. Vedi <a href="stampante-remota.html#ricevere">Stampante remota</a>.</li>
+  <li><strong>Info programma:</strong> versione, impronta di sicurezza, ID e link utili. Non contiene opzioni.</li>
+</ul>
+<p>Per l'app su telefono vedi <a href="impostazioni-mobile.html">Impostazioni su telefono e tablet</a>.</p>
+</article>
+</body>
+</html>

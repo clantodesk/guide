@@ -76,6 +76,7 @@ window.GUIDE_STRINGS = {
       title: "Impostazioni e sicurezza",
       pages: [
         { file: "impostazioni.html", title: "Le impostazioni", keys: "schede generale sicurezza rete schermo password impostazioni blocco" },
+        { file: "impostazioni-elenco.html", title: "Tutte le impostazioni", keys: "elenco opzioni generale rete proxy websocket udp directx d3d texture rendering bitrate sfondo cursore focus permessi predefiniti" },
         { file: "password-accesso.html", title: "Password e modalità di accesso", keys: "password permanente temporanea monouso rotazione approvazione" },
         { file: "autenticazione-2fa.html", title: "Verifica in due passaggi (2FA)", keys: "2fa totp controller fidati chiave dispositivo" },
         { file: "sicurezza-ingresso.html", title: "Sicurezza in ingresso", keys: "dispositivi protetti postura fasce orarie filigrana" },
