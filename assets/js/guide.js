@@ -155,6 +155,7 @@
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    chevron: '<path d="M6 9l6 6 6-6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     check: '<path d="M5 12l5 5 9-10"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -235,13 +236,12 @@
     h.className = "site-header";
     var landingPage = !!document.querySelector("article[data-landing]");
     h.innerHTML =
-      '<button class="icon-btn menu-btn" type="button" aria-label="' + escapeHtml(ui.menu || "Menu") + '">' + icon("menu") + "</button>" +
       '<a class="brand" href="' + (landingPage ? "scarica.html" : "index.html") + '"><img src="' + escapeHtml(values.logo) + '" alt=""><span>' + escapeHtml(values.name) +
       (landingPage ? "" : " <small>" + escapeHtml(ui.guide || "Guida") + "</small>") + "</span></a>" +
       '<span class="header-spacer"></span>' +
       (landingPage ? '<a class="header-link header-cta keep" href="index.html">' + escapeHtml(ui.guide || "Guida") + "</a>" : "") +
       (values.supportUrl ? '<a class="header-link" href="' + escapeHtml(values.supportUrl) + '">' + escapeHtml(ui.support || "Assistenza") + "</a>" : "") +
-      (!landingPage && (cfg.downloads || []).length ? '<a class="header-link header-cta" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
+      (!landingPage && (cfg.downloads || []).length ? '<a class="header-link header-cta keep" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
       '<button class="icon-btn theme-btn" type="button" aria-label="' + escapeHtml(ui.theme || "Tema") + '"></button>';
     var themeBtn = h.querySelector(".theme-btn");
     function paintThemeBtn() { themeBtn.innerHTML = icon(currentDark() ? "sun" : "moon"); }
@@ -252,16 +252,37 @@
       storage("set", "guide-theme", next);
       paintThemeBtn();
     });
-    if (landingPage) h.querySelector(".menu-btn").remove();
-    else h.querySelector(".menu-btn").addEventListener("click", function () {
-      document.body.classList.toggle("nav-open");
-    });
     return h;
+  }
+
+  // Sugli schermi stretti il menu si apre da una barra con il nome della sezione.
+  function buildNavBar(nav) {
+    var page = pages[hereIndex];
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-bar";
+    btn.setAttribute("aria-controls", nav.id);
+    btn.innerHTML = "<span>" + escapeHtml(page ? fill(page.group) : ui.contents || "Indice") + "</span>" + icon("chevron");
+    function toggle(open) {
+      document.body.classList.toggle("nav-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      var current = open && nav.querySelector('[aria-current="page"]');
+      if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
+    }
+    toggle(false);
+    btn.addEventListener("click", function () { toggle(!document.body.classList.contains("nav-open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !document.body.classList.contains("nav-open")) return;
+      toggle(false);
+      btn.focus();
+    });
+    return btn;
   }
 
   function buildSidebar() {
     var nav = document.createElement("nav");
     nav.className = "sidebar";
+    nav.id = "menu";
     nav.setAttribute("aria-label", ui.contents || "Indice");
     var html = '<input class="nav-filter" type="search" placeholder="' + escapeHtml(ui.filter || "Cerca nel menu") + '">';
     (str.nav || []).forEach(function (group) {
@@ -472,15 +493,16 @@
     main.appendChild(article);
     var pager = landing ? null : buildPager();
     if (pager) article.appendChild(pager);
-    if (!landing) layout.appendChild(buildSidebar());
+    var sidebar = landing ? null : buildSidebar();
+    if (sidebar) layout.appendChild(sidebar);
     layout.appendChild(main);
     var toc = landing ? null : buildToc(article);
     if (toc) layout.appendChild(toc);
     document.body.insertBefore(buildHeader(), layout);
+    if (sidebar) document.body.insertBefore(buildNavBar(sidebar), layout);
     document.body.appendChild(buildFooter());
     linkPages(document.body);
 
-    main.addEventListener("click", function () { document.body.classList.remove("nav-open"); });
     document.documentElement.classList.add("ready");
     if (location.hash) {
       var target = document.getElementById(location.hash.slice(1));

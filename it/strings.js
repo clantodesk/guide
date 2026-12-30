@@ -6,7 +6,6 @@
 window.GUIDE_STRINGS = {
   ui: {
     guide: "Guida",
-    menu: "Menu",
     contents: "Indice",
     filter: "Cerca nel menu…",
     onThisPage: "In questa pagina",

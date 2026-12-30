@@ -116,7 +116,7 @@ kbd {
   border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer;
 }
 .icon-btn:hover { background: var(--bg-soft); }
-.menu-btn { display: none; }
+.nav-bar { display: none; }
 
 /* Corpo: barra laterale + contenuto + indice */
 .layout {
@@ -251,12 +251,25 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 }
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .menu-btn { display: inline-flex; }
-  .sidebar {
-    position: fixed; left: 0; top: var(--header-h); width: min(86vw, 320px); z-index: 25;
-    transform: translateX(-102%); transition: transform .2s ease; box-shadow: var(--shadow);
+  :root { --nav-bar-h: 48px; }
+  html { scroll-padding-top: calc(var(--header-h) + var(--nav-bar-h) + 12px); }
+  .nav-bar {
+    position: sticky; top: var(--header-h); z-index: 26; width: 100%; height: var(--nav-bar-h);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px;
+    border: 0; border-bottom: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+    font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; cursor: pointer;
   }
-  body.nav-open .sidebar { transform: none; }
+  .nav-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-bar svg { flex: none; width: 20px; height: 20px; color: var(--accent-text); transition: transform .2s; }
+  .nav-open .nav-bar svg { transform: rotate(180deg); }
+  .sidebar {
+    display: none; position: fixed; left: 0; right: 0; top: calc(var(--header-h) + var(--nav-bar-h)); bottom: 0;
+    height: auto; z-index: 25; border-right: 0; overscroll-behavior: contain;
+  }
+  .nav-open .sidebar { display: block; }
+  body.nav-open { overflow: hidden; }
+  .nav-group a { padding: 9px 10px; font-size: 15.5px; }
+  .breadcrumb { display: none; }
   .content { padding: 24px 16px 48px; }
   .header-link:not(.keep) { display: none; }
   .dl-groups { columns: 1; }
@@ -265,7 +278,7 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   .hero { flex-direction: column; align-items: flex-start; }
 }
 @media print {
-  .site-header, .sidebar, .toc, .pager, .site-footer { display: none; }
+  .site-header, .nav-bar, .sidebar, .toc, .pager, .site-footer { display: none; }
   .layout { display: block; }
   html:not(.ready) body { visibility: visible; }
 }
