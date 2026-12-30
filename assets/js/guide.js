@@ -191,13 +191,15 @@
   function buildHeader() {
     var h = document.createElement("header");
     h.className = "site-header";
+    var landingPage = !!document.querySelector("article[data-landing]");
     h.innerHTML =
       '<button class="icon-btn menu-btn" type="button" aria-label="' + escapeHtml(ui.menu || "Menu") + '">' + icon("menu") + "</button>" +
-      '<a class="brand" href="index.html"><img src="' + escapeHtml(values.logo) + '" alt=""><span>' + escapeHtml(values.name) +
-      " <small>" + escapeHtml(ui.guide || "Guida") + "</small></span></a>" +
+      '<a class="brand" href="' + (landingPage ? "scarica.html" : "index.html") + '"><img src="' + escapeHtml(values.logo) + '" alt=""><span>' + escapeHtml(values.name) +
+      (landingPage ? "" : " <small>" + escapeHtml(ui.guide || "Guida") + "</small>") + "</span></a>" +
       '<span class="header-spacer"></span>' +
+      (landingPage ? '<a class="header-link keep" href="index.html">' + escapeHtml(ui.guide || "Guida") + "</a>" : "") +
       (values.supportUrl ? '<a class="header-link" href="' + escapeHtml(values.supportUrl) + '">' + escapeHtml(ui.support || "Assistenza") + "</a>" : "") +
-      ((cfg.downloads || []).length ? '<a class="header-link" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
+      (!landingPage && (cfg.downloads || []).length ? '<a class="header-link header-cta" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
       '<button class="icon-btn theme-btn" type="button" aria-label="' + escapeHtml(ui.theme || "Tema") + '"></button>';
     var themeBtn = h.querySelector(".theme-btn");
     function paintThemeBtn() { themeBtn.innerHTML = icon(currentDark() ? "sun" : "moon"); }
@@ -208,7 +210,7 @@
       storage("set", "guide-theme", next);
       paintThemeBtn();
     });
-    if (document.querySelector("article[data-landing]")) h.querySelector(".menu-btn").remove();
+    if (landingPage) h.querySelector(".menu-btn").remove();
     else h.querySelector(".menu-btn").addEventListener("click", function () {
       document.body.classList.toggle("nav-open");
     });
@@ -308,6 +310,14 @@
     if (/Mac/.test(ua)) return "macOS";
     return /Linux|X11/.test(ua) ? "Linux" : "";
   }
+  var OS_ICONS = { Windows: "windows", macOS: "apple", Linux: "linux", Android: "android" };
+  // «Windows (64 bit) — .exe» sotto il titolo Windows diventa «64 bit» e «.exe».
+  function splitLabel(d) {
+    var text = String(d.label || d.match || "");
+    if (d.os && text.indexOf(d.os) === 0) text = text.slice(d.os.length).replace(/^[\s—]+/, "");
+    var parts = text.replace(/^\(([^)]*)\)/, "$1").split(" — ");
+    return { name: parts[0], format: parts.slice(1).join(" — ") };
+  }
   // Con data-for-system mostra solo i file per il sistema di chi legge.
   function buildDownloads(box) {
     var list = Array.isArray(cfg.downloads) ? cfg.downloads : [];
@@ -316,7 +326,7 @@
       list = list.filter(function (d) { return d.os === os; });
       if (os === "Windows") list = list.slice(0, 1);
       if (!list.length) {
-        box.innerHTML = "<p>" + escapeHtml(fill(ui.otherSystem || "")) + "</p>";
+        box.innerHTML = '<p class="dl-other">' + escapeHtml(fill(ui.otherSystem || "")) + ' <a href="#tutti">' + escapeHtml(ui.otherFormats || "") + "</a></p>";
         return;
       }
     }
@@ -325,18 +335,41 @@
       box.innerHTML = "<p>" + escapeHtml(ui.noDownloads || "") + "</p>";
       return;
     }
-    var html = '<p class="dl-version" data-version>' + escapeHtml(ui.checking || "") + "</p>";
-    list.forEach(function (d) {
-      html += '<a class="dl" data-match="' + escapeHtml(d.match) + '" href="' + escapeHtml(direct ? d.url : values.releasesUrl) + '">' +
-        '<span class="dl-os">' + escapeHtml(d.os || "") + '</span><span class="dl-label">' + escapeHtml(d.label || d.match) +
-        '</span><span class="dl-go">' + icon("download") + " " + escapeHtml(ui.download || "Scarica") + "</span></a>";
-    });
+    function link(d, cls, body) {
+      return '<a class="dl ' + cls + '" data-match="' + escapeHtml(d.match) + '" href="' + escapeHtml(direct ? d.url : values.releasesUrl) + '">' + body + "</a>";
+    }
+    var version = '<span class="dl-version" data-version>' + escapeHtml(ui.checking || "") + "</span>";
+    var html = "";
+    if (box.hasAttribute("data-for-system")) {
+      var first = splitLabel(list[0]);
+      html = '<div class="dl-buttons">' + link(list[0], "dl-main", icon(OS_ICONS[list[0].os] || "download") +
+        "<span><b>" + escapeHtml((ui.downloadFor || "Scarica per") + " " + (list[0].os === "macOS" ? "Mac" : list[0].os)) + "</b>" +
+        escapeHtml(first.name + (first.format ? " · " + first.format : "")) + "</span>");
+      // Il browser non dice quale processore ha il Mac: si propongono entrambi.
+      if (list[0].os === "macOS") list.slice(1).forEach(function (d) {
+        html += link(d, "dl-alt", "<span><b>Mac</b>" + escapeHtml(splitLabel(d).name) + "</span>");
+      });
+      html += '</div><p class="dl-more">' + version + '<a href="#tutti">' + escapeHtml(ui.otherFormats || "") + "</a></p>";
+    } else {
+      var order = [];
+      list.forEach(function (d) { if (order.indexOf(d.os) === -1) order.push(d.os); });
+      html = '<p class="dl-info">' + version + '</p><div class="dl-groups">';
+      order.forEach(function (os) {
+        html += '<section class="dl-group"><h3>' + icon(OS_ICONS[os] || "download") + " " + escapeHtml(os) + "</h3>";
+        list.forEach(function (d) {
+          if (d.os !== os) return;
+          var l = splitLabel(d);
+          html += link(d, "dl-row", '<span class="dl-label"><b>' + escapeHtml(l.name) + "</b>" + (l.format ? " " + escapeHtml(l.format) : "") +
+            '</span><span class="dl-go">' + icon("download") + '<span class="sr">' + escapeHtml(ui.download || "Scarica") + "</span></span>");
+        });
+        html += "</section>";
+      });
+      html += "</div>";
+    }
     box.innerHTML = html;
     var versionEl = box.querySelector("[data-version]");
-    if (direct) {
-      versionEl.textContent = cfg.version ? (ui.latestVersion || "Ultima versione:") + " " + cfg.version : "";
-      return;
-    }
+    function showVersion(v) { versionEl.textContent = v ? (ui.version || "Versione") + " " + v : ""; }
+    if (direct) { showVersion(cfg.version); return; }
     if (!window.fetch) { versionEl.textContent = ""; return; }
     fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -355,7 +388,7 @@
             }
           }
         }
-        versionEl.textContent = (ui.latestVersion || "Ultima versione:") + " " + (rel.tag_name || "");
+        showVersion(rel.tag_name);
       })
       .catch(function () {
         versionEl.innerHTML = escapeHtml(ui.downloadFallback || "") + ' <a href="' + escapeHtml(values.releasesUrl) + '">' +

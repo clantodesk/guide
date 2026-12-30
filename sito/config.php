@@ -17,11 +17,11 @@ return [
 
     // Contatti. Lasciare '' per nascondere una voce.
     'website'      => 'https://clanto.it',
-    'supportUrl'   => 'https://supporto.clanto.it/clantodesk',
+    'supportUrl'   => 'https://supporto.clanto.it/',
     'email'        => '',
     'phone'        => '',
     'privacyUrl'   => 'https://supporto.clanto.it/documentazione/privacy-clantodesk/',
 
     // Colore di link e pulsanti.
-    'accentColor'  => '#0071ff',
+    'accentColor'  => '#0074c8',
 ];

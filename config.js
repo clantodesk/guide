@@ -50,7 +50,7 @@ window.GUIDE_CONFIG = {
   website: "https://clanto.it",
 
   // Contatti per l'assistenza. Lasciare "" per nascondere una voce.
-  supportUrl: "https://supporto.clanto.it/clantodesk",
+  supportUrl: "https://supporto.clanto.it/",
   email: "",
   phone: "",
 
@@ -65,5 +65,5 @@ window.GUIDE_CONFIG = {
   language: "it",
 
   // Colore principale della guida (pulsanti, link, evidenziazioni).
-  accentColor: "#0071ff"
+  accentColor: "#0074c8"
 };

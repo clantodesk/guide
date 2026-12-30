@@ -15,40 +15,97 @@
 <body>
 <article data-landing>
 
-<div class="hero">
-  <img data-src="{{logo}}" alt="Logo di {{name}}">
-  <div>
-    <h1>Scarica {{name}}</h1>
-    <p class="lead">Il programma di {{companyShort}} per assistere e controllare un computer a distanza.</p>
+<section class="band">
+  <div class="wrap band-grid">
+    <div class="band-text">
+      <h1>Assistenza a distanza con {{name}}</h1>
+      <p>Fatti aiutare da un tecnico di {{companyShort}} o lavora su un altro computer come se fossi lì davanti.</p>
+      <div data-downloads data-for-system></div>
+    </div>
+    <div class="band-shot mock" aria-hidden="true">
+      <div class="win">
+        <div class="win-title">
+          <span class="tab"><img data-src="{{logo}}" alt="">Home</span>
+          <span class="grow"></span>
+          <span class="ctl">—</span><span class="ctl">▢</span><span class="ctl"><i data-icon="x"></i></span>
+        </div>
+        <div class="win-body">
+          <div class="home-left">
+            <img data-src="{{logo}}" alt="" class="shot-logo">
+            <div class="shot-id">
+              <div class="home-label">ID</div>
+              <div class="home-id">123 456 789</div>
+            </div>
+            <div class="shot-pass">
+              <div class="home-label">Password monouso</div>
+              <div class="home-pass">k7m2xq <span class="m-icons"><i data-icon="refresh"></i><i data-icon="pencil"></i></span></div>
+            </div>
+          </div>
+          <div class="home-right">
+            <div class="connect-card">
+              <h5>Controlla desktop remoto</h5>
+              <div class="m-field big">Inserisci ID remoto</div>
+              <div class="shot-go"><span class="m-btn primary small">Connetti</span></div>
+            </div>
+            <div class="peers">
+              <div class="peer"><div class="shot" style="background:#3c74c4"><i data-icon="windows"></i></div><div class="meta"><span class="dot"></span><b>PC-UFFICIO</b><small>987 654 321</small></div></div>
+              <div class="peer"><div class="shot" style="background:#6e6e73"><i data-icon="apple"></i></div><div class="meta"><span class="dot"></span><b>MacBook-Anna</b><small>456 123 789</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<div data-downloads data-for-system class="downloads"></div>
+<section class="wrap">
+  <h2 id="assistenza">Devi ricevere assistenza?</h2>
+  <ol class="how">
+    <li>
+      <div class="how-pic mock" aria-hidden="true"><span class="how-file"><img data-src="{{logo}}" alt=""><b>{{name}}</b></span></div>
+      <h3>Apri il programma</h3>
+      <p>Scaricalo e fai doppio clic. Su Windows funziona anche senza installarlo.</p>
+    </li>
+    <li>
+      <div class="how-pic mock" aria-hidden="true"><span class="how-id"><small>ID</small><b>123 456 789</b><small>Password monouso</small><b>k7m2xq</b></span></div>
+      <h3>Comunica ID e password</h3>
+      <p>Li trovi nella finestra principale. Il tecnico li usa per collegarsi.</p>
+    </li>
+    <li>
+      <div class="how-pic mock" aria-hidden="true"><span class="how-ask"><span><i data-icon="users"></i> Tecnico</span><span class="how-btns"><span class="m-btn primary small">Accetta</span><span class="m-btn small">Chiudi</span></span></span></div>
+      <h3>Accetta il collegamento</h3>
+      <p>Se compare una richiesta, controlla il nome del tecnico e fai clic su <span class="ui">Accetta</span>.</p>
+    </li>
+  </ol>
+  <div class="caution">
+    <i data-icon="shield"></i>
+    <p><strong>Comunica ID e password solo a chi hai contattato tu.</strong> Nessuna banca o azienda seria te li chiede con una telefonata inattesa.</p>
+    <a class="btn" href="{{supportUrl}}" data-if="supportUrl">Contatta l'assistenza</a>
+  </div>
+</section>
 
-<p>Il programma è firmato digitalmente. Scaricalo solo da questa pagina o dai link forniti da {{companyShort}}.</p>
+<section class="soft">
+  <div class="wrap">
+    <h2 id="tutti">Tutti i download</h2>
+    <p class="section-lead">I programmi sono firmati digitalmente. Scaricali solo da questa pagina o dai link forniti da {{companyShort}}.</p>
+    <div data-downloads></div>
+  </div>
+</section>
 
-<h2 id="assistenza">Devi ricevere assistenza?</h2>
-<ol class="steps">
-  <li>Scarica {{name}} e aprilo: su Windows funziona anche senza installarlo.</li>
-  <li>Comunica al tecnico l'<strong>ID</strong> e la <strong>password monouso</strong> che vedi nella finestra.</li>
-  <li>Se compare una richiesta di accesso, controlla il nome del tecnico e fai clic su <span class="ui">Accetta</span>.</li>
-</ol>
-<div class="note"><p>Comunica ID e password solo a chi hai contattato tu. Nessuna banca o azienda seria te li chiede con una telefonata inattesa.</p></div>
-<p><a href="{{supportUrl}}" data-if="supportUrl">Contatta l'assistenza di {{companyShort}}</a></p>
-
-<h2 id="tutti">Tutti i download</h2>
-<div data-downloads class="downloads"></div>
-<p>Per l'installazione passo per passo vedi <a href="installazione.html">Download e installazione</a>. Per assistere un computer dal telefono usa l'app {{mobileName}}: vedi <a href="dispositivi-mobili.html">Telefoni e tablet</a>.</p>
-
-<h2 id="guida">Guida</h2>
-<div class="cards">
-  <a class="card" href="installazione.html"><h3><i data-icon="download"></i> Installazione</h3><p>I passaggi e i permessi da concedere su ogni sistema.</p></a>
-  <a class="card" href="primi-passi.html"><h3><i data-icon="home"></i> La finestra principale</h3><p>Il tuo ID, la password e lo stato della connessione.</p></a>
-  <a class="card" href="ricevere-assistenza.html"><h3><i data-icon="users"></i> Ricevere assistenza</h3><p>Cosa vedi quando un tecnico si collega a te.</p></a>
-  <a class="card" href="connettersi.html"><h3><i data-icon="monitor"></i> Assistere un dispositivo</h3><p>Collegarsi a un altro computer e lavorarci sopra.</p></a>
-  <a class="card" href="risoluzione-problemi.html"><h3><i data-icon="help"></i> Risoluzione dei problemi</h3><p>Messaggi di errore e soluzioni.</p></a>
-  <a class="card" href="index.html"><h3><i data-icon="list"></i> Tutta la guida</h3><p>Tutte le funzioni, spiegate con le schermate.</p></a>
-</div>
+<section class="wrap">
+  <div class="section-head">
+    <h2 id="guida">Come si usa</h2>
+    <a href="index.html">Apri tutta la guida <i data-icon="arrow"></i></a>
+  </div>
+  <div class="links">
+    <a href="installazione.html"><i data-icon="download"></i><span><b>Installazione</b>I passaggi e i permessi da concedere su ogni sistema.</span></a>
+    <a href="primi-passi.html"><i data-icon="home"></i><span><b>La finestra principale</b>Il tuo ID, la password e lo stato della connessione.</span></a>
+    <a href="ricevere-assistenza.html"><i data-icon="users"></i><span><b>Ricevere assistenza</b>Cosa vedi quando un tecnico si collega a te.</span></a>
+    <a href="connettersi.html"><i data-icon="monitor"></i><span><b>Assistere un dispositivo</b>Collegarsi a un altro computer e lavorarci sopra.</span></a>
+    <a href="trasferimento-file.html"><i data-icon="folder"></i><span><b>Trasferimento file</b>Copiare documenti tra i due computer.</span></a>
+    <a href="risoluzione-problemi.html"><i data-icon="help"></i><span><b>Risoluzione dei problemi</b>Messaggi di errore e soluzioni.</span></a>
+  </div>
+</section>
 
 </article>
 </body>
