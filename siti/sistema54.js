@@ -4,6 +4,7 @@ window.GUIDE_CONFIG = {
   company: "Sistema 54 Plus srl",
   companyShort: "Sistema 54",
   logo: "siti/sistema54.png",
+  mobileName: "ClantoDesk",
   website: "https://sistema54.com/",
   supportUrl: "https://www.richiediassistenza.com/",
   email: "ced@sistema54.com",

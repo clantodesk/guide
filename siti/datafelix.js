@@ -4,6 +4,7 @@ window.GUIDE_CONFIG = {
   company: "Data Felix srl",
   companyShort: "Data Felix",
   logo: "siti/datafelix.png",
+  mobileName: "ClantoDesk",
   website: "https://www.datafelix.it/",
   supportUrl: "https://www.datafelix.it/contatti/",
   email: "support@datafelix.it",

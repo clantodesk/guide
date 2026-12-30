@@ -40,6 +40,8 @@ quelli dei partner sono nella cartella `sito/` delle loro repo. Si ricaricano so
   altrove. L'app Android si scarica da Google Play.
 - **Indirizzi:** la pagina iniziale è quella di download; le altre si aprono con `?p=<nome>`,
   per esempio `?p=connettersi#link`.
+- **Motori di ricerca e anteprime dei link:** `index.php` scrive già nella pagina nome e dati del
+  sito, indirizzo canonico e immagine. Titolo e descrizione si cambiano in testa a ogni `it/*.html`.
 - **Privacy:** le pagine caricano file solo dal sito che le pubblica, mai da GitHub (lo impone
   la Content-Security-Policy). Gli altri siti si contattano solo facendo clic su un link.
 - **Sicurezza:** chi può scrivere su `main` cambia testi, contatti e JavaScript di tutti i siti.

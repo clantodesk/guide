@@ -4,6 +4,7 @@ window.GUIDE_CONFIG = {
   company: "Fattorie Garofalo S.p.A.",
   companyShort: "Fattorie Garofalo",
   logo: "siti/fattoriegarofalo.png",
+  mobileName: "ClantoDesk",
   website: "https://www.fattoriegarofalo.it/",
   supportUrl: "https://www.fattoriegarofalo.it/contatti/",
   email: "it@fattoriegarofalo.it",

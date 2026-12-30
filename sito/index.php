@@ -110,4 +110,18 @@ if ($html === null) {
 }
 $html = str_replace(['"../assets/', '"../config.js"', '"strings.js"', '<html '],
     ['"?f=assets/', '"?f=config.js"', '"?f=it/strings.js"', '<html data-page="' . $page . '" '], $html);
+$html = preg_replace('/href="([a-z0-9-]+)\.html/', 'href="?p=$1', $html);
+
+// Motori di ricerca e anteprime dei link non eseguono gli script: i dati del sito vanno già nel testo.
+preg_match_all('/^\s*(\w+): ("(?:[^"\\\\]|\\\\.)*")/m', (string)guide($zip, "siti/{$site}.js"), $m);
+$data = array_map('json_decode', array_combine($m[1], $m[2]));
+$logo = $data['logo'] ?? 'assets/img/logo.png';
+unset($data['logo']); // Il percorso del logo lo completa guide.js.
+foreach ($data as $key => $value) $html = str_replace('{{' . $key . '}}', htmlspecialchars((string)$value), $html);
+if (preg_match('/^[a-z0-9.-]+(:\d+)?$/iD', $_SERVER['HTTP_HOST'] ?? '')) {
+    $path = preg_replace('/index\.php$/', '', (string)strtok($_SERVER['REQUEST_URI'] ?? '/', '?'));
+    $url = htmlspecialchars('https://' . $_SERVER['HTTP_HOST'] . $path);
+    $html = str_replace('</title>', "</title>\n<link rel=\"canonical\" href=\"{$url}" . ($page === 'scarica' ? '' : '?p=' . $page)
+        . "\">\n<meta property=\"og:image\" content=\"{$url}?f={$logo}\">", $html);
+}
 send('text/html; charset=utf-8', $html);

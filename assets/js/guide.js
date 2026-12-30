@@ -70,7 +70,7 @@
   if (cfg.release) {
     var isClanto = cfg.release === "clantodesk";
     cfg.filePrefix = cfg.release;
-    cfg.mobileName = "ClantoDesk";
+    cfg.mobileName = cfg.mobileName || "ClantoDesk";
     cfg.mobileLogo = "assets/img/logo-mobile.png";
     cfg.downloads = PROGRAMS.concat(isClanto ? CLANTO_PROGRAMS : []).map(function (p) {
       return {
@@ -474,6 +474,8 @@
       document.documentElement.style.setProperty("--accent", cfg.accentColor);
     }
     document.title = fill(document.title);
+    var description = document.querySelector('meta[name="description"]');
+    if (description) description.content = fill(description.content);
     var fav = document.createElement("link");
     fav.rel = "icon";
     fav.href = values.logo;
