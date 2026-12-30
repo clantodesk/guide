@@ -225,7 +225,7 @@
   // Pagine in ordine, dal menu definito in strings.js della lingua.
   var pages = [];
   (str.nav || []).forEach(function (group) {
-    (group.pages || []).forEach(function (p) { pages.push({ file: p.file, title: p.title, group: group.title }); });
+    (group.pages || []).forEach(function (p) { pages.push({ file: p.file, title: p.title }); });
   });
   var here = servedPage ? servedPage + ".html" : (location.pathname.split("/").pop() || "index.html").replace(/[?#].*$/, "");
   var hereIndex = -1;
@@ -239,33 +239,31 @@
       '<a class="brand" href="' + (landingPage ? "scarica.html" : "index.html") + '"><img src="' + escapeHtml(values.logo) + '" alt=""><span>' + escapeHtml(values.name) +
       (landingPage ? "" : " <small>" + escapeHtml(ui.guide || "Guida") + "</small>") + "</span></a>" +
       '<span class="header-spacer"></span>' +
-      (landingPage ? '<a class="header-link header-cta keep" href="index.html">' + escapeHtml(ui.guide || "Guida") + "</a>" : "") +
+      (landingPage ? '<a class="header-link header-cta" href="index.html">' + escapeHtml(ui.guide || "Guida") + "</a>" : "") +
       (values.supportUrl ? '<a class="header-link" href="' + escapeHtml(values.supportUrl) + '">' + escapeHtml(ui.support || "Assistenza") + "</a>" : "") +
-      (!landingPage && (cfg.downloads || []).length ? '<a class="header-link header-cta keep" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
+      (!landingPage && (cfg.downloads || []).length ? '<a class="header-link header-cta" href="scarica.html">' + escapeHtml(ui.download || "Download") + "</a>" : "") +
       '<button class="icon-btn theme-btn" type="button" aria-label="' + escapeHtml(ui.theme || "Tema") + '"></button>';
-    var themeBtn = h.querySelector(".theme-btn");
-    function paintThemeBtn() { themeBtn.innerHTML = icon(currentDark() ? "sun" : "moon"); }
-    paintThemeBtn();
-    themeBtn.addEventListener("click", function () {
-      var next = currentDark() ? "light" : "dark";
-      setTheme(next);
-      storage("set", "guide-theme", next);
-      paintThemeBtn();
-    });
     return h;
   }
 
-  // Sugli schermi stretti il menu si apre da una barra con il nome della sezione.
-  function buildNavBar(nav) {
-    var page = pages[hereIndex];
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "nav-bar";
-    btn.setAttribute("aria-controls", nav.id);
-    btn.innerHTML = "<span>" + escapeHtml(page ? fill(page.group) : ui.contents || "Indice") + "</span>" + icon("chevron");
+  // Sugli schermi stretti i comandi stanno in una barra fissa in basso.
+  function buildTabBar(nav) {
+    var bar = document.createElement("nav");
+    bar.className = "tab-bar";
+    bar.setAttribute("aria-label", ui.commands || "Comandi");
+    function link(file, name, label) {
+      return '<a href="' + file + '"' + (file === here ? ' aria-current="page"' : "") + ">" + icon(name) + "<span>" + escapeHtml(label) + "</span></a>";
+    }
+    bar.innerHTML =
+      '<button type="button" class="menu-btn" aria-controls="' + nav.id + '"></button>' +
+      ((cfg.downloads || []).length ? link("scarica.html", "download", ui.download || "Scarica") : "") +
+      '<button type="button" class="theme-btn"></button>' +
+      link("privacy-dati.html", "shield-check", ui.privacyData || "Privacy e dati");
+    var btn = bar.querySelector(".menu-btn");
     function toggle(open) {
       document.body.classList.toggle("nav-open", open);
       btn.setAttribute("aria-expanded", String(open));
+      btn.innerHTML = icon(open ? "x" : "menu") + "<span>" + escapeHtml(ui.menu || "Menu") + "</span>";
       var current = open && nav.querySelector('[aria-current="page"]');
       if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
     }
@@ -276,7 +274,27 @@
       toggle(false);
       btn.focus();
     });
-    return btn;
+    return bar;
+  }
+
+  // Il tema si cambia dall'intestazione o, sugli schermi stretti, dalla barra in basso.
+  function bindThemeButtons() {
+    var btns = document.querySelectorAll(".theme-btn");
+    function paint() {
+      var dark = currentDark();
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].innerHTML = icon(dark ? "sun" : "moon") +
+          (btns[i].classList.contains("icon-btn") ? "" : "<span>" + escapeHtml(dark ? ui.day || "Giorno" : ui.night || "Notte") + "</span>");
+      }
+    }
+    function change() {
+      var next = currentDark() ? "light" : "dark";
+      setTheme(next);
+      storage("set", "guide-theme", next);
+      paint();
+    }
+    for (var b = 0; b < btns.length; b++) btns[b].addEventListener("click", change);
+    paint();
   }
 
   function buildSidebar() {
@@ -495,14 +513,15 @@
     main.appendChild(article);
     var pager = landing ? null : buildPager();
     if (pager) article.appendChild(pager);
-    var sidebar = landing ? null : buildSidebar();
-    if (sidebar) layout.appendChild(sidebar);
+    var sidebar = buildSidebar();
+    layout.appendChild(sidebar);
     layout.appendChild(main);
     var toc = landing ? null : buildToc(article);
     if (toc) layout.appendChild(toc);
     document.body.insertBefore(buildHeader(), layout);
-    if (sidebar) document.body.insertBefore(buildNavBar(sidebar), layout);
     document.body.appendChild(buildFooter());
+    document.body.appendChild(buildTabBar(sidebar));
+    bindThemeButtons();
     linkPages(document.body);
 
     document.documentElement.classList.add("ready");

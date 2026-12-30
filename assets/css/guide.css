@@ -116,7 +116,7 @@ kbd {
   border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer;
 }
 .icon-btn:hover { background: var(--bg-soft); }
-.nav-bar { display: none; }
+.tab-bar, .landing .sidebar { display: none; }
 
 /* Corpo: barra laterale + contenuto + indice */
 .layout {
@@ -253,25 +253,30 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 }
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  :root { --nav-bar-h: 48px; }
-  html { scroll-padding-top: calc(var(--header-h) + var(--nav-bar-h) + 12px); }
-  .nav-bar {
-    position: sticky; top: var(--header-h); z-index: 26; width: 100%; height: var(--nav-bar-h);
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px;
-    border: 0; border-bottom: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
-    font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; cursor: pointer;
+  :root { --tab-bar-h: 62px; }
+  body { padding-bottom: var(--tab-bar-h); }
+  .site-header { justify-content: center; }
+  .header-spacer, .header-link, .site-header .icon-btn { display: none; }
+  .tab-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--tab-bar-h);
+    display: flex; background: var(--bg); border-top: 1px solid var(--border);
   }
-  .nav-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .nav-bar svg { flex: none; width: 20px; height: 20px; color: var(--accent-text); transition: transform .2s; }
-  .nav-open .nav-bar svg { transform: rotate(180deg); }
-  .sidebar {
-    display: none; position: fixed; left: 0; right: 0; top: calc(var(--header-h) + var(--nav-bar-h)); bottom: 0;
+  .tab-bar a, .tab-bar button {
+    flex: 1 1 22%; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    padding: 0 4px; border: 0; background: none; color: var(--text-soft); font: 500 12px/1.2 var(--font); cursor: pointer;
+  }
+  .tab-bar a:hover { text-decoration: none; }
+  .tab-bar svg { width: 23px; height: 23px; }
+  .tab-bar [aria-current="page"], .tab-bar [aria-expanded="true"] { color: var(--accent-text); font-weight: 600; }
+  .tab-bar :focus-visible { outline-offset: -3px; }
+  .sidebar, .landing .sidebar {
+    display: none; position: fixed; left: 0; right: 0; top: var(--header-h); bottom: var(--tab-bar-h);
     height: auto; z-index: 25; border-right: 0; overscroll-behavior: contain;
   }
-  .nav-open .sidebar { display: block; }
+  .nav-filter { font-size: 16px; }
+  .nav-open .sidebar, .nav-open .landing .sidebar { display: block; }
   body.nav-open { overflow: hidden; }
   .nav-group a { padding: 9px 10px; font-size: 15.5px; }
-  .breadcrumb { display: none; }
   .options, .options tbody, .options tr, .options td { display: block; border: 0; }
   .options tr:first-child { display: none; }
   .options tr { padding: 12px 0; border-top: 1px solid var(--border); }
@@ -279,14 +284,13 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
   .options td:last-child { font-size: 14px; color: var(--text-soft); }
   .options td:last-child::before { content: "Predefinito: "; }
   .content { padding: 24px 16px 48px; }
-  .header-link:not(.keep) { display: none; }
   .dl-groups { columns: 1; }
   .brand small { display: none; }
   h1 { font-size: 1.7rem; }
   .hero { flex-direction: column; align-items: flex-start; }
 }
 @media print {
-  .site-header, .nav-bar, .sidebar, .toc, .pager, .site-footer { display: none; }
+  .site-header, .tab-bar, .sidebar, .toc, .pager, .site-footer { display: none; }
   .layout { display: block; }
   html:not(.ready) body { visibility: visible; }
 }

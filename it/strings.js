@@ -7,6 +7,11 @@ window.GUIDE_STRINGS = {
   ui: {
     guide: "Guida",
     contents: "Indice",
+    commands: "Comandi",
+    menu: "Menu",
+    night: "Notte",
+    day: "Giorno",
+    privacyData: "Privacy e dati",
     filter: "Cerca nel menu…",
     onThisPage: "In questa pagina",
     prev: "Precedente",
