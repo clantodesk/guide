@@ -253,20 +253,21 @@ a.card:hover { border-color: var(--accent); text-decoration: none; }
 }
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  :root { --tab-bar-h: 62px; }
+  :root { --header-h: 0px; --tab-bar-h: calc(62px + env(safe-area-inset-bottom, 0px)); }
   body { padding-bottom: var(--tab-bar-h); }
-  .site-header { justify-content: center; }
-  .header-spacer, .header-link, .site-header .icon-btn { display: none; }
+  .site-header { display: none; }
   .tab-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--tab-bar-h);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     display: flex; background: var(--bg); border-top: 1px solid var(--border);
   }
   .tab-bar a, .tab-bar button {
-    flex: 1 1 22%; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    flex: 1 1 20%; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     padding: 0 4px; border: 0; background: none; color: var(--text-soft); font: 500 12px/1.2 var(--font); cursor: pointer;
   }
   .tab-bar a:hover { text-decoration: none; }
   .tab-bar svg { width: 23px; height: 23px; }
+  .tab-logo img { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; }
   .tab-bar [aria-current="page"], .tab-bar [aria-expanded="true"] { color: var(--accent-text); font-weight: 600; }
   .tab-bar :focus-visible { outline-offset: -3px; }
   .sidebar, .landing .sidebar {

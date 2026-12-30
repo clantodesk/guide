@@ -257,8 +257,9 @@
     bar.innerHTML =
       '<button type="button" class="menu-btn" aria-controls="' + nav.id + '"></button>' +
       ((cfg.downloads || []).length ? link("scarica.html", "download", ui.download || "Scarica") : "") +
+      '<a class="tab-logo" href="index.html" aria-label="' + escapeHtml(values.name + " — " + (ui.guide || "Guida")) + '"><img src="' + escapeHtml(values.logo) + '" alt=""></a>' +
       '<button type="button" class="theme-btn"></button>' +
-      link("privacy-dati.html", "shield-check", ui.privacyData || "Privacy e dati");
+      link("privacy-dati.html", "shield-check", ui.privacyShort || "Privacy");
     var btn = bar.querySelector(".menu-btn");
     function toggle(open) {
       document.body.classList.toggle("nav-open", open);
@@ -284,7 +285,7 @@
       var dark = currentDark();
       for (var i = 0; i < btns.length; i++) {
         btns[i].innerHTML = icon(dark ? "sun" : "moon") +
-          (btns[i].classList.contains("icon-btn") ? "" : "<span>" + escapeHtml(dark ? ui.day || "Giorno" : ui.night || "Notte") + "</span>");
+          (btns[i].classList.contains("icon-btn") ? "" : "<span>" + escapeHtml(ui.themeShort || "Tema") + "</span>");
       }
     }
     function change() {
