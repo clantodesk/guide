@@ -1,5 +1,6 @@
 /*
- * Configurazione della guida: è l'UNICO file da modificare per pubblicarla
+ * Dati della copia statica, senza PHP (i siti con sito/index.php usano siti/):
+ * è l'UNICO file da modificare per pubblicarla
  * con il proprio marchio. Tutte le pagine leggono questi valori; nomi, link di
  * download, logo, contatti e privacy si aggiornano da soli.
  *
